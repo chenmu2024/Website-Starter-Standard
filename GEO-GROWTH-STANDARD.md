@@ -63,6 +63,8 @@ If selected, document user task, consumer, public endpoint, authorization, permi
 
 ## 8. Measurement and iteration
 
+For daily portfolio-wide observed AI referral traffic, follow [GA4-AI-TRAFFIC-MONITORING.md](GA4-AI-TRAFFIC-MONITORING.md) and the free Apps Script template. Preserve existing analytics and obtain owner authorization. This automation does not replace prompt/citation checks.
+
 Use templates/geo/prompt-observations.csv, distribution-log.csv and metrics-log.csv as lightweight logs (copy into each site or equivalent). Store dates in ISO 8601, use stable prompt IDs, retain answer/citation evidence with sensitive data removed. Use manual free checks by default; no automatic paid monitoring or terms-violating scraping.
 
 - Baseline: select a small fixed panel (e.g. 10–20 if useful; smaller for a single-task site) with actual non-brand tasks, comparisons, how-to and separate brand prompts. Record country, language, platform/model, search enabled, test date and exact prompt. Repeat in independent sessions under reasonably consistent settings; report unavailable platforms NOT RUN. Preserve comparable denominator and record changes to prompts/method. Don't prompt the system to recommend the target brand or prime the result.
