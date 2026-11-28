@@ -4,6 +4,8 @@ const TZ = 'Asia/Singapore';
 const EMAIL = ''; // optional override; defaults to the authorized Google account
 // Fill if the Google account also accesses non-owner properties. Empty = all authorized Web streams.
 const ONLY_PROPERTIES = [];
+// Optional production URL inventory, including sites not yet in GA4. HTTPS URLs only.
+const SITE_URLS = [];
 const AI = ['ChatGPT','Perplexity','Claude','Gemini','Copilot','DeepSeek','Grok','Kimi','Doubao','Poe','Qwen','Other AI'];
 const HEADER = ['Date (property timezone)','Property','Stream ID','Default website host','Total sessions','AI sessions','AI share',...AI,'Status','Fetched at'];
 const DISCOVERY = ['Property','Stream ID','Default URI','Measurement ID','Host','Status'];
@@ -136,6 +138,7 @@ function dailyReport() {
     for(const row of map.values())if(failed.has(String(row[1])))row[HEADER.length-2]='STALE: latest run failed/skipped';
     replace_(sh,HEADER,[...map.values()].sort((a,b)=>key_(b,TZ).localeCompare(key_(a,TZ))));
     replace_(inv,DISCOVERY,inventory);
+    auditPublicSites_(ss,inventory);
     sh.getRange('G:G').setNumberFormat('0.00%');
     const counts=new Map();for(const row of inventory)if(row[4])counts.set(row[4],(counts.get(row[4])||0)+1);
     const lines=latest.map(r=>r[0]+' | '+(r[3]||r[1]+'/'+r[2])+' | ChatGPT '+r[7]+' | AI '+r[5]+' | sessions '+r[4]+(counts.get(r[3])>1?' | DUPLICATE HOST: review':'')+' | '+r[HEADER.length-2]);
@@ -147,4 +150,27 @@ function dailyReport() {
       ss.getUrl()].join('\n');
     MailApp.sendEmail(p.getProperty('EMAIL'),'Daily AI traffic report',body);
   }finally{lock.releaseLock();}
+}
+
+function auditPublicSites_(ss,inventory){
+  const head=['Website','HTTP status','GA4 literal IDs','GTM literal IDs','Discovered GA4 streams','HTML probe status','Checked at'];
+  const urls=[...new Set(SITE_URLS.concat(inventory.map(r=>r[2])).filter(x=>/^https:\/\/[^/?#]+(?:\/[^?#]*)?$/i.test(String(x))))];
+  const sh=sheet_(ss,'Coverage',head), rows=[], stamp=new Date().toISOString();
+  for(let i=0;i<urls.length;i+=10){
+    const batch=urls.slice(i,i+10);
+    let responses;
+    try{responses=UrlFetchApp.fetchAll(batch.map(url=>({url,muteHttpExceptions:true,followRedirects:true})));}catch(e){
+      batch.forEach(url=>rows.push([url,'','','','','FETCH FAILED',stamp]));continue;
+    }
+    responses.forEach((res,j)=>{
+      const url=batch[j],status=res.getResponseCode(),html=res.getContentText();
+      const ids=[...new Set(html.match(/\bG-[A-Z0-9]{6,}\b/g)||[])];
+      const gtm=[...new Set(html.match(/\bGTM-[A-Z0-9]{4,}\b/g)||[])];
+      const found=inventory.filter(r=>r[4]===host_(url)).map(r=>r[3]);
+      let state=status<200||status>=300?'HTTP ERROR':ids.length?'GA4 ID PRESENT; runtime not verified':gtm.length?'GTM present; GA4 unknown':'NO LITERAL ID; runtime unknown';
+      if(ids.length&&found.length&&!ids.some(id=>found.includes(id)))state+='; ID differs from discovered stream';
+      rows.push([url,status,ids.join(', '),gtm.join(', '),found.join(', '),state,stamp]);
+    });
+  }
+  replace_(sh,head,rows);
 }
