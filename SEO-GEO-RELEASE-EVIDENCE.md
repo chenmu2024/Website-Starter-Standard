@@ -73,6 +73,22 @@ Sample important indexable pages and record whether critical SEO content is pres
 - Google-Extended/training crawler policy reviewed separately from Search:
 - `llms.txt` present only if there is a real interoperability reason:
 
+### GEO growth evidence (see GEO-GROWTH-STANDARD.md)
+
+| Check | Priority | Result (PASS/FAIL/NOT RUN/N/A) | Evidence / rationale |
+|---|---|---|---|
+| Task/non-brand prompt to approved canonical map | P1 | | |
+| Real proof asset with method/source/date/license and limitations | P1 | | |
+| Raw public page answer/example and entity consistency | P1 | | |
+| Search/training crawler policy and applicable live CDN/WAF evidence | P1 | | |
+| Relevant distribution plan and measurement setup | P1 | | |
+| Real external publication / mentions (not merely submissions) | P2 | | |
+| Fixed-panel AI mention/citation observations, denominator and evidence | P2 | | |
+| Observed AI referrals and conversions, attribution limits | P2 | | |
+| Real agent integration/doc tests, security and cost if selected | P3 | | |
+
+Record logs, observed dates, source, production commit and 30/60/90-day follow-up. External publication or AI traffic is not a release blocker; missing data is NOT RUN, never PASS. Apply relevant P0/P1 rules and release-state boundaries.
+
 ## 4A. Page-type trust / structured-data evidence
 
 Follow `TRUST-AND-STRUCTURED-DATA-GATE.md`. Use PASS / FAIL / NOT RUN / N/A and supply reasons for N/A. Do not claim a release passed when applicable P0/P1 checks are unverified.

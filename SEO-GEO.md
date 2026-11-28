@@ -43,6 +43,10 @@ Google's generative-AI Search features still depend on core Search ranking and q
 - `llms.txt` is optional interoperability metadata; Google does not require it for Search or generative-AI Search features.
 - `Google-Extended` controls certain Google model-training/product uses and does not control Google Search inclusion or ranking.
 
+## GEO growth and distribution
+
+Apply [GEO-GROWTH-STANDARD.md](GEO-GROWTH-STANDARD.md) to new websites and relevant upgrades: task/answer mapping, original reproducible proof, legitimate third-party distribution, entity consistency, crawler policy and a measurable prompt/citation/referral baseline. External placements and actual AI citations are outcomes, not release prerequisites. Developer-agent integrations are conditional; default to no extra recurring cost. Use the templates in `templates/geo/`.
+
 ## Programmatic SEO
 
 Generated pages must provide distinct standalone value, not merely swap a name/keyword. Use the review thresholds and batch-expansion gates in `SEO-GEO-QUALITY-GATE.md`.

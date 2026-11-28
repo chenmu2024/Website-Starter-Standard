@@ -65,6 +65,8 @@ Describe the product, design, SEO/GEO, content, route/template, or technical cha
 - [ ] Factual/time-sensitive claims have sources and freshness handling where needed.
 - [ ] No special AI-only markup/files or crawler rules were added without a documented reason.
 
+- [ ] Applicable `GEO-GROWTH-STANDARD.md` task map, original proof/provenance, crawler policy and distribution/measurement plan updated; external outcomes remain separate and optional integrations justified or N/A.
+
 ## L1 verification
 
 Attach or summarize concrete evidence in `SEO-GEO-RELEASE-EVIDENCE.md` or the PR description.

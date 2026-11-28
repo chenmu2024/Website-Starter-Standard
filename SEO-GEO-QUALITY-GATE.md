@@ -160,6 +160,10 @@ Do not create artificial "AI keywords" or multiple near-duplicate pages for quer
 - `Google-Extended` is a standalone control for certain Gemini/Vertex AI training and grounding uses; Google documents that it does not affect Search inclusion or ranking.
 - Document any decision to block/allow training crawlers separately from the site's Search robots policy.
 
+### GEO growth, source assets and external distribution
+
+Apply `GEO-GROWTH-STANDARD.md` to the relevant scope. For new sites and major GEO changes, verify the task-to-canonical map, real citation-worthy assets and provenance, consistent entity/crawler policy, and a channel/measurement plan. Record evidence in the project brief and release evidence. P2 external publications, AI citations/referrals and P3 agent integrations are conditional outcomes, never hard launch targets. Preserve approved scope, cost, existing SEO and privacy gates.
+
 ### Measurement
 
 When available, measure AI-search performance using first-party Search Console reporting rather than invented "AI visibility scores." Record the date range and report/filter used. For sites with meaningful image-driven discovery, include Search Console multimodal search reporting (Lens/image-input surfaces) in L3 review.

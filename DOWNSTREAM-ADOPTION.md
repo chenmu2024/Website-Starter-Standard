@@ -1,6 +1,6 @@
 # Adopt P0 quality gates in a downstream website
 
-This repository is a shared standard, not a magic global GitHub Actions runner. Changes here do not automatically rewrite or enable CI in WoodLayout, Quilt Calculator, Math Works, CSV-QBO or other sites. Each site must adopt the templates and provide real project-specific commands.
+This repository is a shared standard, not a magic global GitHub Actions runner. For new sites and major GEO upgrades, apply `GEO-GROWTH-STANDARD.md`; copy the three `templates/geo/` CSV logs (or use equivalent project logs), fill the GEO project brief and release evidence, and run real downstream checks. Do not treat the example headers or a plan as measured visibility. Changes here do not automatically rewrite or enable CI in WoodLayout, Quilt Calculator, Math Works, CSV-QBO or other sites. Each site must adopt the templates and provide real project-specific commands.
 
 ## A. One-time project integration
 

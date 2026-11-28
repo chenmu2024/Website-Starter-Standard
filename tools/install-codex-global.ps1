@@ -104,7 +104,7 @@ Apply these rules to building new websites, editing existing websites, adding to
 
 ENGINEERING SOURCE (how to build): {{BUILD_PATH}}
 Upstream: https://github.com/chenmu2024/Website-Starter-Standard
-At the beginning of website implementation tasks, ACTUALLY READ the engineering repository's AGENTS.md, README.md, and relevant DESIGN.md, BUILD-INTAKE-CONTRACT.md, SEO-GEO-QUALITY-GATE.md, TECHNICAL-SEO-IMPLEMENTATION.md, TASTE-UI-PROTOCOL.md, IMPECCABLE-UI-QUALITY-GATE.md, QA-CHECKLIST.md and release evidence rules. Select relevant sections based on task scope. These documents govern architecture, UI, site quality, technical SEO implementation, performance, mobile design and validation.
+At the beginning of website implementation tasks, ACTUALLY READ the engineering repository's AGENTS.md, README.md, and relevant DESIGN.md, BUILD-INTAKE-CONTRACT.md, SEO-GEO-QUALITY-GATE.md, GEO-GROWTH-STANDARD.md, TECHNICAL-SEO-IMPLEMENTATION.md, TASTE-UI-PROTOCOL.md, IMPECCABLE-UI-QUALITY-GATE.md, QA-CHECKLIST.md and release evidence rules. Select relevant sections based on task scope. These documents govern architecture, UI, site quality, technical SEO implementation, performance, mobile design and validation.
 
 RESEARCH SOURCE (what to build and why): {{RESEARCH_PATH}}
 Upstream (private): https://github.com/chenmu2024/gefei-seo

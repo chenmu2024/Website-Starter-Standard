@@ -61,6 +61,7 @@ The P1 layer adds a copyable Playwright suite for Chromium/Firefox/WebKit at 360
 - `UI-RELEASE-EVIDENCE.md` — per-project evidence template for real UI checks, missing checks and P0/P1 release blockers.
 - `DESIGN.md` — project-specific design-system template.
 - `SEO-GEO.md` — concise search and answer-engine policy.
+- [`GEO-GROWTH-STANDARD.md`](GEO-GROWTH-STANDARD.md) — mandatory GEO growth planning, citation-worthy assets, ethical distribution, crawler policy, optional agent interoperability and measurement. [`templates/geo/`](templates/geo/) supplies free prompt, distribution and metrics logs.
 - `SEO-GEO-QUALITY-GATE.md` — detailed mandatory SEO/GEO, programmatic SEO, international SEO, audit, and launch gate.
 - `TRUST-AND-STRUCTURED-DATA-GATE.md` — page-aware trust, calculator accuracy, privacy, relevant schema, evidence, and third-party GEO-scanner triage.
 - `SEO-GEO-PROJECT-BRIEF.md` — project-level keyword, intent, indexation, source, entity, schema, and AI-search plan.
@@ -101,6 +102,10 @@ Third-party GEO scores are diagnostic, **not** Google ranking scores or required
 ## Current search / AI-search position
 
 Google's generative-AI search features do not require special AI-only markup or a separate GEO stack. The standard therefore treats GEO as an extension of strong SEO: crawlable content, unique value, clear entities, primary-source evidence, useful page structure, and extractable answers. `llms.txt` may be used for interoperability with other systems, but it is not required for Google Search or Google's generative-AI search features.
+
+## GEO growth beyond on-page SEO
+
+For new sites and major GEO upgrades, follow `GEO-GROWTH-STANDARD.md` alongside the existing gates. Plan real user-task answers and reproducible evidence, build legitimate external mentions where useful, and distinguish measured AI citations, referrals and conversions. Actual third-party coverage and AI traffic do not block launch. No extra paid service or mandatory agent integration.
 
 ## SEO/GEO reference model
 

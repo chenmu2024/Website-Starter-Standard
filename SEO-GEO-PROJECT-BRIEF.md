@@ -79,6 +79,28 @@ Google-specific rule:
 - Do not create special AI-only markup/pages solely for Google AI visibility.
 - `llms.txt` is optional interoperability metadata, not a Google requirement.
 
+### 6A. GEO growth and distribution plan
+
+Complete per `GEO-GROWTH-STANDARD.md`; use `templates/geo/` or an equivalent log.
+
+| Prompt/task (actual or hypothesis) | Market/language | Intent type (non-brand / brand) | Evidence/source | Canonical route | Proof asset |
+|---|---|---|---|---|---|
+| | | | | | |
+
+| Original asset / URL | Claim supported | Method, source/version, limitations, license | Reproduction / update trigger |
+|---|---|---|---|
+| | | | |
+
+| Relevant channel / candidate | Audience reason | Useful contribution / target URL | Cost / approval / status |
+|---|---|---|---|
+| | | | |
+
+- Fixed prompt panel, test platforms, language/market and baseline date:
+- AI referral measurement/consent coverage (or NOT RUN with reason):
+- 30/60/90-day follow-up and owner:
+- Agent integration applicability, cost, security and reason (or N/A):
+- Search vs training vs user-initiated crawler policy, CDN/WAF and verification plan:
+
 ## 7. Evidence / source registry
 
 Use this for factual or changing claims.

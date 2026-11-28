@@ -114,6 +114,12 @@
 - [ ] Training-crawler decisions are documented separately from Search crawl/index rules.
 - [ ] AI-assisted/generated content adds original value and does not exist merely at scale.
 
+## GEO growth and distribution (scope-aware)
+- [ ] `GEO-GROWTH-STANDARD.md` applied: approved canonical task map, original proof asset and provenance, entity/crawler policy, and distribution/measurement plan reviewed (P1).
+- [ ] Actual off-site publication, AI mentions/citations and referral/conversion evidence recorded separately, or NOT RUN/N/A with reason (P2).
+- [ ] Agent integrations only if justified and verified; no mandatory MCP/llms.txt or new unapproved fixed cost (P3).
+- [ ] No fake reviews, unsolicited spam, unsupported competitor claims or invented GEO performance; external outcomes are not release blockers.
+
 ## Content / media
 - [ ] No placeholder copy.
 - [ ] No fabricated statistics, citations, reviews, testimonials, or credentials.
