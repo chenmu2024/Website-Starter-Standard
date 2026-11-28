@@ -102,6 +102,11 @@
 - [ ] About/Contact/Privacy and applicable Terms/disclaimers are reachable, accurate and useful; absence of Terms alone is not a Google ranking error.
 - [ ] Inapplicable llms.txt, decorative citations, author markup or external social identities marked N/A rather than treated as launch blockers.
 
+## GA4 / daily AI referral monitoring
+- [ ] Existing production GA4 measured or explicitly NOT RUN; preserve valid existing tracking, verify correct property/stream and no duplicate tag.
+- [ ] Applicable consent/privacy, production host allowlist, no personal inputs in telemetry, and live browser event verified; missing authorization is NOT RUN.
+- [ ] Portfolio reporting per [GA4-AI-TRAFFIC-MONITORING.md](GA4-AI-TRAFFIC-MONITORING.md) verified or documented as pending/opt-out. Missing analytics or denied consent is not measured zero; do not infer AI visits from crawler logs.
+
 ## GEO / AI-search readiness
 - [ ] Important pages answer/define the core topic early where appropriate.
 - [ ] Factual blocks can be understood without surrounding fluff.
