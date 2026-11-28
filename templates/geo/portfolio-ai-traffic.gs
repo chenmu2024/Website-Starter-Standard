@@ -2,6 +2,8 @@
 // Run setup once as the GA4 owner/Viewer. No website code or GA configuration is modified.
 const TZ = 'Asia/Singapore';
 const EMAIL = ''; // optional override; defaults to the authorized Google account
+// Fill if the Google account also accesses non-owner properties. Empty = all authorized Web streams.
+const ONLY_PROPERTIES = [];
 const AI = ['ChatGPT','Perplexity','Claude','Gemini','Copilot','DeepSeek','Grok','Kimi','Doubao','Poe','Qwen','Other AI'];
 const HEADER = ['Date (property timezone)','Property','Stream ID','Default website host','Total sessions','AI sessions','AI share',...AI,'Status','Fetched at'];
 const DISCOVERY = ['Property','Stream ID','Default URI','Measurement ID','Host','Status'];
@@ -34,7 +36,7 @@ function page_(get,key) {
 }
 function properties_() {
   const accounts=page_(token=>AnalyticsAdmin.AccountSummaries.list({pageSize:200,...(token?{pageToken:token}:{})}),'accountSummaries');
-  return [...new Set(accounts.flatMap(a=>(a.propertySummaries||[]).map(p=>p.property)))];
+  return [...new Set(accounts.flatMap(a=>(a.propertySummaries||[]).map(p=>p.property)))].filter(p=>!ONLY_PROPERTIES.length||ONLY_PROPERTIES.includes(p));
 }
 function streams_(property) {
   return page_(token=>AnalyticsAdmin.Properties.DataStreams.list(property,{pageSize:200,...(token?{pageToken:token}:{})}),'dataStreams')
@@ -69,6 +71,7 @@ function sheet_(ss,name,head) {
 }
 function replace_(sh,head,rows) {
   const old=sh.getLastRow();
+  if(rows.length+1>sh.getMaxRows())sh.insertRowsAfter(sh.getMaxRows(),rows.length+1-sh.getMaxRows());
   if(rows.length)sh.getRange(2,1,rows.length,head.length).setValues(rows);
   if(old>rows.length+1)sh.getRange(rows.length+2,1,old-rows.length-1,head.length).clearContent();
 }
@@ -128,7 +131,7 @@ function dailyReport() {
         completed++;
       }catch(e){errors.push(prop+': '+String(e).slice(0,300));}
     }
-    if(!completed&&errors.length)throw Error(errors.join('\n'));
+    if(!completed)throw Error(errors.length?errors.join('\n'):'No readable Web streams with completed reports.');
     const failed=new Set(errors.map(s=>s.split(':')[0]));
     for(const row of map.values())if(failed.has(String(row[1])))row[HEADER.length-2]='STALE: latest run failed/skipped';
     replace_(sh,HEADER,[...map.values()].sort((a,b)=>key_(b,TZ).localeCompare(key_(a,TZ))));
