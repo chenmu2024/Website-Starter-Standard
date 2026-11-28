@@ -1,0 +1,19 @@
+# Portfolio GA4 / AI traffic monitoring
+Free-first companion to GEO-GROWTH-STANDARD.md. This is a read-only reporting workflow, not an authorization bypass.
+
+## Ownership and discovery
+- Inventory live canonical hosts, their repository, owner, GA4 property ID, web stream ID, measurement ID, consent/privacy requirements and verification date. Include preview-only hosts separately; no production tracking on preview. Existing valid GA4 installations remain unchanged.
+- Do not assume all GitHub repositories are deployed. Compare live HTML, browser tag execution (consent accepted/rejected where applicable), and GA4 DebugView/Realtime for the correct property. HTML missing a tag is NOT RUN for runtime injection; GTM alone is not proof of GA4. Do not enter fake measurement IDs.
+- Prefer one web stream per independent host, retaining all existing properties. A portfolio property with distinct web streams is acceptable where common ownership/access and configuration are appropriate. Do not inject a second tracker into a site that already has a working tracker. Never count overlapping properties twice. Do not share one stream among unrelated hosts; if legacy shared streams exist, mark site attribution unresolved until verified.
+- Configure consent as applicable, privacy disclosure, CSP and host allowlist. Never transmit user-entered text, uploaded file contents, email addresses, private URLs, or other personal data to GA4. Exclude local/dev/preview. No change to existing Ads, SEO, canonical, tool functionality or storage without evidence.
+
+## Daily reporting
+Use Google Apps Script, Sheets and free GA4 Admin/Data APIs. One installation with a Google account holding Viewer access to the intended properties; all other properties are excluded unless explicitly selected by the owner. Admin discovery uses accountSummaries with pagination; list web streams and confirm stream-to-host mapping against an approved inventory. GA4 date follows each property's time zone.
+- Report date, host, property/stream, total sessions, ChatGPT, Perplexity, Claude, Gemini, Copilot, other recognized AI, AI share; distinguish zero, missing and failed. Treat only session-source/medium or AI channel evidence as observed AI attribution. No crawler traffic or inference from direct traffic.
+- Use streamId for distinct verified web streams; do not sum hostName session breakdowns as a globally unique count. Use separate totals report to guard against source cardinality/thresholding; flag data-loss/threshold warnings. Never label GA4 traffic as exact unique humans.
+- Recollect recent three complete calendar dates, idempotently replace successful property/stream/date keys; failures retain prior data with stale flag. Explicit pagination and quota/runtime guards. Send daily aggregate email with per-site rows, failed/unknown coverage and Sheet link; no user-level data.
+- Use free quotas only, no third-party connectors, external server or purchased domain. Monitor runtime and split batches if needed. OAuth and first live run require owner authorization; verify the actual Sheet rows and trigger, not just code.
+- Sources: https://developers.google.com/apps-script/advanced/analyticsadmin ; https://developers.google.com/apps-script/advanced/analyticsdata ; https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema
+
+## Launch acceptance
+Record site inventory, measured or pending GA4 status, existing vs new stream, production browser request and correct property event, consent verification, privacy update, daily collector verified status. Pending credentials = NOT RUN; no invented PASS. Tracking is optional if owner explicitly opts out or privacy/legal constraints make it inapplicable. No AI referrals before tracking installation can be reconstructed from GA4. Citation/visibility and crawler monitoring remain separate.
