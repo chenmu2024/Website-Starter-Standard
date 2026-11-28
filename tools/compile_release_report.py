@@ -20,6 +20,16 @@ def classify(kind, evidence):
         warnings = summary.get("warning", 0)
         return ("FAIL" if errors else "PASS",
                 f"Offline static SEO scan: {errors} errors, {warnings} warnings")
+    if kind == "geo":
+        checks = evidence.get("checks")
+        if (evidence.get("version") != 1 or evidence.get("kind") != "geo-offline"
+                or not isinstance(checks, list) or not checks
+                or not all(isinstance(c, dict) and c.get("status") in {"PASS","FAIL"}
+                           and c.get("id") and c.get("detail") for c in checks)):
+            return "FAIL", "Invalid or empty GEO audit evidence"
+        if evidence.get("status") != "PASS" or any(c["status"] != "PASS" for c in checks):
+            return "FAIL", "Configured offline GEO checks failed"
+        return "PASS", "Configured initial HTML and artifact GEO checks passed; not actual AI visibility"
     if kind == "calculation":
         status = evidence.get("status")
         if status == "PASS":

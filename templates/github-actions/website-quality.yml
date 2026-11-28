@@ -12,6 +12,7 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     env:
+      GEO_CONTRACT: tests/geo-contract.json
       SITE_DIR: dist
       BASE_URL: https://replace-me.invalid
       PRODUCT_KIND: REPLACE_ME
@@ -37,6 +38,8 @@ jobs:
           test "$CORE_TEST_COMMAND" != "REPLACE_ME"
           test "$BROWSER_TEST_COMMAND" != "REPLACE_ME"
           test -f tools/seo_audit.py
+          test -f tools/geo_audit.py
+          test -f "$GEO_CONTRACT"
           if test "$PRODUCT_KIND" = "calculator"; then
             test "$CALC_RUNTIME_COMMAND" != "REPLACE_ME"
             test -f tools/validate_calculation_cases.py
@@ -71,6 +74,8 @@ jobs:
           fi
           python tools/seo_audit.py --site-dir "$SITE_DIR" --base-url "$BASE_URL" \
             --policy-json "$POLICY" --output release-evidence/seo.json --fail-on error
+      - name: Audit configured GEO evidence in actual build
+        run: python tools/geo_audit.py --site-dir "$SITE_DIR" --base-url "$BASE_URL" --contract "$GEO_CONTRACT" --output release-evidence/geo.json
       - name: Execute independent calculator golden cases (when applicable)
         if: env.PRODUCT_KIND == 'calculator'
         shell: bash

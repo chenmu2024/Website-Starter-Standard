@@ -103,6 +103,10 @@ Third-party GEO scores are diagnostic, **not** Google ranking scores or required
 
 Google's generative-AI search features do not require special AI-only markup or a separate GEO stack. The standard therefore treats GEO as an extension of strong SEO: crawlable content, unique value, clear entities, primary-source evidence, useful page structure, and extractable answers. `llms.txt` may be used for interoperability with other systems, but it is not required for Google Search or Google's generative-AI search features.
 
+## GEO engineering toolkit
+
+Use `tools/geo_audit.py` with `templates/geo/contract.example.json` customized to the actual built site; `tools/geo_report.py` analyzes genuine logs; `tools/geo_portfolio.py` consolidates per-site local evidence. Both downstream quality workflow templates now execute the configured offline audit. Read `GEO-PROMPT-RESEARCH.md`, `GEO-DISTRIBUTION-PLAYBOOK.md`, `GEO-ANALYTICS.md` and `templates/geo/README.md` for setup. Offline PASS verifies configured evidence presence only, not source truth, live crawler access or AI visibility. No external outcome is a release prerequisite.
+
 ## GEO growth beyond on-page SEO
 
 For new sites and major GEO upgrades, follow `GEO-GROWTH-STANDARD.md` alongside the existing gates. Plan real user-task answers and reproducible evidence, build legitimate external mentions where useful, and distinguish measured AI citations, referrals and conversions. Actual third-party coverage and AI traffic do not block launch. No extra paid service or mandatory agent integration.

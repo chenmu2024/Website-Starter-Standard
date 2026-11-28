@@ -9,6 +9,12 @@
       "file": "seo.json"
     },
     {
+      "id": "geo",
+      "type": "geo",
+      "required": true,
+      "file": "geo.json"
+    },
+    {
       "id": "browser",
       "type": "playwright",
       "required": true,

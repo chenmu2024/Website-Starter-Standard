@@ -18,6 +18,10 @@ This repository is a shared standard, not a magic global GitHub Actions runner. 
 5. For Cloudflare Pages branch previews, preview_noindex_via=header is permitted in the offline preview policy only if the post-deployment X-Robots-Tag noindex is actually verified. Otherwise choose preview_noindex_via=meta and generate raw preview meta directives for all HTML.
 6. Use branch protection or required status checks for the quality job once it is proven stable. The shared standard cannot configure repository branch protection automatically.
 
+## GEO engineering adoption (new sites / major upgrades)
+
+Copy `tools/geo_audit.py` and `templates/geo/contract.example.json` as `tests/geo-contract.json`; replace every placeholder with real project evidence, expected raw snippets, actual artifact paths and a contiguous robots directive block. Both quality templates require the audit; P1 manifest must require type `geo` with file `geo.json`. For SSR use real raw response captures or adapt the harness. Manual review remains required under the growth standard; the offline check cannot establish truth or live access. Use local report/portfolio tools as needed, not mandatory paid analytics. Existing downstream copies are not automatically changed.
+
 ## B. Avoid CI that only checks a template
 
 - BUILD_COMMAND must perform an actual production or preview build and leave SITE_DIR with index.html.

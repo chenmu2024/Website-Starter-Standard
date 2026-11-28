@@ -87,7 +87,7 @@ Sample important indexable pages and record whether critical SEO content is pres
 | Observed AI referrals and conversions, attribution limits | P2 | | |
 | Real agent integration/doc tests, security and cost if selected | P3 | | |
 
-Record logs, observed dates, source, production commit and 30/60/90-day follow-up. External publication or AI traffic is not a release blocker; missing data is NOT RUN, never PASS. Apply relevant P0/P1 rules and release-state boundaries.
+Record logs, observed dates, source, production commit and 30/60/90-day follow-up. Attach actual `geo.json` from `tools/geo_audit.py` and separately document human review, live policy and limitations; offline PASS is not AI visibility evidence. External publication or AI traffic is not a release blocker; missing data is NOT RUN, never PASS. Apply relevant P0/P1 rules and release-state boundaries.
 
 ## 4A. Page-type trust / structured-data evidence
 

@@ -77,6 +77,10 @@ New site / major SEO-GEO upgrade: complete task map, original asset/provenance, 
 
 Do not modify downstream repositories or deploy automatically from changes to this shared standard. Apply during each site's authorized build/maintenance; use real downstream checks. Do not chase arbitrary completeness beyond mature competitor task utility and verified scope.
 
+### Engineering implementation
+
+For new sites and major GEO upgrades customize `templates/geo/contract.example.json` as `tests/geo-contract.json`, copy `tools/geo_audit.py`, and execute against actual built HTML via the downstream quality workflow. Required offline GEO evidence joins the release manifest; source correctness, real visibility, live CDN/bot policy and manual review are separate evidence, not established by string checks. For projects without static HTML artifacts adapt the harness to captured raw server HTML and record the limitation. Do not weaken preview noindex to pass. Use `GEO-PROMPT-RESEARCH.md`, `GEO-DISTRIBUTION-PLAYBOOK.md`, `GEO-ANALYTICS.md`, `templates/geo/CONTENT-ASSET-TEMPLATE.md`, `tools/geo_report.py`, and `tools/geo_portfolio.py`. No automatic external posting or AI queries.
+
 ## 10. Reference links and case-study limits
 
 - Google Search AI features: https://developers.google.com/search/docs/appearance/ai-features

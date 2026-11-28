@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "id": "example",
+      "domain": "replace-me.invalid",
+      "audit": "evidence/example/geo.json",
+      "report": "evidence/example/observations.json",
+      "review_date": null,
+      "next_action": "Configure actual project"
+    }
+  ]
+}

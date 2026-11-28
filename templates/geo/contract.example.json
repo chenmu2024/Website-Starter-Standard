@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "brand": "REPLACE_ME",
+  "measurement_plan": "REPLACE_ME",
+  "distribution_plan": "REPLACE_ME",
+  "crawler_policy": "REPLACE_ME",
+  "robots_directives": [
+    "REPLACE_ME"
+  ],
+  "routes": [
+    {
+      "route": "/",
+      "html": "index.html",
+      "visible_phrases": [
+        "REPLACE_ME"
+      ],
+      "proof_assets": [
+        {
+          "url": "https://replace-me.invalid/",
+          "claim": "REPLACE_ME",
+          "method": "REPLACE_ME",
+          "source_version": "REPLACE_ME",
+          "limitations": "REPLACE_ME",
+          "license": "REPLACE_ME",
+          "reproduction": "REPLACE_ME",
+          "update_trigger": "REPLACE_ME",
+          "visible_excerpt": "REPLACE_ME"
+        }
+      ]
+    }
+  ],
+  "llms_path": null
+}

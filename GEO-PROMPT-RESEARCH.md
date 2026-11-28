@@ -1,0 +1,7 @@
+# GEO prompt research execution
+
+Use approved keyword/intent maps first. Start from actual non-brand queries and ranking URLs, competitor help pages, user questions, Search Console and relevant community threads. Record source URL/date and distinguish observed questions from hypothetical paraphrases. Do not treat generated prompts as search volume. Do not widen approved scope.
+
+For each primary task select discovery, comparison, how-to, compatibility, and separately brand-validation questions when useful. Keep exact wording, locale, language, intent, platform/model/search mode and fixed ID. Avoid brand priming in non-brand prompts. Run independent fresh sessions, capture sanitized answer and actual linked sources, check citation destinations and record invalid/not-run attempts. A prompt with changed wording gets a new ID. Compare the same panel, conditions and denominator; daily groups are not random samples. For competitor gap analysis compare observed competitor mentions per cohort and review which sources were cited; do not infer causation. If a source is inaccessible, record unknown.
+
+Use templates/geo/prompt-observations.csv and tools/geo_report.py. The script does not collect prompts or AI responses; no paid API or automated account scraping. Measure before/after only with comparable panels; record changes in deployment and other confounders. Refer to GEO-GROWTH-STANDARD.md.

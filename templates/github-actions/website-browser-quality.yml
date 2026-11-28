@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
+      GEO_CONTRACT: tests/geo-contract.json
       SITE_DIR: dist
       SEO_BASE_URL: https://replace-me.invalid
       BUILD_COMMAND: npm run build
@@ -48,6 +49,8 @@ jobs:
           test -f tests/indexation-policy.preview.json
           test -f "$RELEASE_EVIDENCE_MANIFEST"
           test -f tools/seo_audit.py
+          test -f tools/geo_audit.py
+          test -f "$GEO_CONTRACT"
           test -f tools/compile_release_report.py
           test -f tools/validate_export_artifacts.py
           test -f playwright.config.ts
@@ -66,8 +69,8 @@ jobs:
           path = os.environ["RELEASE_EVIDENCE_MANIFEST"]
           manifest = json.load(open(path, encoding="utf8"))
           required = {item["id"]: item["required"] for item in manifest.get("checks", [])}
-          if not required.get("seo") or not required.get("browser"):
-              raise SystemExit("SEO and browser checks must be required in the release evidence manifest")
+          if not required.get("seo") or not required.get("browser") or not required.get("geo"):
+              raise SystemExit("SEO, GEO and browser checks must be required in the release evidence manifest")
           if os.environ["PRODUCT_KIND"] == "calculator" and not required.get("calculation"):
               raise SystemExit("Calculator projects must require calculation evidence")
           if os.environ["EXPORT_MANIFEST"] != "REPLACE_ME" and not required.get("exports"):
@@ -93,6 +96,8 @@ jobs:
           python tools/seo_audit.py --site-dir "$SITE_DIR" --base-url "$SEO_BASE_URL" \
             --policy-json tests/indexation-policy.preview.json \
             --output release-evidence/seo.json --fail-on error
+      - name: Audit configured GEO evidence in actual build
+        run: python tools/geo_audit.py --site-dir "$SITE_DIR" --base-url "$SEO_BASE_URL" --contract "$GEO_CONTRACT" --output release-evidence/geo.json
       - name: Run independent calculator golden cases (calculator only)
         if: env.PRODUCT_KIND == 'calculator'
         shell: bash
