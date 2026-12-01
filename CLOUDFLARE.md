@@ -2,6 +2,8 @@
 
 This is a per-project release **execution** gate, not SEO opportunity research. It applies to Cloudflare Pages or Workers when used; adapt framework-specific details in the project. Deployment evidence is separate from source tests, Google/Bing indexing and real AI citations.
 
+Apply [FREE-INFRASTRUCTURE-STANDARD.md](FREE-INFRASTRUCTURE-STANDARD.md) for portfolio capacity, free-tier account/billing checks, build trigger discipline, and portable backup/restore before provisioning or changing infrastructure. Verify actual dashboard evidence separately; no account creation or migration is implied.
+
 ## 1. Record project configuration
 
 - Repository and immutable source commit:
