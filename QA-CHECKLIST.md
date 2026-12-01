@@ -148,6 +148,13 @@
 - [ ] Form labels, accessible errors and complete empty/loading/invalid/disabled/success state behavior were exercised where applicable.
 - [ ] P0/P1 interaction, accessibility, layout, SEO or functionality blockers are closed before release acceptance.
 
+## P0 free infrastructure and portfolio operations (new sites / infrastructure changes)
+- [ ] `FREE-INFRASTRUCTURE-STANDARD.md` applied; cost budget, required services, free-tier quota and graceful exhaustion documented; no unapproved paid dependencies or quota bypass.
+- [ ] Actual account/plan, spending protection, quota usage and scoped deployment permissions verified or explicitly NOT RUN with follow-up.
+- [ ] Production/preview and CI triggers are bounded without weakening required checks; routine maintenance is monthly via GitHub Actions where applicable, with no unchanged-content deployment.
+- [ ] Independent backup and portable restore procedure documented; actual backup/restore evidence distinguished from simulation and NOT RUN.
+- [ ] Private portfolio inventory updated without secrets, with account-level usage, domain renewal and recovery status.
+
 ## Technical / production
 - [ ] Production build succeeds.
 - [ ] No primary-route 404s.
