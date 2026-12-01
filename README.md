@@ -123,6 +123,7 @@ Historical OPC-inspired screening material has moved out of the implementation g
 
 ## Owner defaults
 
+- [FREE-INFRASTRUCTURE-STANDARD.md](FREE-INFRASTRUCTURE-STANDARD.md) is mandatory for new sites and infrastructure changes: USD 0 recurring infrastructure budget (excluding domain costs), compliant account ownership, current free quotas, build/CI discipline, monthly GitHub maintenance, billing safeguards, and independently recoverable backups. Existing sites adopt incrementally; no automatic account creation, migration, paid upgrades or quota circumvention.
 - Approved keywords, search intent and committed functionality from the research handoff must not be silently changed.
 - Do not add pages for unapproved demand assumptions; send new opportunity questions back to `gefei-seo`.
 - Prefer zero/freemium infrastructure until traffic or revenue validates paid services.

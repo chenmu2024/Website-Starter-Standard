@@ -132,6 +132,8 @@ Do not spend full-audit model/API cost on every trivial commit. Prefer determini
 
 ## 7. Cost discipline
 
+**Mandatory:** read and apply `FREE-INFRASTRUCTURE-STANDARD.md` before architecture, deployment or infrastructure changes. Default recurring infrastructure budget is USD 0 excluding approved domain costs; no unapproved paid dependencies or quota circumvention. Use static/local computation where possible, actual account-level usage and billing evidence, monthly GitHub-only maintenance where suitable, and independent backup/restore. Do not create extra accounts or migrate live sites automatically. Record missing account checks as NOT RUN; preserve required QA and existing approved scope.
+
 Unless meaningful traffic or revenue is already validated, prefer zero/freemium infrastructure:
 
 - Static or edge hosting where practical.
