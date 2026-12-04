@@ -12,6 +12,8 @@
 
 ## 2. Design read before implementation
 
+For new sites and major redesigns, first follow `ui-engineering/README.md`: current best-in-class cross-industry UI research precedes direct competitor task analysis. Compare three runnable variants; detailed references below are selected from the broader research, not a replacement for it.
+
 Document in the project's `DESIGN.md`:
 
 - Page kind(s), audience, primary task, target locale(s), trust/brand constraints, conversion intent, and what must remain unchanged.

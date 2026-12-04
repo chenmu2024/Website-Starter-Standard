@@ -27,6 +27,12 @@
       "file": "visual-report.json"
     },
     {
+      "id": "ui-contract",
+      "type": "ui-contract",
+      "required": false,
+      "file": "ui-contract.json"
+    },
+    {
       "id": "exports",
       "type": "exports",
       "required": false,

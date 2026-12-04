@@ -25,6 +25,8 @@ A calculator website can contain an Operate tool page and a Read help article; d
 
 ## 2. Required workflow for new or substantially changed UI
 
+Apply the mandatory major-UI evidence gate in `ui-engineering/qa/RELEASE-GATE.md`; screenshot review independence and actual state captures are required. A narrow repair does not trigger full redesign.
+
 1. **Capture product truth:** target user, core job, user-visible copy, units/calculations, languages, known legal/trust constraints, owned keywords, important paths, success criteria. Existing facts must not be reinvented to fit a design style.
 2. **Capture incumbent design:** inspect actual relevant files, framework/version, shared components, CSS tokens, screenshots if a browser is available, navigation, responsive layout, accessibility behavior, current functional states, analytics and SEO baselines.
 3. **Diagnose before fixing:** collect observable failures; separate deterministic code issues, rendered-browser evidence, design criticism, UX/user-task concerns, SEO regressions, and subjective style choices.

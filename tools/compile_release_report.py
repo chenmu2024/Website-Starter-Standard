@@ -79,6 +79,13 @@ def classify(kind, evidence):
         if skipped:
             return "PARTIAL", f"Browser tests passed={expected}, skipped={skipped}"
         return "PASS", f"{expected} browser test results passed"
+    if kind == "ui-contract":
+        errors = evidence.get("errors")
+        if not isinstance(errors, list) or evidence.get("status") != "PASS" or errors:
+            return "FAIL", "UI evidence contract incomplete or failed"
+        if evidence.get("meaning") != "Evidence completeness only; not visual quality certification":
+            return "FAIL", "Unrecognized UI evidence contract report"
+        return "PASS", "UI evidence completeness passed; aesthetic review is separately documented"
     if kind == "manual":
         status = evidence.get("status")
         if status not in VALID:

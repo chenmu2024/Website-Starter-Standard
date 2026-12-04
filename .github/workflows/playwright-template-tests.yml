@@ -4,11 +4,15 @@ on:
     paths:
       - 'templates/playwright/**'
       - 'tests/fixtures/playwright-site/**'
+      - 'ui-engineering/prototypes/**'
+      - 'tests/ui-lab-smoke.cjs'
       - '.github/workflows/playwright-template-tests.yml'
   pull_request:
     paths:
       - 'templates/playwright/**'
       - 'tests/fixtures/playwright-site/**'
+      - 'ui-engineering/prototypes/**'
+      - 'tests/ui-lab-smoke.cjs'
       - '.github/workflows/playwright-template-tests.yml'
 permissions:
   contents: read
@@ -72,6 +76,8 @@ jobs:
           QA_BASE_URL: http://127.0.0.1:4173
           QA_VISUAL_ROUTES_JSON: '["/"]'
         run: npx playwright test --config=playwright.visual.config.ts --grep "visual snapshot route identifiers"
+      - name: Execute UI prototype lab across browsers
+        run: node tests/ui-lab-smoke.cjs
       - name: Upload real browser execution evidence
         if: always()
         uses: actions/upload-artifact@v4

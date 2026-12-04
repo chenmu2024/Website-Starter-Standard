@@ -21,6 +21,11 @@
 - [ ] Real Cloudflare preview noindex, production HTTP/404/sitemap/robots, actual browser task and zone-level AI/WAF policies verified or marked NOT RUN.
 - [ ] Downstream GitHub quality workflow is truly installed, configured and executed; template existence alone is not reported as implementation.
 
+## UI Engineering V2.0 (new sites / substantial redesign)
+- [ ] Current frontier research precedes competitor function analysis; dated real references meet 5/3/2 criteria.
+- [ ] Three runnable materially different prototypes compared on desktop/mobile and chosen direction frozen in DESIGN.md.
+- [ ] Independent screenshot review, state captures, approved baseline comparisons and evidence completeness gate pass; no missing required evidence or P0/P1 defect.
+
 ## Design system
 - [ ] `DESIGN.md` is project-specific and complete.
 - [ ] Pages use shared tokens/components.

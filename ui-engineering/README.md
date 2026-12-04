@@ -1,0 +1,13 @@
+# UI Engineering V2.0 — mandatory design-to-release workflow
+
+This module is the canonical UI **process** for new sites and substantial redesigns. Root DESIGN.md remains the project visual truth; TASTE, IMPECCABLE, MOTION and VISUAL-REGRESSION policies govern implementation and QA. Do not maintain duplicate engines or fork SEO standards. Small bug fixes use proportionate existing-site checks, not mandatory redesign.
+
+1. After approved build intake, begin UI work with current global frontier research (not competitors): research/FRONTIER-UI.md.
+2. Read preferences/UI-PREFERENCES.md and prior approved feedback; analyze competitor tasks, functionality and UX friction separately. Never equate traffic with design excellence.
+3. Define product task map, mobile-first success, page kinds and 3 distinct runnable high-fidelity prototypes using identical content, representative data and interactions. Compare desktop/mobile captures; use prototypes/PROTOCOL.md. No production route expansion.
+4. Select one direction with explicit tradeoffs and independent visual critique where available. Lock the project DESIGN.md, tokens, route patterns and motion rules before mass implementation. Research may precede prototype code; prototypes are isolated, not production pages.
+5. Build the real core tool page; compare against selected prototype, then complete all approved routes. Use design-patterns, components, motion and mobile guidance. Do not copy reference brand assets or install a UI library just because it is fashionable.
+6. Capture real states, assess accessibility, task success, mobile, performance, ads and SEO, then review screenshots independently of implementer. Run existing Playwright and approved visual baselines. Use qa/RELEASE-GATE.md and the evidence validator.
+7. Release only after required evidence passes; persist accepted DESIGN.md, snapshots and feedback. No automatic redesign during monthly maintenance. Apply RELEASE-STATE-CONTRACT.md; CI PASS does not mean deployment or subjective beauty certification.
+
+For every substantial new build or redesign, copy templates/ui-evidence.example.json to tests/ui-evidence.json and customize, copy tools/validate_ui_evidence.py, store evidence in the target project's reviewed evidence directory, and wire the existing website-browser-quality workflow. See qa/RELEASE-GATE.md. Inability to use real browsers or independent review must be recorded honestly; no invented PASS. Reference source URLs are discovery seeds, not timeless quality endorsements. No paid services, runtime APIs, or new hosting required. 

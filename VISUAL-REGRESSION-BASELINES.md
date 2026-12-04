@@ -6,6 +6,8 @@ A visual snapshot is an approved rendering baseline, not an incidental screensho
 
 ## Required baseline workflow
 
+For new sites and major UI redesigns, baseline comparison is mandatory for approved critical routes before full UI acceptance; first-time generation is candidate-only, not release PASS. Narrow changes retain the documented existing scope. See `ui-engineering/qa/RELEASE-GATE.md`.
+
 1. Copy the P1 Playwright files and `templates/github-actions/website-browser-quality.yml` as described in `DOWNSTREAM-ADOPTION.md`.
 2. Commit `package.json` and `package-lock.json`; do not use an unpinned global Playwright installation.
 3. Set `QA_VISUAL_ROUTES_JSON` to the exact approved routes. Keep `QA_VISUAL_UPDATE='0'` for ordinary CI.
