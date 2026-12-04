@@ -56,3 +56,6 @@ Do not impose a common palette or copy a brand's exact UI. Select the most compe
 
 ## V2.2 implementation resources
 See [popular visual styles](POPULAR-UI-STYLES.md), [component sources](../components/COMPONENT-SOURCES.md), [design engineering](../design-system/DESIGN-ENGINEERING.md) and [signature visuals](../design-patterns/SIGNATURE-VISUALS.md). Research React Bits, Magic UI, Emil Kowalski and relevant current design patterns where suitable. Use verified component licenses and no unnecessary dependencies. Popularity is a discovery signal, not a quality guarantee.
+
+## V3.0 design-to-code craft
+Study https://github.com/Leonxlnx/imagegen-skills and Anthropic frontend design for optional reference-to-code techniques. Use the unified [skill](../SKILL.md), [working examples](../showcase/README.md) and [visual-to-code guide](../visual-to-code/WORKFLOW.md) to convert current reference lessons into real UI. No mandatory external skill installation or image generation.

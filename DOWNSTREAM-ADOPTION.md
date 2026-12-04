@@ -2,7 +2,7 @@
 
 This repository is a shared standard, not a magic global GitHub Actions runner. For new sites and major GEO upgrades, apply `GEO-GROWTH-STANDARD.md`; copy the three `templates/geo/` CSV logs (or use equivalent project logs), fill the GEO project brief and release evidence, and run real downstream checks. Do not treat the example headers or a plan as measured visibility. Changes here do not automatically rewrite or enable CI in WoodLayout, Quilt Calculator, Math Works, CSV-QBO or other sites. Each site must adopt the templates and provide real project-specific commands.
 
-## UI Engineering V2.2 adoption
+## UI Engineering V3.0 adoption
 
 Default: use the lightweight UI workflow and existing browser checks; the copied P1 workflow uses `UI_ENGINEERING_SCOPE=standard-ui` without a formal UI manifest. Only when explicitly requesting advanced UI evidence, choose `major-ui` (legacy strict mode), copy the validator and manifest, require visual and ui-contract in the release manifest and configure reviewed baseline routes. Do not silently remove required checks in existing downstream projects.
 

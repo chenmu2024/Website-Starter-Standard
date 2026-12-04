@@ -1,6 +1,6 @@
 # UI Release Evidence (Per Project/Release)
 
-Default UI Engineering V2.2: a concise actual visual check summary and any available screenshots suffice for UI-specific review. Do not require an independent critic, custom manifest, prototype comparison or visual baseline unless explicitly opted in. Missing checks remain NOT RUN, not a fabricated PASS. Existing substantive release requirements still apply. See `ui-engineering/qa/RELEASE-GATE.md`.
+Default UI Engineering V3.0: a concise actual visual check summary and any available screenshots suffice for UI-specific review. Do not require an independent critic, custom manifest, prototype comparison or visual baseline unless explicitly opted in. Missing checks remain NOT RUN, not a fabricated PASS. Existing substantive release requirements still apply. See `ui-engineering/qa/RELEASE-GATE.md`.
 
 > Copy into each project or release record and fill with **observed facts**. This template is deliberately unfilled. `NOT RUN` is not `PASS`; a report without evidence does not certify an implementation.
 

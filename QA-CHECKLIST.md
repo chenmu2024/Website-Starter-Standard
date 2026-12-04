@@ -21,7 +21,7 @@
 - [ ] Real Cloudflare preview noindex, production HTTP/404/sitemap/robots, actual browser task and zone-level AI/WAF policies verified or marked NOT RUN.
 - [ ] Downstream GitHub quality workflow is truly installed, configured and executed; template existence alone is not reported as implementation.
 
-## UI Engineering V2.2 (new sites / substantial redesign)
+## UI Engineering V3.0 (new sites / substantial redesign)
 - [ ] Current best-in-class UI researched before competitor appearance; original design direction recorded.
 - [ ] Actual desktop/mobile screens inspected when available; material visual and task defects fixed, unrun checks disclosed.
 - [ ] Formal prototypes, independent review and baseline comparison only if explicitly adopted; no unresolved substantive release blocker under existing policies.

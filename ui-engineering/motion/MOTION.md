@@ -3,3 +3,5 @@ Follow root MOTION-SHOWCASE-PROTOCOL.md. Define event→state→feedback, durati
 
 ## V2.2 craft guidance
 Study Emil Kowalski design engineering (https://github.com/emilkowalski/skills), Motion (https://motion.dev/) and selective React Bits/Magic UI examples. Choose whether motion improves the task before coding it: press feedback, active indicator, interruptible panel transition, real result change, functional canvas animation. Prefer subtle fast CSS motion; springs/layout animation only when beneficial. Keep live readings truthful, allow immediate user input and cancel outdated transitions. See ../design-system/DESIGN-ENGINEERING.md and ../components/COMPONENT-SOURCES.md. No required library, animation quota, score or extra gate.
+
+V3.0: use the runnable showcase to study real state feedback and reduced-motion CSS. Integrate motion into original functional interfaces; the optional visual-to-code and polish guides do not add a release gate.
