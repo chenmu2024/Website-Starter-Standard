@@ -1,5 +1,7 @@
 # UI Release Evidence (Per Project/Release)
 
+For major UI, attach the customized UI Engineering V2.0 evidence manifest, validator report, reviewed prototype selection, current frontier research, independent critic findings, and real screenshots. Missing evidence remains NOT RUN; automated completeness is not aesthetic certification. See `ui-engineering/qa/RELEASE-GATE.md`.
+
 > Copy into each project or release record and fill with **observed facts**. This template is deliberately unfilled. `NOT RUN` is not `PASS`; a report without evidence does not certify an implementation.
 
 ## Identity and baseline

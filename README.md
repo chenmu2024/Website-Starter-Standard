@@ -14,7 +14,7 @@ This starter prevents a common failure mode in AI-built websites: development be
 
 1. For a new opportunity, new paid feature or major pivot, read the owner-approved research handoff produced under [gefei-seo](https://github.com/chenmu2024/gefei-seo). Do **not** independently fabricate or redo demand/KD/SERP research. Existing-site repairs do not require reapproval of the business case.
 2. Check the approved handoff against `BUILD-INTAKE-CONTRACT.md`; freeze approved core keywords, key user tasks and existing high-traffic routes. Map one primary intent to one canonical destination in the implementation brief.
-3. Analyze 2–4 high-quality design references.
+3. Apply [UI Engineering V2.0](ui-engineering/README.md): current global frontier UI research first, then competitor tasks, three runnable prototypes and evidence-based selection.
 4. Complete the project PRD and full information architecture.
 5. Customize `DESIGN.md` for the project.
 6. Complete `SEO-GEO-PROJECT-BRIEF.md` and the architecture in `SEO-GEO-QUALITY-GATE.md` before mass page production.
@@ -80,6 +80,10 @@ The P1 layer adds a copyable Playwright suite for Chromium/Firefox/WebKit at 360
 - `DOWNSTREAM-ADOPTION.md` and `templates/github-actions/` — optional copied CI and live post-deploy workflows; downstream commands must be supplied.
 - `QA-CHECKLIST.md` — final acceptance checklist.
 - `.github/PULL_REQUEST_TEMPLATE.md` — change-level compliance checklist.
+
+## UI Engineering V2.0
+
+The integrated [UI engineering module](ui-engineering/README.md) adds frontier research, owner preference feedback, 12 pattern families, runnable prototype comparison, component/motion/mobile guidance, independent visual review and a fail-closed evidence-completeness validator. Existing DESIGN/TASTE/IMPECCABLE/MOTION and Playwright infrastructure remain canonical for their responsibilities. Major UI builds must adopt the contract; the example lab is not certified production UI. No new repository, paid service or runtime dependency.
 
 ## Design references
 

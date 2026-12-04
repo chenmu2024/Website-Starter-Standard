@@ -23,7 +23,9 @@ jobs:
       QA_VISUAL_ROUTES_JSON: '[]'
       QA_VISUAL_DIFF_RATIO: '0.005'
       QA_VISUAL_UPDATE: '0'
-      QA_CAPTURE_SCREENSHOTS: '0'
+      QA_CAPTURE_SCREENSHOTS: '1'
+      UI_ENGINEERING_SCOPE: major-ui
+      UI_EVIDENCE_MANIFEST: tests/ui-evidence.json
       QA_PRIMARY_TASK_SELECTOR: ''
       PRODUCT_KIND: static
       CALC_RUNTIME_COMMAND: REPLACE_ME
@@ -55,6 +57,13 @@ jobs:
           test -f tools/validate_export_artifacts.py
           test -f playwright.config.ts
           test -f tests/e2e/site-quality.spec.ts
+          if test "$UI_ENGINEERING_SCOPE" = "major-ui"; then
+            test -f tools/validate_ui_evidence.py
+            test -f "$UI_EVIDENCE_MANIFEST"
+            test "$QA_VISUAL_ROUTES_JSON" != "[]"
+          else
+            test "$UI_ENGINEERING_SCOPE" = "narrow-fix"
+          fi
           if test "$PRODUCT_KIND" = "calculator"; then
             test "$CALC_RUNTIME_COMMAND" != "REPLACE_ME"
             test -f tests/golden-cases.json
@@ -181,6 +190,9 @@ jobs:
       - name: Compare reviewed visual baselines
         if: env.QA_VISUAL_ROUTES_JSON != '[]' && env.QA_VISUAL_UPDATE != '1'
         run: npx playwright test --config=playwright.visual.config.ts
+      - name: Enforce major UI evidence completeness (normal release only)
+        if: env.UI_ENGINEERING_SCOPE == 'major-ui' && env.QA_VISUAL_UPDATE != '1'
+        run: python tools/validate_ui_evidence.py --manifest "$UI_EVIDENCE_MANIFEST" --evidence-dir release-evidence --output release-evidence/ui-contract.json
       - name: Compile unified release evidence report
         if: always()
         run: |

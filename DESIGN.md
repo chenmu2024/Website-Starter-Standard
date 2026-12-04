@@ -10,7 +10,10 @@
 - Brand personality:
 - Desired perception:
 - Design direction:
-- Design references (2–4):
+- Frontier research record (5 products / 3 domains / 2 analogous tasks, dated captures):
+- Selected prototype and comparison evidence (3 materially different runnable variants):
+- Owner preference record and decision rationale:
+- Detailed design references selected from frontier research (2–4):
 - Why each reference is relevant:
 - What must NOT be copied:
 - Page kind(s) (marketing, content, generator, calculator, game, dashboard):

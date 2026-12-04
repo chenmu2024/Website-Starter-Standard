@@ -36,3 +36,6 @@ The global file instructs Codex to read relevant documents; it cannot guarantee 
 - To remove the integration, delete just the managed block between the two HTML comment markers inside your global `AGENTS.md`; backups are retained.
 
 To test the installer without downloading repos or changing real user settings: `powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\test-codex-global-installer.ps1` from the repository root.
+
+## UI Engineering V2.0
+Existing users re-run the current installer (or update their local standard checkout and managed routing block) and restart local Codex to pick up the integrated UI rules. This does not remotely modify a Windows installation or automatically upgrade downstream sites.
