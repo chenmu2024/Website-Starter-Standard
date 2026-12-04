@@ -11,7 +11,7 @@ Do not start page-level UI implementation until the following are complete:
 1. User task, site goal, permitted cost and implementation scope understood; for new opportunities and pivots, obtain the approved `gefei-seo` research handoff rather than performing independent business screening here.
 2. Read `BUILD-INTAKE-CONTRACT.md`; lock explicitly approved keywords, site scope, existing traffic-critical routes and non-negotiable behaviors. Mark unknown metrics as UNVERIFIED; do not imply research approval.
 3. Implement the approved search intent→canonical-page map; resolve any implementation conflict through the owner rather than silently creating competing SEO pages.
-4. For new UI or substantial redesign, start design work with current global frontier UI research, then competitor functional/task research; compare three runnable high-fidelity prototypes. Follow [UI Engineering V2.0](ui-engineering/README.md).
+4. Start UI design with current global best-in-class UI research, then competitor tasks; autonomously choose the strongest original direction. Follow [UI Engineering V3.0](ui-engineering/README.md) and its [concrete best-UI benchmarks](ui-engineering/research/BEST-UI-BENCHMARKS.md); examine current actual product screens by task and implement the strongest relevant design lessons. Read `ui-engineering/SKILL.md` as the unified design skill; consult its working showcase and art-direction, typography, visual-to-code, component and motion references as useful; make the core tool visually distinctive and polished. No mandatory multi-prototype or independent-review process.
 5. Full project PRD and information architecture completed.
 6. Project-specific `DESIGN.md` completed, including a page-type design read and the task-first controls from `TASTE-UI-PROTOCOL.md`.
 7. `SEO-GEO-PROJECT-BRIEF.md` completed with keyword/intent ownership, indexation, sources, entities, schema, and international rules.
@@ -24,7 +24,7 @@ Then implement the complete planned site, responsive behavior, SEO/GEO, QA, depl
 
 Every project MUST have a project-specific `DESIGN.md` before UI development begins.
 
-The design system must be derived from product context, target users, search intent, brand positioning, and the current frontier research (at least five real products across three domains, two analogous tasks; select the most relevant 2–4 for detailed design decisions). `VoltAgent/awesome-design-md` is a required reference source during design research when applicable, but no site may directly clone a single brand's visual identity.
+The design system must be derived from product context, target users, search intent, brand positioning, and current high-quality frontier UI research; select the most relevant references without fixed counts. `VoltAgent/awesome-design-md` is a required reference source during design research when applicable, but no site may directly clone a single brand's visual identity.
 
 The design system must define at minimum: visual theme, semantic colors, typography, spacing, grid/layout, radii, core components and states, elevation, responsive behavior, media/icon rules, motion, accessibility, design guardrails, and AI implementation notes.
 
@@ -45,7 +45,7 @@ Read `TASTE-UI-PROTOCOL.md` and `IMPECCABLE-UI-QUALITY-GATE.md` before UI creati
 
 ## 3A. UI quality gate and verification evidence
 
-- For new sites/major UI redesigns apply `ui-engineering/qa/RELEASE-GATE.md`, actual screenshot review and `tools/validate_ui_evidence.py`; missing required evidence or independent review blocks full UI acceptance. Scope narrow repairs proportionately; preserve all approved requirements.
+- Follow the lightweight UI review in `ui-engineering/qa/RELEASE-GATE.md`: inspect actual desktop/mobile screens when available, refine material defects, and report limitations. Formal UI evidence validator, independent reviewer and visual baselines are optional unless explicitly adopted. Preserve existing required tests and product/security/accessibility/SEO obligations.
 
 - Apply the **review process** in `IMPECCABLE-UI-QUALITY-GATE.md` to meaningful new or modified UI; Impeccable software installation itself is **not** mandatory.
 - Classify the visitor goal **per surface**: Operate (tool/workspace), Read (article/help), Persuade (marketing), Experience (showcase). A tool's landing page and its interactive workspace may have different priorities.

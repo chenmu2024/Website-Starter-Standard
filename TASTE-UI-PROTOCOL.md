@@ -12,14 +12,14 @@
 
 ## 2. Design read before implementation
 
-For new sites and major redesigns, first follow `ui-engineering/README.md`: current best-in-class cross-industry UI research precedes direct competitor task analysis. Compare three runnable variants; detailed references below are selected from the broader research, not a replacement for it.
+For new sites and major redesigns, first follow `ui-engineering/README.md`: current best-in-class cross-industry UI research precedes direct competitor task analysis. Choose the strongest direction autonomously; prototype comparisons and detailed research records are optional. The lightweight default in UI Engineering V3.0 controls process scope.
 
 Document in the project's `DESIGN.md`:
 
 - Page kind(s), audience, primary task, target locale(s), trust/brand constraints, conversion intent, and what must remain unchanged.
 - One-sentence design read: `<page kind> for <audience>; <visual personality>; <task/brand constraints>`.
 - Three **proposed** 1–10 controls: `DESIGN_VARIANCE` (structural novelty), `MOTION_INTENSITY` (animation), `VISUAL_DENSITY` (information per viewport). These are design shorthand, not acceptance metrics.
-- 2–4 relevant design references, what is learned from each, what will not be copied, and a component/token map.
+- Relevant design references, what is learned from each, what will not be copied, and a component/token map.
 - First-screen priorities: what the user can **actually do** without scrolling, not just what marketing copy they can see.
 
 Suggested starting points (tune per site rather than treating as mandates):

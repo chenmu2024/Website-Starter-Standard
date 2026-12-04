@@ -9,11 +9,13 @@
 - Primary user task:
 - Brand personality:
 - Desired perception:
-- Design direction:
-- Frontier research record (5 products / 3 domains / 2 analogous tasks, dated captures):
-- Selected prototype and comparison evidence (3 materially different runnable variants):
+- Design direction (choose an original coherent style from current research; see ui-engineering/research/POPULAR-UI-STYLES.md):
+- Original art direction, typography and signature functional visual (see ui-engineering/SKILL.md; optional showcase/visual-to-code references):
+- Signature functional visual and component/motion references (concise; see ui-engineering/design-patterns/SIGNATURE-VISUALS.md and ui-engineering/components/COMPONENT-SOURCES.md):
+- Current best-in-class UI references and useful lessons (use ui-engineering/research/BEST-UI-BENCHMARKS.md; concise URLs, visual strengths and concrete implementation decisions, no fixed count):
+- Chosen visual direction and core screen (prototype comparison optional):
 - Owner preference record and decision rationale:
-- Detailed design references selected from frontier research (2–4):
+- Detailed design references selected from frontier research (as useful):
 - Why each reference is relevant:
 - What must NOT be copied:
 - Page kind(s) (marketing, content, generator, calculator, game, dashboard):
