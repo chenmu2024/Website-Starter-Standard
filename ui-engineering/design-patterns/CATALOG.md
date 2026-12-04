@@ -1,4 +1,5 @@
 # Twelve pattern families (research starting points, not skins)
+See [task-specific concrete product benchmarks](../research/BEST-UI-BENCHMARKS.md) for reference selection and specific transferable design qualities.
 | Family | Primary surface | Signature interaction | Mobile adaptation | Distinctive visual asset |
 |---|---|---|---|---|
 | Precision Engineering | dimensioned workspace + inspector | parameter→model/result | canvas priority + bottom sheet | original CAD grid and measurements |

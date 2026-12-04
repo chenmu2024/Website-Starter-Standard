@@ -10,7 +10,7 @@
 - Brand personality:
 - Desired perception:
 - Design direction:
-- Current best-in-class UI references and useful lessons (concise, no fixed count):
+- Current best-in-class UI references and useful lessons (use ui-engineering/research/BEST-UI-BENCHMARKS.md; concise URLs, visual strengths and concrete implementation decisions, no fixed count):
 - Chosen visual direction and core screen (prototype comparison optional):
 - Owner preference record and decision rationale:
 - Detailed design references selected from frontier research (as useful):
