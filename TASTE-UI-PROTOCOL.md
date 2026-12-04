@@ -12,7 +12,7 @@
 
 ## 2. Design read before implementation
 
-For new sites and major redesigns, first follow `ui-engineering/README.md`: current best-in-class cross-industry UI research precedes direct competitor task analysis. Choose the strongest direction autonomously; prototype comparisons and detailed research records are optional. The lightweight default in UI Engineering V2.1 controls process scope.
+For new sites and major redesigns, first follow `ui-engineering/README.md`: current best-in-class cross-industry UI research precedes direct competitor task analysis. Choose the strongest direction autonomously; prototype comparisons and detailed research records are optional. The lightweight default in UI Engineering V2.2 controls process scope.
 
 Document in the project's `DESIGN.md`:
 

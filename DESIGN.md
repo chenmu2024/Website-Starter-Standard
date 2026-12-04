@@ -9,7 +9,8 @@
 - Primary user task:
 - Brand personality:
 - Desired perception:
-- Design direction:
+- Design direction (choose an original coherent style from current research; see ui-engineering/research/POPULAR-UI-STYLES.md):
+- Signature functional visual and component/motion references (concise; see ui-engineering/design-patterns/SIGNATURE-VISUALS.md and ui-engineering/components/COMPONENT-SOURCES.md):
 - Current best-in-class UI references and useful lessons (use ui-engineering/research/BEST-UI-BENCHMARKS.md; concise URLs, visual strengths and concrete implementation decisions, no fixed count):
 - Chosen visual direction and core screen (prototype comparison optional):
 - Owner preference record and decision rationale:

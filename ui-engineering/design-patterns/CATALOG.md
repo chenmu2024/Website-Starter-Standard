@@ -15,3 +15,5 @@ See [task-specific concrete product benchmarks](../research/BEST-UI-BENCHMARKS.m
 | Playful Interactive | game board | play/reset | touch first, no accidental zoom | original game art |
 | Developer Workspace | editor/input + output | validate/copy/export | tabs rather than squeezed panes | syntax and diff |
 For each project select by task, then derive a unique composition and brand from current research. Document desktop/mobile layouts, empty/loading/error/success/focus/disabled states, input methods, language expansion, ads and visual evidence. Do not force all 12 into a single product.
+
+V2.2 practical design aids: [STYLE-RECIPES.md](STYLE-RECIPES.md) for coherent style combinations and [SIGNATURE-VISUALS.md](SIGNATURE-VISUALS.md) for product-specific functional visuals. They are suggestions, never a uniform template.

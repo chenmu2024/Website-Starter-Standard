@@ -53,3 +53,6 @@ Start from the **screen/task**, not the industry keyword alone. Examples: "3D ed
 - Finish: examine the rendered first screen and actual interaction, remove generic visual noise and fix obvious roughness. Professional visuals and working user tasks must reinforce each other.
 
 Do not impose a common palette or copy a brand's exact UI. Select the most compelling direction autonomously, implement it, inspect/refine it. Follow the lightweight default; advanced QA remains opt-in.
+
+## V2.2 implementation resources
+See [popular visual styles](POPULAR-UI-STYLES.md), [component sources](../components/COMPONENT-SOURCES.md), [design engineering](../design-system/DESIGN-ENGINEERING.md) and [signature visuals](../design-patterns/SIGNATURE-VISUALS.md). Research React Bits, Magic UI, Emil Kowalski and relevant current design patterns where suitable. Use verified component licenses and no unnecessary dependencies. Popularity is a discovery signal, not a quality guarantee.
