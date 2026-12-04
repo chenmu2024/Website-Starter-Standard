@@ -4,7 +4,7 @@ This repository is a shared standard, not a magic global GitHub Actions runner. 
 
 ## UI Engineering V2.0 adoption
 
-For new sites and substantial UI redesigns, copy `tools/validate_ui_evidence.py`, customize `ui-engineering/templates/ui-evidence.example.json` as `tests/ui-evidence.json`, collect actual reviewed artifacts under `release-evidence/`, and apply the P1 browser workflow with `UI_ENGINEERING_SCOPE=major-ui`. Set real critical routes and reviewed visual routes; keep normal baseline update disabled. A template is not evidence. Narrow maintenance may explicitly use `narrow-fix` with documented scope and existing QA, never for major redesign. See `ui-engineering/qa/RELEASE-GATE.md`.
+For new sites and substantial UI redesigns, copy `tools/validate_ui_evidence.py`, customize `ui-engineering/templates/ui-evidence.example.json` as `tests/ui-evidence.json`, collect actual reviewed artifacts under `release-evidence/`, and apply the P1 browser workflow with `UI_ENGINEERING_SCOPE=major-ui`. Set real critical routes and reviewed visual routes; set both visual and ui-contract required=true in the release-evidence manifest; keep normal baseline update disabled. A template is not evidence. Narrow maintenance may explicitly use `narrow-fix` with documented scope and existing QA, never for major redesign. See `ui-engineering/qa/RELEASE-GATE.md`.
 
 ## A. One-time project integration
 

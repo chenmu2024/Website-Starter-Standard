@@ -3,6 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from tools.validate_ui_evidence import validate, REQUIRED
+from tools.compile_release_report import classify
 
 class UIEvidenceTest(unittest.TestCase):
     def setUp(self):
@@ -41,6 +42,11 @@ class UIEvidenceTest(unittest.TestCase):
     def test_not_run(self):
         self.data["checks"]["visual_baseline"]["status"]="NOT RUN"
         self.assertTrue(validate(self.data,self.root))
+    def test_compiler_contract(self):
+        evidence = {'status':'PASS','errors':[], 'meaning':'Evidence completeness only; not visual quality certification'}
+        self.assertEqual(classify('ui-contract', evidence)[0], 'PASS')
+        evidence['errors']=['missing']
+        self.assertEqual(classify('ui-contract', evidence)[0], 'FAIL')
     def test_duplicate_references(self):
         for r in self.data["research"]: r["url"]="https://same.invalid"
         self.assertTrue(validate(self.data,self.root))

@@ -80,6 +80,19 @@ jobs:
           required = {item["id"]: item["required"] for item in manifest.get("checks", [])}
           if not required.get("seo") or not required.get("browser") or not required.get("geo"):
               raise SystemExit("SEO, GEO and browser checks must be required in the release evidence manifest")
+          if os.environ["UI_ENGINEERING_SCOPE"] == "major-ui":
+              if not required.get("visual") or not required.get("ui-contract"):
+                  raise SystemExit("Major UI must require visual and ui-contract evidence")
+              by_id = {item["id"]: item for item in manifest["checks"]}
+              for key, kind, name in (("visual", "playwright", "visual-report.json"), ("ui-contract", "ui-contract", "ui-contract.json")):
+                  if by_id[key]["type"] != kind or by_id[key]["file"] != name:
+                      raise SystemExit("Incorrect major UI evidence mapping: " + key)
+              ui = json.load(open(os.environ["UI_EVIDENCE_MANIFEST"], encoding="utf8"))
+              visual = json.loads(os.environ["QA_VISUAL_ROUTES_JSON"])
+              browser = json.loads(os.environ["QA_ROUTES_JSON"])
+              critical = ui.get("critical_routes", [])
+              if not critical or not set(critical).issubset(visual) or not set(critical).issubset(browser):
+                  raise SystemExit("Critical UI routes must be covered by browser and visual checks")
           if os.environ["PRODUCT_KIND"] == "calculator" and not required.get("calculation"):
               raise SystemExit("Calculator projects must require calculation evidence")
           if os.environ["EXPORT_MANIFEST"] != "REPLACE_ME" and not required.get("exports"):
@@ -193,8 +206,8 @@ jobs:
       - name: Enforce major UI evidence completeness (normal release only)
         if: env.UI_ENGINEERING_SCOPE == 'major-ui' && env.QA_VISUAL_UPDATE != '1'
         run: python tools/validate_ui_evidence.py --manifest "$UI_EVIDENCE_MANIFEST" --evidence-dir release-evidence --output release-evidence/ui-contract.json
-      - name: Compile unified release evidence report
-        if: always()
+      - name: Compile unified release evidence report (not baseline generation)
+        if: always() && env.QA_VISUAL_UPDATE != '1'
         run: |
           if test -f release-evidence/seo.json && test -f release-evidence/playwright-report.json; then
             python tools/compile_release_report.py \
