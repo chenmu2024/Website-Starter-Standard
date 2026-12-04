@@ -14,7 +14,7 @@ This starter prevents a common failure mode in AI-built websites: development be
 
 1. For a new opportunity, new paid feature or major pivot, read the owner-approved research handoff produced under [gefei-seo](https://github.com/chenmu2024/gefei-seo). Do **not** independently fabricate or redo demand/KD/SERP research. Existing-site repairs do not require reapproval of the business case.
 2. Check the approved handoff against `BUILD-INTAKE-CONTRACT.md`; freeze approved core keywords, key user tasks and existing high-traffic routes. Map one primary intent to one canonical destination in the implementation brief.
-3. Apply [UI Engineering V2.0](ui-engineering/README.md): current global frontier UI research first, then competitor tasks, three runnable prototypes and evidence-based selection.
+3. Apply [UI Engineering V2.1](ui-engineering/README.md): current global best-in-class UI first, then competitor tasks; choose the best direction, build, visually refine.
 4. Complete the project PRD and full information architecture.
 5. Customize `DESIGN.md` for the project.
 6. Complete `SEO-GEO-PROJECT-BRIEF.md` and the architecture in `SEO-GEO-QUALITY-GATE.md` before mass page production.
@@ -81,9 +81,9 @@ The P1 layer adds a copyable Playwright suite for Chromium/Firefox/WebKit at 360
 - `QA-CHECKLIST.md` — final acceptance checklist.
 - `.github/PULL_REQUEST_TEMPLATE.md` — change-level compliance checklist.
 
-## UI Engineering V2.0
+## UI Engineering V2.1 — design quality first
 
-The integrated [UI engineering module](ui-engineering/README.md) adds frontier research, owner preference feedback, 12 pattern families, runnable prototype comparison, component/motion/mobile guidance, independent visual review and a fail-closed evidence-completeness validator. Existing DESIGN/TASTE/IMPECCABLE/MOTION and Playwright infrastructure remain canonical for their responsibilities. Major UI builds must adopt the contract; the example lab is not certified production UI. No new repository, paid service or runtime dependency.
+The integrated [UI engineering module](ui-engineering/README.md) prioritizes best-in-class contemporary design, original product-specific UI, and real visual refinement. The default is research → design/build → inspect/refine. Reference library, patterns, prototype lab and advanced visual QA remain available, but fixed quotas, independent reviews, aesthetic scores and formal UI evidence gates are not mandatory. Existing engineering and required CI checks remain. No new recurring cost.
 
 ## Design references
 

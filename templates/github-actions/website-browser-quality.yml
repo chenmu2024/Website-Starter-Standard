@@ -24,7 +24,7 @@ jobs:
       QA_VISUAL_DIFF_RATIO: '0.005'
       QA_VISUAL_UPDATE: '0'
       QA_CAPTURE_SCREENSHOTS: '1'
-      UI_ENGINEERING_SCOPE: major-ui
+      UI_ENGINEERING_SCOPE: standard-ui # major-ui = explicit advanced evidence opt-in
       UI_EVIDENCE_MANIFEST: tests/ui-evidence.json
       QA_PRIMARY_TASK_SELECTOR: ''
       PRODUCT_KIND: static
@@ -62,7 +62,7 @@ jobs:
             test -f "$UI_EVIDENCE_MANIFEST"
             test "$QA_VISUAL_ROUTES_JSON" != "[]"
           else
-            test "$UI_ENGINEERING_SCOPE" = "narrow-fix"
+            test "$UI_ENGINEERING_SCOPE" = "standard-ui" || test "$UI_ENGINEERING_SCOPE" = "narrow-fix"
           fi
           if test "$PRODUCT_KIND" = "calculator"; then
             test "$CALC_RUNTIME_COMMAND" != "REPLACE_ME"

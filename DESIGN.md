@@ -10,10 +10,10 @@
 - Brand personality:
 - Desired perception:
 - Design direction:
-- Frontier research record (5 products / 3 domains / 2 analogous tasks, dated captures):
-- Selected prototype and comparison evidence (3 materially different runnable variants):
+- Current best-in-class UI references and useful lessons (concise, no fixed count):
+- Chosen visual direction and core screen (prototype comparison optional):
 - Owner preference record and decision rationale:
-- Detailed design references selected from frontier research (2–4):
+- Detailed design references selected from frontier research (as useful):
 - Why each reference is relevant:
 - What must NOT be copied:
 - Page kind(s) (marketing, content, generator, calculator, game, dashboard):

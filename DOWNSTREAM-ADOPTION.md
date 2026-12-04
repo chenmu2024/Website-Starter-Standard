@@ -2,9 +2,9 @@
 
 This repository is a shared standard, not a magic global GitHub Actions runner. For new sites and major GEO upgrades, apply `GEO-GROWTH-STANDARD.md`; copy the three `templates/geo/` CSV logs (or use equivalent project logs), fill the GEO project brief and release evidence, and run real downstream checks. Do not treat the example headers or a plan as measured visibility. Changes here do not automatically rewrite or enable CI in WoodLayout, Quilt Calculator, Math Works, CSV-QBO or other sites. Each site must adopt the templates and provide real project-specific commands.
 
-## UI Engineering V2.0 adoption
+## UI Engineering V2.1 adoption
 
-For new sites and substantial UI redesigns, copy `tools/validate_ui_evidence.py`, customize `ui-engineering/templates/ui-evidence.example.json` as `tests/ui-evidence.json`, collect actual reviewed artifacts under `release-evidence/`, and apply the P1 browser workflow with `UI_ENGINEERING_SCOPE=major-ui`. Set real critical routes and reviewed visual routes; set both visual and ui-contract required=true in the release-evidence manifest; keep normal baseline update disabled. A template is not evidence. Narrow maintenance may explicitly use `narrow-fix` with documented scope and existing QA, never for major redesign. See `ui-engineering/qa/RELEASE-GATE.md`.
+Default: use the lightweight UI workflow and existing browser checks; the copied P1 workflow uses `UI_ENGINEERING_SCOPE=standard-ui` without a formal UI manifest. Only when explicitly requesting advanced UI evidence, choose `major-ui` (legacy strict mode), copy the validator and manifest, require visual and ui-contract in the release manifest and configure reviewed baseline routes. Do not silently remove required checks in existing downstream projects.
 
 ## A. One-time project integration
 
