@@ -113,11 +113,11 @@ Read and apply `SEO-GEO-QUALITY-GATE.md` before changing routes, templates, meta
 - Use the release evidence compiler to combine required checks. Missing, schema-only, skipped, flaky or partial evidence must remain NOT_RUN/PARTIAL/FAIL, never be rewritten as PASS.
 - Read INTERNATIONAL-SEO-AUTOMATION.md and DOWNSTREAM-ADOPTION.md before copying these P1 tools into a project.
 
-## 4E. Analytics (mandatory new-site standard)
+## 4E. Analytics (mandatory baseline, optional GA4)
 
-- Apply [ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md) and copy `templates/analytics/` or implement an equivalent. Use one owner GA4 account, a separate property and Web stream per website, and production hostname/measurement ID configuration; do not create accounts or paid dependencies automatically.
-- Keep analytics disabled for missing/invalid configuration, preview and sensitive pages; respect consent, never transmit personal or user-entered data, avoid duplicate pageviews and keep core tools working without trackers. Preserve existing Cloudflare Web Analytics and distinguish GSC search metrics from GA4.
-- Before claiming integration complete, verify network payloads, consent allow/deny/withdrawal, correct property receipt in Realtime/DebugView and core functionality. Missing owner ID or account access stays explicitly pending/NOT RUN. No additional cron, server or database.
+- Apply [ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md): Cloudflare Web Analytics and Google Search Console are the default for ordinary sites. Verify production analytics and search property/sitemap where access permits; mark missing account evidence pending/NOT RUN, never infer receipt or indexing. Preserve existing tracking.
+- GA4 is OFF by default, optional for paid SaaS, social/referral sites and important growing sites with a clear measurement need. Do not create a GA4 property, copy its adapter, add a Google tag, configure Google Cloud APIs or billing unless selected. GA4 not selected is N/A and never blocks launch. No new cron, server or database.
+- Only if GA4 is selected, use one owner Analytics account, independent property/Web stream per website and `templates/analytics/` or equivalent. Enforce consent, production hostname/ID, privacy-safe payloads, no duplicate collection, core functionality with trackers blocked, and actual Realtime/DebugView verification. Missing owner ID/access remains explicitly pending. Preserve working GA4 on existing sites unless owner approves change.
 
 ## 5. Audit levels
 
