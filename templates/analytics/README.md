@@ -1,6 +1,6 @@
 # GA4 reference adapter
 
-Copy ga4.mjs into your project. It is a reference for safe public pages, not an automatic consent manager or a complete analytics integration. See ../../ANALYTICS-STANDARD.md for mandatory requirements.
+Optional module: GA4 is OFF by default. Ordinary websites use Cloudflare Web Analytics and Search Console; do not copy this adapter or create a GA4 property unless GA4 is explicitly selected. For selected projects, copy ga4.mjs. It is a reference for safe public pages, not an automatic consent manager or a complete analytics integration. See ../../ANALYTICS-STANDARD.md for conditional requirements. No Google Cloud API or billing is required for manual GA4 setup.
 
 Example environment variables (leave empty until provisioned):
 ```dotenv
