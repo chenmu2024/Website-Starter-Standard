@@ -22,7 +22,7 @@ This starter prevents a common failure mode in AI-built websites: development be
 8. Implement the complete planned site, including programmatic/international rules where applicable; proactively use purposeful high-quality motion wherever performance allows, with optional showcase/export governed by `MOTION-SHOWCASE-PROTOCOL.md`.
 9. Run L1 checks during development and collect concrete evidence in `SEO-GEO-RELEASE-EVIDENCE.md`.
 10. Run the L2 release audit, Visual QA, `IMPECCABLE-UI-QUALITY-GATE.md` and `QA-CHECKLIST.md` before launch; record actual UI checks in `UI-RELEASE-EVIDENCE.md`.
-11. Deploy and verify the real production site.
+11. Apply [ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md), provision the approved GA4 property/stream and configure the consent-safe adapter where an ID is available; preserve existing Cloudflare analytics. Deploy and verify the real production site, including actual analytics receipt or explicit pending configuration.
 12. Record a production SEO baseline for later drift/regression checks; use L3 audits when real production data exists.
 
 ## P0 executable quality gates (new)
@@ -124,6 +124,10 @@ Rules from third-party projects are not automatically treated as Google requirem
 ## Business strategy reference
 
 Historical OPC-inspired screening material has moved out of the implementation gate. The original documents remain available through Git history, while new research lives in [gefei-seo](https://github.com/chenmu2024/gefei-seo). This repository only consumes the approved decision and enforces production quality; it does not claim access to paid keyword data.
+
+## Website analytics (GA4)
+
+[ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md) and [templates/analytics/](templates/analytics/) provide the default zero-cost, consent-aware analytics standard and copyable reference adapter for new websites. Existing sites adopt during approved maintenance; no claim of live GA4 data until verified. Cloudflare Web Analytics and Search Console remain independent.
 
 ## Owner defaults
 
