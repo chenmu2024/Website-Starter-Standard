@@ -22,7 +22,7 @@ This starter prevents a common failure mode in AI-built websites: development be
 8. Implement the complete planned site, including programmatic/international rules where applicable; proactively use purposeful high-quality motion wherever performance allows, with optional showcase/export governed by `MOTION-SHOWCASE-PROTOCOL.md`.
 9. Run L1 checks during development and collect concrete evidence in `SEO-GEO-RELEASE-EVIDENCE.md`.
 10. Run the L2 release audit, Visual QA, `IMPECCABLE-UI-QUALITY-GATE.md` and `QA-CHECKLIST.md` before launch; record actual UI checks in `UI-RELEASE-EVIDENCE.md`.
-11. Apply [ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md), provision the approved GA4 property/stream and configure the consent-safe adapter where an ID is available; preserve existing Cloudflare analytics. Deploy and verify the real production site, including actual analytics receipt or explicit pending configuration.
+11. Apply [ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md): default to Cloudflare Web Analytics and Google Search Console; GA4 is optional and off by default. Deploy and verify the production site; record actual analytics receipt or pending account-side verification. GA4 not selected is N/A and never blocks launch.
 12. Record a production SEO baseline for later drift/regression checks; use L3 audits when real production data exists.
 
 ## P0 executable quality gates (new)
@@ -125,9 +125,9 @@ Rules from third-party projects are not automatically treated as Google requirem
 
 Historical OPC-inspired screening material has moved out of the implementation gate. The original documents remain available through Git history, while new research lives in [gefei-seo](https://github.com/chenmu2024/gefei-seo). This repository only consumes the approved decision and enforces production quality; it does not claim access to paid keyword data.
 
-## Website analytics (GA4)
+## Website analytics (low-maintenance default)
 
-[ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md) and [templates/analytics/](templates/analytics/) provide the default zero-cost, consent-aware analytics standard and copyable reference adapter for new websites. Existing sites adopt during approved maintenance; no claim of live GA4 data until verified. Cloudflare Web Analytics and Search Console remain independent.
+[ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md) defines Cloudflare Web Analytics + Google Search Console as the ordinary-site baseline. [templates/analytics/](templates/analytics/) retains the optional GA4 reference adapter for paid/social/growing sites with a clear measurement need. No Google Cloud API, new billing, extra scheduler or GA4 setup is required by default. Existing sites adopt during approved maintenance; preserve working trackers and never claim live data until verified.
 
 ## Owner defaults
 
