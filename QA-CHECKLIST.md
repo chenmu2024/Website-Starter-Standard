@@ -160,6 +160,12 @@
 - [ ] Independent backup and portable restore procedure documented; actual backup/restore evidence distinguished from simulation and NOT RUN.
 - [ ] Private portfolio inventory updated without secrets, with account-level usage, domain renewal and recovery status.
 
+## Analytics (new sites / analytics changes)
+- [ ] ANALYTICS-STANDARD.md applied; individual property/stream and exact production host/ID recorded or explicitly pending owner configuration.
+- [ ] No tag on invalid/missing config, preview or sensitive pages; consent allow/deny/withdraw tested; payloads contain no personal or private data.
+- [ ] One initialization and one eligible pageview per actual load/route change; core tool works with analytics blocked; no unapproved paid dependencies.
+- [ ] Production tag and correct GA4 Realtime/DebugView receipt separately verified or NOT RUN with reason; preserve Cloudflare analytics and record metric definitions.
+
 ## Technical / production
 - [ ] Production build succeeds.
 - [ ] No primary-route 404s.
