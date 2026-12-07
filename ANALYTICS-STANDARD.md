@@ -1,6 +1,8 @@
-# Website analytics standard (GA4)
+# Website analytics standard (Cloudflare + Search Console; optional GA4)
 
-Mandatory for new websites; adopt existing sites at approved maintenance without changing their working analytics or production behavior. GA4 Standard is the default optional-at-runtime analytics provider: one owner Analytics account, one property and one Web stream per independent website. Preserve Cloudflare Web Analytics where already enabled; use Search Console for actual Google search clicks and impressions. No new server, database, paid API, GTM container, scheduled job, paid analytics plan or automatic account/property creation is required.
+The basic analytics policy is mandatory for new websites; preserve working analytics on existing websites. Default for ordinary SEO tools, calculators, converters, games and ad-funded traffic sites: Cloudflare Web Analytics on production (where supported and privacy-appropriate) plus Google Search Console for Google search and indexing. Record configuration/ownership or a concrete pending verification; never misrepresent missing data. GA4 is optional, OFF by default, and not a release prerequisite. Consider it only for paid SaaS, social/referral loops, meaningful conversion analysis or important growing sites where the added insight justifies the consent and setup effort. No new Google Cloud project, Admin/Data API, billing activation, server, database, GTM, scheduled job or automatic property creation by default. Retain the reusable GA4 adapter in this starter; do not copy it or add Google tags to ordinary sites unless selected. Existing working GA4 integrations must not be removed or altered without approval.
+
+The following GA4-specific sections apply only when GA4 is explicitly selected for a project. Otherwise mark GA4 NOT APPLICABLE (not pending or failed).
 
 ## 1. One-time project configuration
 
@@ -21,11 +23,18 @@ Mandatory for new websites; adopt existing sites at approved maintenance without
 
 Use standard GA4 events where semantically applicable, custom events only for real user actions. Suggested public events: tool_start, tool_complete, export_success, share_click. Use bounded enumerated tool_id/format parameters, not user content. For paid sites, purchase requires actual confirmed payment, unique opaque nonpersonal transaction_id, currency and accurate value, and deduplication; never count a checkout click as a sale. Do not transmit payment details. The example adapter intentionally excludes purchase until a site-specific reviewed integration is implemented. Mark meaningful success events as key events in GA4 when applicable.
 
-## 4. Acceptance and ongoing operation
+## 4. GA4 acceptance and ongoing operation
 
 Before release: record configuration status, correct ID/host, consent allow/deny/withdraw, no tag on preview or missing config, no duplicate initialization/pageview for full load or SPA navigation, safe payload/URL/referrer inspection, core function under blocked analytics, and performance regression check. After live deployment use browser network/Tag Assistant and GA4 Realtime/DebugView to verify the correct property and representative pageviews/events. Report separately CODE_READY, LIVE_TAG_VERIFIED, GA4_RECEIPT_VERIFIED, or NOT RUN/FAIL, with date, URL and evidence. Never equate a successful build or HTTP 200 with GA4 receipt. Incorrect property, privacy leakage, duplicate collection and core-task breakage are release blockers for the integration; missing owner ID/access is an explicit pending configuration, not a fabricated success.
 
 Compare GA4 users/sessions/views and Cloudflare visits/pageviews only for aligned date range/timezone/host; definitions, consent, blockers and sampling differ. GSC is Google organic search only; it cannot replace all-channel analytics. Optional Looker Studio portfolio dashboard uses existing free connectors; no mandatory scheduled data export or third-party service. During normal monthly GitHub maintenance, review configuration drift and core-function independence; do not add a separate recurring job or hit GA4 API on every build.
+
+## 5. Basic analytics acceptance (all new sites)
+
+- Enable Cloudflare Web Analytics using existing Pages/site settings where available; check the canonical production hostname, deployed beacon and actual dashboard receipt when access permits. Respect applicable privacy requirements; never add a duplicate beacon. If unavailable, document the reason and use an appropriate free alternative only with approval.
+- Add or verify the canonical site in Search Console (prefer DNS domain verification when authorized); submit its actual sitemap and record verification/submission separately from search indexation. Missing owner access is pending, not PASS. External indexing, traffic volume and account-side verification delays do not block a technically ready release.
+- For ad-funded sites use the actual ad network's revenue reports (AdSense when approved); distinguish revenue, pageviews, sessions and search clicks. No mandatory new ad account, ad integration or paid dashboard.
+- Monthly review uses existing dashboards and the existing GitHub maintenance cadence; no additional scheduler. GA4 not selected is N/A and never blocks release. No automatic retrofit of existing sites.
 
 ## Official references
 - https://developers.google.com/analytics/devguides/collection/ga4/web
