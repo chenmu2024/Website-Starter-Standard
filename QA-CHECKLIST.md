@@ -161,10 +161,10 @@
 - [ ] Private portfolio inventory updated without secrets, with account-level usage, domain renewal and recovery status.
 
 ## Analytics (new sites / analytics changes)
-- [ ] ANALYTICS-STANDARD.md applied; individual property/stream and exact production host/ID recorded or explicitly pending owner configuration.
-- [ ] No tag on invalid/missing config, preview or sensitive pages; consent allow/deny/withdraw tested; payloads contain no personal or private data.
-- [ ] One initialization and one eligible pageview per actual load/route change; core tool works with analytics blocked; no unapproved paid dependencies.
-- [ ] Production tag and correct GA4 Realtime/DebugView receipt separately verified or NOT RUN with reason; preserve Cloudflare analytics and record metric definitions.
+- [ ] Cloudflare Web Analytics baseline configured for canonical production site where supported/privacy-appropriate, with beacon/dashboard receipt verified or pending account access; no duplicate beacon.
+- [ ] Search Console property and sitemap submission recorded, or pending owner access; do not infer indexing. Actual ad network revenue reports used where applicable.
+- [ ] GA4 decision recorded: default OFF / N/A; no GA4 property, Google Cloud API, billing or extra scheduler required. GA4 absence does not block launch; preserve any existing working integration.
+- [ ] If GA4 selected only: verify correct property/stream/host/ID, consent allow/deny/withdraw, no tag on preview/private/invalid config, safe payloads, no duplicate pageviews, core function with tracker blocked, and production receipt in Realtime/DebugView; otherwise mark these checks N/A.
 
 ## Technical / production
 - [ ] Production build succeeds.
