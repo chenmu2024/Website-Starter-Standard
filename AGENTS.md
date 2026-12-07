@@ -113,6 +113,12 @@ Read and apply `SEO-GEO-QUALITY-GATE.md` before changing routes, templates, meta
 - Use the release evidence compiler to combine required checks. Missing, schema-only, skipped, flaky or partial evidence must remain NOT_RUN/PARTIAL/FAIL, never be rewritten as PASS.
 - Read INTERNATIONAL-SEO-AUTOMATION.md and DOWNSTREAM-ADOPTION.md before copying these P1 tools into a project.
 
+## 4E. Analytics (mandatory new-site standard)
+
+- Apply [ANALYTICS-STANDARD.md](ANALYTICS-STANDARD.md) and copy `templates/analytics/` or implement an equivalent. Use one owner GA4 account, a separate property and Web stream per website, and production hostname/measurement ID configuration; do not create accounts or paid dependencies automatically.
+- Keep analytics disabled for missing/invalid configuration, preview and sensitive pages; respect consent, never transmit personal or user-entered data, avoid duplicate pageviews and keep core tools working without trackers. Preserve existing Cloudflare Web Analytics and distinguish GSC search metrics from GA4.
+- Before claiming integration complete, verify network payloads, consent allow/deny/withdrawal, correct property receipt in Realtime/DebugView and core functionality. Missing owner ID or account access stays explicitly pending/NOT RUN. No additional cron, server or database.
+
 ## 5. Audit levels
 
 - Where static built HTML is available, optionally run `tools/seo_audit.py` from this standard against that build and inspect the JSON report. Run `python -m unittest discover -s tests -v` when changing the audit tool. Treat the tool as a *partial offline audit*, not a substitute for live crawl, browser QA, field CWV or GSC.
