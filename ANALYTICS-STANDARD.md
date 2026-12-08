@@ -33,7 +33,7 @@ Compare GA4 users/sessions/views and Cloudflare visits/pageviews only for aligne
 
 - Enable Cloudflare Web Analytics using existing Pages/site settings where available; check the canonical production hostname, deployed beacon and actual dashboard receipt when access permits. Respect applicable privacy requirements; never add a duplicate beacon. If unavailable, document the reason and use an appropriate free alternative only with approval.
 - Add or verify the canonical site in Search Console (prefer DNS domain verification when authorized); submit its actual sitemap and record verification/submission separately from search indexation. Missing owner access is pending, not PASS. External indexing, traffic volume and account-side verification delays do not block a technically ready release.
-- For ad-funded sites use the actual ad network's revenue reports (AdSense when approved); distinguish revenue, pageviews, sessions and search clicks. No mandatory new ad account, ad integration or paid dashboard.
+- For ad-funded sites use the actual ad network's revenue reports (Adsterra is the primary platform; AdSense and other networks when approved; see AGENTS.md section 4F); distinguish revenue, pageviews, sessions and search clicks. No mandatory new ad account, ad integration or paid dashboard.
 - Monthly review uses existing dashboards and the existing GitHub maintenance cadence; no additional scheduler. GA4 not selected is N/A and never blocks release. No automatic retrofit of existing sites.
 
 ## Official references
