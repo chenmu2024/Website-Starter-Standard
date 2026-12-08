@@ -119,6 +119,13 @@ Read and apply `SEO-GEO-QUALITY-GATE.md` before changing routes, templates, meta
 - GA4 is OFF by default, optional for paid SaaS, social/referral sites and important growing sites with a clear measurement need. Do not create a GA4 property, copy its adapter, add a Google tag, configure Google Cloud APIs or billing unless selected. GA4 not selected is N/A and never blocks launch. No new cron, server or database.
 - Only if GA4 is selected, use one owner Analytics account, independent property/Web stream per website and `templates/analytics/` or equivalent. Enforce consent, production hostname/ID, privacy-safe payloads, no duplicate collection, core functionality with trackers blocked, and actual Realtime/DebugView verification. Missing owner ID/access remains explicitly pending. Preserve working GA4 on existing sites unless owner approves change.
 
+## 4F. No automatic consent UI or consent logic
+
+**Mandatory owner rule:** do not add visitor consent popups, banners, checkboxes, consent managers, consent scripts, or consent checks to websites using this starter. This applies to advertising, analytics, new builds, and unrelated maintenance or SEO releases. Do not silently change an existing site's ad-loading behavior.
+
+- Prefer integrations whose actual browser behavior does not need prior consent. If a proposed integration needs consent or its behavior is unverified, leave that integration disabled, record the reason, and report the blocker. The website and its core tools must work normally without it. Do not enable non-essential tracking without required consent, fake a consent signal, or interpret approval to install a tag as approval to add a consent mechanism.
+- Section 4E and other standards do not authorize installing a consent mechanism. A change to this rule must be explicitly approved for the specific site before implementation. Do not automatically remove or change existing live consent and advertising settings when adopting the starter.
+
 ## 5. Audit levels
 
 - Where static built HTML is available, optionally run `tools/seo_audit.py` from this standard against that build and inspect the JSON report. Run `python -m unittest discover -s tests -v` when changing the audit tool. Treat the tool as a *partial offline audit*, not a substitute for live crawl, browser QA, field CWV or GSC.
