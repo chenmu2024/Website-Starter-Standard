@@ -40,3 +40,8 @@ Research source: https://github.com/chenmu2024/gefei-seo/blob/main/contracts/RES
 After approval, fill `SEO-GEO-PROJECT-BRIEF.md` with copied keyword/source/intents. Derive UI from `DESIGN.md` and `TASTE-UI-PROTOCOL.md`. Implement/verify technical SEO with `SEO-GEO-QUALITY-GATE.md` and `TECHNICAL-SEO-IMPLEMENTATION.md`; capture real execution status in `SEO-GEO-RELEASE-EVIDENCE.md` and `UI-RELEASE-EVIDENCE.md`; release only when `QA-CHECKLIST.md` passes applicable critical gates.
 
 **No rankings are guaranteed.** Passing an engineering gate proves a check ran, not search engine inclusion or traffic.
+
+
+## Competitor backlink intake (2026-12-10)
+
+For every approved GO website, initiate the [Backlink Intake Contract](https://github.com/chenmu2024/Website-Backlink-Engine/blob/main/standards/BACKLINK-INTAKE.md). Reuse verified competitor evidence; request only missing raw Semrush Backlinks exports for a default 3–5 confirmed competitors, prioritizing successful newer entrants. Preserve role, exact tool URLs, report scope/date and coverage. Derive cite-worthy functions, original reproducible examples, methods and canonical target URLs from actual citations, not copied content. Register a site ID and hand off launch acceptance evidence to Website-Backlink-Engine. After formal acceptance generate private plans/<site_id>/backlink-plan.json for Dot review; missing reports remain awaiting_reports/partial, never fabricated. Missing backlink data alone does not block an otherwise compliant release. All original quality gates and external publication authorization remain unchanged.
