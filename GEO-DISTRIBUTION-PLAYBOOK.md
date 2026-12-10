@@ -16,3 +16,8 @@ Prioritize genuine audience fit and a useful contribution, not DR or posting quo
 Draft a stand-alone useful answer or demo first, disclose ownership, link only when rules permit, obtain owner authorization for actual publication, do not automate spam or invent independent endorsements. Verify accepted public URL, date and content; rejected or pending submissions remain distinct. Respect licensing, community moderation and privacy. Check whether genuine citations and visits appear later, but never treat publication as proof of indexing or AI citation. No mandatory external placement or paid service.
 
 Use the source evidence checklist in GEO-GROWTH-STANDARD.md. Review 30/60/90 days, prioritize sources that real users use and update or retire stale claims.
+
+
+## Backlink Engine handoff (2026-12-10)
+
+Use the private [Website-Backlink-Engine](https://github.com/chenmu2024/Website-Backlink-Engine) and `.agents/skills/backlink-engine/SKILL.md` for ongoing backlink research, channel eligibility, deduplication and evidence review. Handoff: registered site ID, canonical tool URLs, independently verified examples, limitations, privacy/advertising experience, licensing where applicable, and release acceptance evidence. No promotion before formal launch acceptance; unaccepted projects may be researched only. The Portfolio Manager remains the sole ledger of published links and verification status; local distribution logs are supporting evidence, not another backlink total. Existing quality gates and publication authorization remain unchanged.
