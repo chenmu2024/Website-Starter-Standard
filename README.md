@@ -1,6 +1,6 @@
 # Website Starter Standard
 
-A reusable **implementation and release standard** for AI-assisted websites: architecture, UI, mobile performance, page quality, technical SEO, accessibility, deployment and verification. **Demand research, keyword selection, SERP competition and business feasibility belong to [gefei-seo](https://github.com/chenmu2024/gefei-seo).**
+A reusable **implementation and release standard** for AI-assisted websites: architecture, UI, mobile performance, page quality, technical SEO, accessibility, deployment and verification. For free ad-supported Google SEO tools, [Traffic-Site-Playbook](https://github.com/chenmu2024/Traffic-Site-Playbook) owns opportunity research and GO decisions. [gefei-seo](https://github.com/chenmu2024/gefei-seo) covers other opportunities and existing-site SEO expansion within the owner-approved scope.
 
 ## Windows Codex global setup
 
@@ -12,7 +12,7 @@ This starter prevents a common failure mode in AI-built websites: development be
 
 ## Mandatory workflow
 
-1. For a new opportunity, new paid feature or major pivot, read the owner-approved research handoff produced under [gefei-seo](https://github.com/chenmu2024/gefei-seo). Do **not** independently fabricate or redo demand/KD/SERP research. Existing-site repairs do not require reapproval of the business case.
+1. For a new opportunity, new paid feature or major pivot, read the owner-approved research handoff from the source assigned in `BUILD-INTAKE-CONTRACT.md`. Do **not** independently fabricate or redo demand/KD/SERP research. Existing-site repairs do not require reapproval of the business case.
 2. Check the approved handoff against `BUILD-INTAKE-CONTRACT.md`; freeze approved core keywords, key user tasks and existing high-traffic routes. Map one primary intent to one canonical destination in the implementation brief.
 3. Apply [UI Engineering V2.0](ui-engineering/README.md): current global frontier UI research first, then competitor tasks, three runnable prototypes and evidence-based selection.
 4. Complete the project PRD and full information architecture.
@@ -53,7 +53,7 @@ The P1 layer adds a copyable Playwright suite for Chromium/Firefox/WebKit at 360
 - `TECHNICAL-SEO-IMPLEMENTATION.md` — framework-aware SEO implementation, testing and performance safeguards.
 - `tools/seo_audit.py` — **single canonical** zero-dependency offline SEO audit, with optional explicit preview/production indexation policy; `scripts/seo_static_audit.py` is a legacy compatibility adapter.
 - `tests/test_seo_audit.py` — standard-library test cases; `.github/workflows/seo-audit-tests.yml` runs them for script changes.
-- `OPC-BUSINESS-GATE.md` / `OPC-BUSINESS-EVIDENCE.md` — **legacy compatibility pointers**; all new opportunity decisions belong to `gefei-seo`.
+- `OPC-BUSINESS-GATE.md` / `OPC-BUSINESS-EVIDENCE.md` — **legacy compatibility pointers**; use the research source assigned in `BUILD-INTAKE-CONTRACT.md`.
 - `TASTE-UI-PROTOCOL.md` — selective Taste Skill-inspired visual audit, anti-generic design, reference-to-code workflow and UI regression gate.
 
 - `MOTION-SHOWCASE-PROTOCOL.md` — purposeful motion-first/performance-protected behavior, and optional Figma fidelity, MP4/GIF production and export QA.
@@ -123,7 +123,7 @@ Rules from third-party projects are not automatically treated as Google requirem
 
 ## Business strategy reference
 
-Historical OPC-inspired screening material has moved out of the implementation gate. The original documents remain available through Git history, while new research lives in [gefei-seo](https://github.com/chenmu2024/gefei-seo). This repository only consumes the approved decision and enforces production quality; it does not claim access to paid keyword data.
+Historical OPC-inspired screening material has moved out of the implementation gate. The original documents remain available through Git history, and the current research routes are defined in `BUILD-INTAKE-CONTRACT.md`. This repository only consumes the approved decision and enforces production quality; it does not claim access to paid keyword data.
 
 ## Website analytics (low-maintenance default)
 
@@ -133,7 +133,7 @@ Historical OPC-inspired screening material has moved out of the implementation g
 
 - [FREE-INFRASTRUCTURE-STANDARD.md](FREE-INFRASTRUCTURE-STANDARD.md) is mandatory for new sites and infrastructure changes: USD 0 recurring infrastructure budget (excluding domain costs), compliant account ownership, current free quotas, build/CI discipline, monthly GitHub maintenance, billing safeguards, and independently recoverable backups. Existing sites adopt incrementally; no automatic account creation, migration, paid upgrades or quota circumvention.
 - Approved keywords, search intent and committed functionality from the research handoff must not be silently changed.
-- Do not add pages for unapproved demand assumptions; send new opportunity questions back to `gefei-seo`.
+- Do not add pages for unapproved demand assumptions; send new opportunity questions to the research source assigned in `BUILD-INTAKE-CONTRACT.md`.
 - Prefer zero/freemium infrastructure until traffic or revenue validates paid services.
 - Multilingual sites require market-specific keyword validation and international SEO QA.
 - Build the complete agreed site rather than using unfinished "V1/V2 later" as a substitute for required scope.
