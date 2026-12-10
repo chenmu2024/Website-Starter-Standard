@@ -1,6 +1,6 @@
 # Windows Codex global setup (one time)
 
-This setup configures the **local Windows Codex user** to consult the two repositories automatically for website tasks. It does not run remotely from ChatGPT or modify the PC until you execute the script there.
+This setup configures the **local Windows Codex user** to consult the applicable engineering and research sources for website tasks. It does not run remotely from ChatGPT or modify the PC until you execute the script there.
 
 ## Install
 
@@ -18,6 +18,8 @@ The script creates/updates `$env:CODEX_HOME\AGENTS.md` if CODEX_HOME is set, oth
 ## Private research repo
 
 `chenmu2024/gefei-seo` is private. If it displays **UNAVAILABLE**, check that your Git for Windows credential login has access to it, then run the same script again. The engineering repository is public, but also needs Git and network access to clone. The script never prompts for or stores credentials itself.
+
+New free ad-supported Google SEO tool sites follow [Traffic-Site-Playbook](https://github.com/chenmu2024/Traffic-Site-Playbook) through an accessible local checkout or authorized GitHub connection. The installer syncs the two documented local checkouts. See [Build Intake Contract](../BUILD-INTAKE-CONTRACT.md) for research routing. Existing installs receive the revised global block when the updated installer is run again.
 
 ## Verify
 
