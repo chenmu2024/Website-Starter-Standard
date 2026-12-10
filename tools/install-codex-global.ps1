@@ -108,7 +108,7 @@ At the beginning of website implementation tasks, ACTUALLY READ the engineering 
 
 RESEARCH SOURCE (what to build and why): {{RESEARCH_PATH}}
 Upstream (private): https://github.com/chenmu2024/gefei-seo
-For new business opportunities, target keywords, non-brand SEO demand, SERP competition, traffic opportunity or independent page expansion, ACTUALLY READ the research repository's AGENTS.md, SKILL.md, and relevant research documents, including contracts/RESEARCH-TO-BUILD.md. Only owner-approved research decisions and exact keywords pass into the engineering BUILD-INTAKE-CONTRACT.md. Do not guess KD, Volume, CPC, competitor traffic, payment evidence or indexed rankings.
+For new free ad-supported Google SEO tool sites or major pivots into that model, use https://github.com/chenmu2024/Traffic-Site-Playbook. Read `.agents/skills/traffic-site-playbook/SKILL.md` and the relevant decision/evidence files via an accessible local checkout or authorized GitHub connection. For other opportunities, paid SaaS features and existing-site SEO expansion, read the relevant gefei-seo AGENTS.md, SKILL.md and research documents, including contracts/RESEARCH-TO-BUILD.md. Use the engineering BUILD-INTAKE-CONTRACT.md to route the task and record the owner-approved decision and exact keywords. Do not guess KD, Volume, CPC, competitor traffic, payment evidence or indexed rankings.
 
 LATEST VERSION: When Git and network access permit, safely fast-forward local checkouts with git pull --ff-only origin main before substantial work. Never reset, force, clean or overwrite modified local checkouts. If updates fail, mark the repository version as potentially stale.
 
