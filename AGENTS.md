@@ -2,13 +2,13 @@
 
 These rules are mandatory for every website created from this starter.
 
-**Role boundary:** this repository implements and validates websites. The external [gefei-seo](https://github.com/chenmu2024/gefei-seo) repository owns market research, keyword selection, SERP competitiveness, non-brand traffic opportunities and commercial GO/TEST/HOLD/REJECT decisions. Always read `BUILD-INTAKE-CONTRACT.md` for new projects and major expansions. Do not treat a guessed keyword or unverified SEO metric as an approved build requirement. An existing site's urgent repair is not blocked by missing research paperwork.
+**Role boundary:** this repository implements and validates websites. For new free ad-supported Google SEO tools and major pivots into that model, [Traffic-Site-Playbook](https://github.com/chenmu2024/Traffic-Site-Playbook) owns market research, keyword selection, SERP competitiveness, non-brand traffic evidence and GO decisions. Use [gefei-seo](https://github.com/chenmu2024/gefei-seo) for other opportunities and existing-site SEO expansion within the owner-approved scope. Always read `BUILD-INTAKE-CONTRACT.md` for new projects and major expansions. Do not treat a guessed keyword or unverified SEO metric as an approved build requirement. An existing site's urgent repair is not blocked by missing research paperwork.
 
 ## 1. Required build order
 
 Do not start page-level UI implementation until the following are complete:
 
-1. User task, site goal, permitted cost and implementation scope understood; for new opportunities and pivots, obtain the approved `gefei-seo` research handoff rather than performing independent business screening here.
+1. User task, site goal, permitted cost and implementation scope understood; for new opportunities and pivots, obtain the approved handoff from the research source assigned in `BUILD-INTAKE-CONTRACT.md`.
 2. Read `BUILD-INTAKE-CONTRACT.md`; lock explicitly approved keywords, site scope, existing traffic-critical routes and non-negotiable behaviors. Mark unknown metrics as UNVERIFIED; do not imply research approval.
 3. Implement the approved search intent→canonical-page map; resolve any implementation conflict through the owner rather than silently creating competing SEO pages.
 4. For new UI or substantial redesign, start design work with current global frontier UI research, then competitor functional/task research; compare three runnable high-fidelity prototypes. Follow [UI Engineering V2.0](ui-engineering/README.md).
@@ -87,12 +87,12 @@ Read and apply `SEO-GEO-QUALITY-GATE.md` before changing routes, templates, meta
 
 ## 4B. Research-to-development contract
 
-- For **new website / major pivot / independent tool page**, consume the `gefei-seo` owner-approved handoff, check `BUILD-INTAKE-CONTRACT.md`, and copy approved keyword/intent ownership into `SEO-GEO-PROJECT-BRIEF.md`.
+- For **new website / major pivot / independent tool page**, consume the owner-approved handoff from the research source assigned to the task, check `BUILD-INTAKE-CONTRACT.md`, and copy approved keyword/intent ownership into `SEO-GEO-PROJECT-BRIEF.md`.
 - A `HOLD` or `REJECT` research result cannot authorize a production build; `TEST` is limited to the explicitly approved experiment. Do not infer GO from missing fields or a successful build.
 - For an already approved project, preserve approved scope: do not force fresh business validation for each UI/technical SEO change, and do not silently phase out planned pages.
 - If research and technical feasibility conflict (data/privacy, API cost, unsupported feature), report exact trade-offs for owner decision; do not secretly substitute keywords, change target market or introduce recurring charges.
 - Do not copy public source material or another repository's business screening rules into the codebase. For implemented SEO, use `TECHNICAL-SEO-IMPLEMENTATION.md` and `SEO-GEO-QUALITY-GATE.md`.
-- The old `OPC-BUSINESS-*.md` files are retained as compatibility pointers only; research truth belongs to `gefei-seo`.
+- The old `OPC-BUSINESS-*.md` files are retained as compatibility pointers only; the intake contract defines the current research routes.
 
 
 ## 4C. P0 executable correctness, release parity and real-world scope
