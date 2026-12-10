@@ -1,4 +1,6 @@
 # Reference discovery seeds
+
+Start with [BEST-UI-BENCHMARKS.md](BEST-UI-BENCHMARKS.md) for prioritized real-product references, relevant screen types and concrete design lessons.
 Recheck availability, current release, licensing and suitability each project. These links are not claims of current rankings or verified recent updates.
 - Product interaction: https://www.figma.com/ ; https://linear.app/ ; https://www.desmos.com/calculator ; https://vercel.com/ ; https://mobbin.com/ ; https://pageflows.com/
 - Visual inspiration: https://www.awwwards.com/ ; https://godly.website/ ; https://www.lapa.ninja/ ; https://land-book.com/ ; https://refero.design/
