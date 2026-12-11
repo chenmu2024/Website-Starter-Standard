@@ -17,8 +17,11 @@ MANAGED={
     **{f"tools/{n}.py":f"tools/{n}.py" for n in (
         "seo_audit","geo_audit","verify_deployment","compile_release_report",
         "validate_export_artifacts","validate_calculation_cases","validate_design_lock",
-        "validate_art_direction","validate_ui_evidence","validate_task_layout","seal_release_evidence")},
+        "validate_art_direction","validate_ui_evidence","validate_task_layout","seal_release_evidence","validate_task_contract")},
     "requirements-qa.txt":"requirements-qa.txt",
+    "quality-packs/registry.json":"tests/task-pack-registry.json",
+    "templates/playwright/task.config.ts":"playwright.task.config.ts",
+    "templates/playwright/task-contract.spec.ts":"tests/e2e/task-contract.spec.ts",
     "adoption/check_lock.py":"tools/check_standard_lock.py",
     "templates/playwright/playwright.config.ts":"playwright.config.ts",
     "templates/playwright/visual.config.ts":"playwright.visual.config.ts",
@@ -43,6 +46,9 @@ def validate(d):
     require(d.get("product_kind") in {"static","calculator"},"unsupported product kind")
     require(d.get("family") in FAMILIES,"unknown family")
     require(type(d.get("exports")) is bool,"explicit exports policy required")
+    registry=json.loads((ROOT/"quality-packs/registry.json").read_text())
+    require(d.get("quality_pack") in registry["packs"],"explicit domain quality pack required")
+    require(d["product_kind"]!="calculator" or d["quality_pack"] in {"calculator","engineering"},"calculator requires numerical quality pack")
     o=urlsplit(d["production_origin"])
     require(o.scheme=="https" and o.hostname and re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,63}",o.netloc) and not o.hostname.endswith((".invalid",".test",".example")) and o.path in ("","/") and not o.query and not o.fragment,"real HTTPS origin required")
     routes=d["routes"]; seen=set(); intents=set()
@@ -80,14 +86,16 @@ def generate(d,output,source_sha,root=ROOT):
         manifest["project"]=d["site_id"]
         for c in manifest["checks"]:
             if c["id"] in ("visual","ui-contract") or c["id"]=="calculation" and d["product_kind"]=="calculator" or c["id"]=="exports" and d["exports"]: c["required"]=True
+        manifest["checks"].append({"id":"domain-tasks","type":"playwright","required":True,"file":"task-report.json"})
         dump(out/"tests/release-evidence-manifest.json",manifest)
+        dump(out/"tests/task-contract.json",{"schema_version":1,"pack":d["quality_pack"],"critical_routes":critical,"tasks":[]})
         ui=json.loads((root/"ui-engineering/templates/ui-evidence.example.json").read_text());ui["critical_routes"]=critical
         dump(out/"tests/ui-evidence.json",ui)
         for src,dst in {"templates/geo/contract.example.json":"tests/geo-contract.json","ui-engineering/templates/design-lock.example.json":"tests/design-lock.json","ui-engineering/art-direction/ART-DIRECTION.example.json":"tests/art-direction.json"}.items(): copy(root,src,out,dst)
         if d["product_kind"]=="calculator": copy(root,"templates/calculations/cases.example.json",out,"tests/golden-cases.json")
         if d["exports"]: copy(root,"templates/exports/export-manifest.example.json",out,"tests/export-manifest.json")
         wf=(root/"templates/github-actions/website-browser-quality.yml").read_text()
-        changes={"SEO_BASE_URL":d["production_origin"].rstrip("/"),"QA_ROUTES_JSON":json.dumps(routes),"QA_VISUAL_ROUTES_JSON":json.dumps(critical),"PRODUCT_KIND":d["product_kind"]}
+        changes={"SEO_BASE_URL":d["production_origin"].rstrip("/"),"QA_ROUTES_JSON":json.dumps(routes),"QA_VISUAL_ROUTES_JSON":json.dumps(critical),"PRODUCT_KIND":d["product_kind"],"TASK_CONTRACT":"tests/task-contract.json"}
         if d["exports"]: changes["EXPORT_MANIFEST"]="tests/export-manifest.json"
         for k,v in changes.items():
             wf,n=re.subn(r"(?m)^      "+k+r": .*$",lambda _: "      "+k+": "+json.dumps(v),wf)

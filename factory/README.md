@@ -14,3 +14,6 @@ This adds an executable scaffold for Node static/SSG sites, not a universal them
 - Domain-specific test packs, privacy/advertising adapters, actual live-browser acceptance and cross-repository upgrade PR automation.
 - Integrate Portfolio Manager / Backlink Engine machine handoff only after agreeing source contracts, without duplicating ownership.
 - Test on an authorized downstream project before releasing stable V4. No blanket migration, theme, domain purchase, deployment or paid service.
+
+## Domain tasks (candidate 2)
+Select explicit quality_pack in intake. Factory now copies the domain task contract runner and registry, requires scenario definitions on critical routes, and requires the actual three-engine/two-width task report. See [quality packs](../quality-packs/README.md). The fixture workflow exercises the harness; not a downstream product certification.

@@ -27,5 +27,6 @@
     }
   ],
   "task": "REPLACE_ME",
-  "exports": false
+  "exports": false,
+  "quality_pack": "calculator"
 }

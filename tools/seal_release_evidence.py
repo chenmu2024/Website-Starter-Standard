@@ -5,7 +5,7 @@ import json
 import re
 import subprocess
 from pathlib import Path
-REPORTS={"seo.json","geo.json","playwright-report.json","visual-report.json","ui-contract.json","calculation.json","exports.json","release-summary.json"}
+REPORTS={"seo.json","geo.json","playwright-report.json","task-report.json","visual-report.json","ui-contract.json","calculation.json","exports.json","release-summary.json"}
 def seal(root,commit,run_id):
     if not re.fullmatch(r"[0-9a-f]{40}",commit) or not run_id: raise ValueError("checkout SHA and run identity required")
     summary=json.loads((root/"release-summary.json").read_text())
