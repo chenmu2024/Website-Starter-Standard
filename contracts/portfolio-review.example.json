@@ -1,0 +1,13 @@
+{
+  "decision": "NOT_RUN",
+  "site_id": "REPLACE_ME",
+  "repository": "owner/repo",
+  "release_commit": "REPLACE_ME",
+  "status": "NOT_RUN",
+  "evidence": "",
+  "research_commit": "REPLACE_ME",
+  "standard_commit": "REPLACE_ME",
+  "reviewer": "",
+  "reviewed_at": "",
+  "supersedes": null
+}
