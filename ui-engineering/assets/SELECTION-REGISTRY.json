@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_SELECTION_ONLY",
+  "families": [
+    {
+      "family": "Precision",
+      "principle": "Result-first calculation, units, exact output and invalid input states.",
+      "suggested_capabilities": [
+        "calculate",
+        "convert"
+      ],
+      "example": "ui-engineering/prototypes/full-page/precision.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/precision.svg"
+    },
+    {
+      "family": "Studio",
+      "principle": "Primary artifact, time/coordinate alignment, contextual controls and transport.",
+      "suggested_capabilities": [
+        "file-import",
+        "artifact-edit",
+        "audio",
+        "compare",
+        "export"
+      ],
+      "example": "ui-engineering/prototypes/full-page/studio.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/studio.svg"
+    },
+    {
+      "family": "Arena",
+      "principle": "Bracket geometry, round navigation, match state and accessible editing.",
+      "suggested_capabilities": [
+        "bracket",
+        "selection",
+        "export"
+      ],
+      "example": "ui-engineering/prototypes/full-page/arena.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/arena.svg"
+    },
+    {
+      "family": "Arcade",
+      "principle": "Playfield first, real game state, reset and immediate input feedback.",
+      "suggested_capabilities": [
+        "game",
+        "selection"
+      ],
+      "example": "ui-engineering/prototypes/full-page/arcade.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/arcade.svg"
+    },
+    {
+      "family": "Blueprint",
+      "principle": "Technical geometry, input-to-dimension mapping, units and exact result.",
+      "suggested_capabilities": [
+        "calculate",
+        "geometry",
+        "chart"
+      ],
+      "example": "ui-engineering/prototypes/full-page/blueprint.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/blueprint.svg"
+    },
+    {
+      "family": "Atlas",
+      "principle": "Map-led composition, legend, linked selection and geographic data attribution.",
+      "suggested_capabilities": [
+        "map",
+        "selection",
+        "zoom",
+        "export"
+      ],
+      "example": "ui-engineering/prototypes/full-page/atlas.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/atlas.svg"
+    },
+    {
+      "family": "Canvas",
+      "principle": "Main artifact, contextual inspector, explicit export mode.",
+      "suggested_capabilities": [
+        "artifact-edit",
+        "selection",
+        "zoom",
+        "export"
+      ],
+      "example": "ui-engineering/prototypes/full-page/canvas.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/canvas.svg"
+    },
+    {
+      "family": "Melody",
+      "principle": "Playable instrument, real pitch or reference tone, opt-in sound.",
+      "suggested_capabilities": [
+        "audio",
+        "selection",
+        "calculate"
+      ],
+      "example": "ui-engineering/prototypes/full-page/melody.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/melody.svg"
+    },
+    {
+      "family": "Classroom",
+      "principle": "Worksheet preview, compact setup, meaningful print output.",
+      "suggested_capabilities": [
+        "generate",
+        "print",
+        "selection"
+      ],
+      "example": "ui-engineering/prototypes/full-page/classroom.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/classroom.svg"
+    },
+    {
+      "family": "Ledger",
+      "principle": "Assumptions, aligned values, explicit signs, scales and disclosure.",
+      "suggested_capabilities": [
+        "calculate",
+        "chart",
+        "compare"
+      ],
+      "example": "ui-engineering/prototypes/full-page/ledger.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/ledger.svg"
+    },
+    {
+      "family": "Playground",
+      "principle": "One primary action, visible outcome and valid round state.",
+      "suggested_capabilities": [
+        "random",
+        "generate",
+        "selection"
+      ],
+      "example": "ui-engineering/prototypes/full-page/playground.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/playground.svg"
+    },
+    {
+      "family": "Codex",
+      "principle": "Search and selected detail, accurate data, empty state and provenance.",
+      "suggested_capabilities": [
+        "search",
+        "filter",
+        "selection"
+      ],
+      "example": "ui-engineering/prototypes/full-page/codex.html",
+      "visual_registry": "ui-engineering/art-direction/family-assets/registry.json",
+      "candidate_mark": "ui-engineering/art-direction/family-assets/marks/codex.svg"
+    }
+  ],
+  "capabilities": {
+    "calculate": {
+      "acceptance": [
+        "golden calculation cases",
+        "finite/invalid values, precision, units",
+        "immediate exact result"
+      ]
+    },
+    "convert": {
+      "acceptance": [
+        "known conversion fixtures",
+        "reversible units and rounding",
+        "immediate exact result"
+      ]
+    },
+    "file-import": {
+      "acceptance": [
+        "valid, invalid and oversized local files",
+        "stale read cancellation and safe content rendering",
+        "real success and failure states"
+      ]
+    },
+    "artifact-edit": {
+      "acceptance": [
+        "input-to-artifact update",
+        "state retained through editing and export",
+        "keyboard/touch access"
+      ]
+    },
+    "audio": {
+      "acceptance": [
+        "actual playback or input flow as applicable",
+        "permission/error/stop states, no autoplay",
+        "real signal evidence, not simulated measured data"
+      ]
+    },
+    "compare": {
+      "acceptance": [
+        "same-source aligned comparison",
+        "identical coordinates/time and explicit delta",
+        "selected state and mobile access"
+      ]
+    },
+    "export": {
+      "acceptance": [
+        "real exported bytes or artifact content",
+        "correct filename/format and invalid state",
+        "verify actual exported output"
+      ]
+    },
+    "bracket": {
+      "acceptance": [
+        "known match progression fixture",
+        "changed winner invalidates downstream state",
+        "mobile round navigation"
+      ]
+    },
+    "selection": {
+      "acceptance": [
+        "keyboard and touch selection",
+        "selected state and related content agree",
+        "clear/reset and empty states"
+      ]
+    },
+    "game": {
+      "acceptance": [
+        "legal moves and completion",
+        "restart and interrupted animation",
+        "actual game state without blocking feedback"
+      ]
+    },
+    "geometry": {
+      "acceptance": [
+        "known dimensions and formula",
+        "input-to-graphic consistency",
+        "schematic/scale disclosure"
+      ]
+    },
+    "chart": {
+      "acceptance": [
+        "fixture values, scales and zero baseline where relevant",
+        "selected data and accessible textual equivalents",
+        "no misleading chart animation"
+      ]
+    },
+    "map": {
+      "acceptance": [
+        "licensed accurate data and attribution",
+        "region selection and legend agree",
+        "keyboard alternative and mobile controls"
+      ]
+    },
+    "zoom": {
+      "acceptance": [
+        "bounded zoom and anchor consistency",
+        "reset and keyboard/touch controls",
+        "no distortion of underlying data"
+      ]
+    },
+    "generate": {
+      "acceptance": [
+        "real generated output with known constraints",
+        "empty/invalid state and reset",
+        "no fabricated result"
+      ]
+    },
+    "print": {
+      "acceptance": [
+        "actual print-media layout or generated print file",
+        "content not clipped; print-only settings removed",
+        "physical printing not inferred"
+      ]
+    },
+    "random": {
+      "acceptance": [
+        "valid range and exhaustion",
+        "no-repeat mode and reset",
+        "do not claim certified randomness"
+      ]
+    },
+    "search": {
+      "acceptance": [
+        "known fixture matching and empty results",
+        "no stale selection",
+        "keyboard and mobile access"
+      ]
+    },
+    "filter": {
+      "acceptance": [
+        "filter combinations and reset",
+        "accurate result counts and selected details",
+        "clear empty state"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "id": "instrument-kit",
+      "capabilities": [
+        "calculate",
+        "convert",
+        "selection",
+        "audio",
+        "file-import",
+        "geometry",
+        "chart"
+      ],
+      "files": [
+        "ui-engineering/components/instrument-kit/instrument.css",
+        "ui-engineering/components/instrument-kit/instrument.mjs"
+      ],
+      "guide": "ui-engineering/components/instrument-kit/README.md",
+      "limits": "Native parameter, choice, meter, readout and local text helpers only. No domain calculation, audio engine or binary decoder."
+    },
+    {
+      "id": "task-motion-kit",
+      "capabilities": [
+        "calculate",
+        "convert",
+        "game",
+        "file-import",
+        "selection",
+        "chart",
+        "generate",
+        "random"
+      ],
+      "files": [
+        "ui-engineering/motion/task-motion-kit/motion.mjs"
+      ],
+      "guide": "ui-engineering/motion/task-motion-kit/README.md",
+      "limits": "Optional short task feedback; not a chart, game, file processor or animation requirement. Exact state updates immediately."
+    }
+  ],
+  "gates": [
+    "Approved build intake and protected route/task contract",
+    "Current frontier research (5/3/2 rule) plus competitor task research",
+    "Project-specific art direction; three same-task structurally different prototypes",
+    "Actual screenshot comparison, genuine owner/independent approval and design lock",
+    "Real core tool fidelity, full scoped implementation, browser/SEO/accessibility/ads/release checks"
+  ],
+  "notes": "Suggested capabilities are prompts only, never automatically become scope. Only explicit capabilities select modules. Candidates cannot be promoted by generator."
+}

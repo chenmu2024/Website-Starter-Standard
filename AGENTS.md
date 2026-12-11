@@ -18,7 +18,7 @@ Do not start page-level UI implementation until the following are complete:
 8. Applicable SEO/GEO, programmatic SEO, and international architecture from `SEO-GEO-QUALITY-GATE.md` defined.
 9. Design tokens and reusable base components defined.
 
-For major UI, freeze the selected runnable prototype, DESIGN.md and token assets using `ui-engineering/DESIGN-LOCK.md` before production route implementation. A rejected or unreviewed direction cannot be accepted. Reopen the lock on meaningful visual changes; require a real independent reviewer or owner review, never a second label for the same agent.
+For new sites and major UI, generate the task-led candidate asset plan from the approved scope using [asset selection](ui-engineering/assets/ASSET-SELECTION.md), before project prototypes. Review selected/rejected modules in DESIGN.md; do not adopt an entire candidate shell or inferred capabilities. For major UI, freeze the selected runnable prototype, DESIGN.md and token assets using `ui-engineering/DESIGN-LOCK.md` before production route implementation. A rejected or unreviewed direction cannot be accepted. Reopen the lock on meaningful visual changes; require a real independent reviewer or owner review, never a second label for the same agent.
 
 Then implement the complete planned site, responsive behavior, SEO/GEO, QA, deployment, and production verification.
 

@@ -71,3 +71,7 @@ Major-UI downstream workflow template now invokes [validate_art_direction.py](..
 ### Task motion kit / batch 002
 
 [Runnable task-motion studies](motion/task-motion-kit/README.md), [motion pattern contract](motion/PATTERNS-002.md) and portable WAAPI helper. Six task studies with explicit immediate state, cancellation, reduced motion and actual local processing. One is intentionally direct without animation. Candidate only; overlap with prior patterns not double counted. New browser tests and captures require review.
+
+### Task-led production asset selection
+
+[Asset selection](assets/ASSET-SELECTION.md), [12-family capability registry](assets/SELECTION-REGISTRY.json), [intake template](templates/ui-asset-intake.example.json) and [planner](../tools/plan_ui_assets.py) generate a project-specific candidate asset plan before prototypes. No forced module use, no automatic deployment or approval. Unit tests cover all twelve families and explicit scope constraints.
