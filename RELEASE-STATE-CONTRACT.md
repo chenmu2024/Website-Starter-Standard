@@ -1,5 +1,7 @@
 # Release State Contract — prevent false completion claims
 
+**Delivery priority (V4.1):** Follow [risk-based release gates](RELEASE-GATE-POLICY.md). No duplicate evidence, arbitrary score or external-platform outcome may block development/preview or a safe technically complete launch. Actual required quality and truthful release-state evidence remain mandatory. Use proportionate affected-scope checks; do not add another approval or checklist.
+
 Required for new sites, major SEO changes, data-sensitive tools and any deployment where preview and production can differ.
 
 A successful Git commit, PR merge, Cloudflare preview deployment or HTTP 200 does **not** establish that the next state has passed. Every statement of "complete" must name its scope and evidence.

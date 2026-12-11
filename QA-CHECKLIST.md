@@ -1,5 +1,7 @@
 # Website Final QA Checklist
 
+**Delivery priority (V4.1):** Follow [risk-based release gates](RELEASE-GATE-POLICY.md). No duplicate evidence, arbitrary score or external-platform outcome may block development/preview or a safe technically complete launch. Actual required quality and truthful release-state evidence remain mandatory. Use proportionate affected-scope checks; do not add another approval or checklist.
+
 ## Research intake and implementation boundary
 - [ ] For a new site/major expansion, the owner-approved gefei-seo research-to-build handoff exists, or the documented owner override is explicit.
 - [ ] The implemented page/keyword/intent map matches the approved input; unresolved research assumptions are labeled UNVERIFIED.

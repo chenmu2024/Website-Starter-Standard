@@ -7,6 +7,32 @@
         "boundary",
         "invalid",
         "units"
+      ],
+      "professional_checks": [
+        {
+          "id": "CAL-EXACT",
+          "name": "Independent numerical answer",
+          "scenario": "normal",
+          "criterion": "Compare actual result to independent formula/reference; state absolute/relative tolerance, rounding, display precision."
+        },
+        {
+          "id": "CAL-BOUND",
+          "name": "Valid limits and discontinuities",
+          "scenario": "boundary",
+          "criterion": "Zero, signed values, extreme magnitude, domain limits and rounding ties as appropriate."
+        },
+        {
+          "id": "CAL-INVALID",
+          "name": "Invalid and nonfinite input",
+          "scenario": "invalid",
+          "criterion": "Blank, malformed, out-of-domain and overflow rejected without stale result."
+        },
+        {
+          "id": "CAL-UNITS",
+          "name": "Units and conversions",
+          "scenario": "units",
+          "criterion": "Canonical unit, conversion factors, dimension and output unit checked; dimensionless scope needs explicit review."
+        }
       ]
     },
     "audio": {
@@ -15,6 +41,32 @@
         "processing",
         "invalid",
         "recovery"
+      ],
+      "professional_checks": [
+        {
+          "id": "AUD-IMPORT",
+          "name": "File/input decoding",
+          "scenario": "import",
+          "criterion": "Known valid fixture per advertised format; sample rate/channels, empty/corrupt file, input duration and memory bounds."
+        },
+        {
+          "id": "AUD-ACCURACY",
+          "name": "Signal processing precision",
+          "scenario": "processing",
+          "criterion": "Independent known tones, impulse or reference waveform; measured error in relevant Hz/cents/dB/time units, declared tolerance."
+        },
+        {
+          "id": "AUD-INVALID",
+          "name": "Unsupported or denied input",
+          "scenario": "invalid",
+          "criterion": "Corrupt/oversize file, permission denied, unsupported format, silence where applicable."
+        },
+        {
+          "id": "AUD-RECOVERY",
+          "name": "Processing lifecycle",
+          "scenario": "recovery",
+          "criterion": "Repeat start/stop, replace input, cancel, cleanup audio graph/buffers, stale asynchronous result rejection."
+        }
       ]
     },
     "image": {
@@ -23,6 +75,32 @@
         "transform",
         "invalid",
         "output"
+      ],
+      "professional_checks": [
+        {
+          "id": "IMG-IMPORT",
+          "name": "Image decode and orientation",
+          "scenario": "import",
+          "criterion": "Known fixture for each advertised format; EXIF orientation, alpha and dimensions where applicable."
+        },
+        {
+          "id": "IMG-TRANSFORM",
+          "name": "Pixel/geometry correctness",
+          "scenario": "transform",
+          "criterion": "Independent expected pixels/geometry with declared tolerance; crop, scaling, color and transparency per promise."
+        },
+        {
+          "id": "IMG-INVALID",
+          "name": "Broken input and limits",
+          "scenario": "invalid",
+          "criterion": "Malformed/unsupported image, oversized dimensions, memory bounds; no stale output."
+        },
+        {
+          "id": "IMG-OUTPUT",
+          "name": "Export integrity",
+          "scenario": "output",
+          "criterion": "Decode actual downloaded output independently; dimensions, file type, alpha and quality according to contract."
+        }
       ]
     },
     "game": {
@@ -31,6 +109,32 @@
         "state",
         "reset",
         "boundary"
+      ],
+      "professional_checks": [
+        {
+          "id": "GAME-RULES",
+          "name": "Game rules and version correctness",
+          "scenario": "rules",
+          "criterion": "Published rule/version and independent canonical cases; legal/illegal moves or calculations, win/lose conditions."
+        },
+        {
+          "id": "GAME-STATE",
+          "name": "State invariants and persistence",
+          "scenario": "state",
+          "criterion": "Multi-step state transitions, history and round trips; no impossible state or stale version data."
+        },
+        {
+          "id": "GAME-RESET",
+          "name": "Replay and reset",
+          "scenario": "reset",
+          "criterion": "New session restores specified state, no previous session leakage; undo/redo when advertised."
+        },
+        {
+          "id": "GAME-BOUND",
+          "name": "Edge conditions",
+          "scenario": "boundary",
+          "criterion": "Min/max board, ties, terminal conditions, boundary input and deterministic seed where applicable."
+        }
       ]
     },
     "engineering": {
@@ -39,6 +143,32 @@
         "boundary",
         "units",
         "invalid"
+      ],
+      "professional_checks": [
+        {
+          "id": "ENG-FORMULA",
+          "name": "Independent professional calculation",
+          "scenario": "normal",
+          "criterion": "Published standard/formula with edition, applicability, independent worked cases; no unqualified safety claims."
+        },
+        {
+          "id": "ENG-BOUND",
+          "name": "Operating envelope",
+          "scenario": "boundary",
+          "criterion": "Parameter limits, discontinuities, material/process constraints and declared applicability."
+        },
+        {
+          "id": "ENG-UNITS",
+          "name": "Dimensional analysis",
+          "scenario": "units",
+          "criterion": "Unit system, conversion, numerical precision, output dimensions and significant figures."
+        },
+        {
+          "id": "ENG-INVALID",
+          "name": "Unsafe/invalid parameters",
+          "scenario": "invalid",
+          "criterion": "Reject nonphysical, undefined or unsupported inputs; distinguish advisory output from certified design."
+        }
       ]
     },
     "education": {
@@ -47,6 +177,32 @@
         "answer",
         "invalid",
         "output"
+      ],
+      "professional_checks": [
+        {
+          "id": "EDU-GENERATE",
+          "name": "Generation constraints",
+          "scenario": "generate",
+          "criterion": "Grade/level, counts, allowed ranges, duplicate policy and requested variation against approved learning specification."
+        },
+        {
+          "id": "EDU-ANSWER",
+          "name": "Independent answer oracle",
+          "scenario": "answer",
+          "criterion": "Check each generated answer independently; invalid problem detection, answer key correspondence."
+        },
+        {
+          "id": "EDU-INVALID",
+          "name": "Input and content limits",
+          "scenario": "invalid",
+          "criterion": "Out-of-range grade/count, impossible constraints and malformed data; clear recovery."
+        },
+        {
+          "id": "EDU-OUTPUT",
+          "name": "Export/print usability",
+          "scenario": "output",
+          "criterion": "Actual exported worksheet/answer key, pagination, clipping, legibility; physical print requires separate evidence."
+        }
       ]
     },
     "map": {
@@ -55,6 +211,32 @@
         "state",
         "reset",
         "boundary"
+      ],
+      "professional_checks": [
+        {
+          "id": "MAP-SELECTION",
+          "name": "Geographic identity and selection",
+          "scenario": "selection",
+          "criterion": "Known region IDs and geographic reference version; select/deselect and ambiguous names."
+        },
+        {
+          "id": "MAP-STATE",
+          "name": "State and serialization",
+          "scenario": "state",
+          "criterion": "Stable IDs, selection counts, save/restore, share/export round trip where advertised."
+        },
+        {
+          "id": "MAP-RESET",
+          "name": "Clear and recovery",
+          "scenario": "reset",
+          "criterion": "Clear selection/history according to product contract; no stale highlights or state."
+        },
+        {
+          "id": "MAP-BOUND",
+          "name": "Geographic edge cases",
+          "scenario": "boundary",
+          "criterion": "Unknown region, enclaves/islands, antimeridian, missing geometry or large dataset as applicable."
+        }
       ]
     },
     "editor": {
@@ -63,6 +245,32 @@
         "undo",
         "recovery",
         "output"
+      ],
+      "professional_checks": [
+        {
+          "id": "EDIT-CHANGE",
+          "name": "Edit semantics",
+          "scenario": "edit",
+          "criterion": "Known initial document and expected edits; selection, text/geometry and parameter constraints."
+        },
+        {
+          "id": "EDIT-UNDO",
+          "name": "History consistency",
+          "scenario": "undo",
+          "criterion": "Edit/undo/redo sequence, branching after undo; no accidental loss of unrelated changes."
+        },
+        {
+          "id": "EDIT-RECOVER",
+          "name": "Persistence and recovery",
+          "scenario": "recovery",
+          "criterion": "Reload, import failure, unsaved changes, recovery and local storage boundaries as promised."
+        },
+        {
+          "id": "EDIT-OUTPUT",
+          "name": "Artifact fidelity",
+          "scenario": "output",
+          "criterion": "Independent opening/decoding of exported document; content, dimensions and round-trip fidelity."
+        }
       ]
     },
     "random": {
@@ -71,6 +279,32 @@
         "constraint",
         "reset",
         "boundary"
+      ],
+      "professional_checks": [
+        {
+          "id": "RND-GENERATE",
+          "name": "Random output validity",
+          "scenario": "generate",
+          "criterion": "Every sampled result belongs to eligible population; deterministic injected RNG fixtures where applicable."
+        },
+        {
+          "id": "RND-CONSTRAINT",
+          "name": "Constraints and sampling",
+          "scenario": "constraint",
+          "criterion": "No repeats, exclusions, weights and impossible requests; statistical tests only for explicitly claimed distribution, not cryptographic proof."
+        },
+        {
+          "id": "RND-RESET",
+          "name": "Session lifecycle",
+          "scenario": "reset",
+          "criterion": "Reset and repeat semantics, exhausted pool behavior, no stale weights/exclusions."
+        },
+        {
+          "id": "RND-BOUND",
+          "name": "Population boundaries",
+          "scenario": "boundary",
+          "criterion": "Empty/singleton, duplicates, min/max count and very large populations; no hangs."
+        }
       ]
     },
     "tournament": {
@@ -79,6 +313,32 @@
         "bye",
         "state",
         "invalid"
+      ],
+      "professional_checks": [
+        {
+          "id": "TRN-ADVANCE",
+          "name": "Bracket/rule invariants",
+          "scenario": "advance",
+          "criterion": "Independent format-specific expected matches and advancement; winners/losers, changed result invalidates downstream as required."
+        },
+        {
+          "id": "TRN-BYE",
+          "name": "Non-power-of-two fields and byes",
+          "scenario": "bye",
+          "criterion": "Known odd and non-power-of-two fixtures; correct automatic advancement, no invented matches; non-elimination scope needs explicit review."
+        },
+        {
+          "id": "TRN-STATE",
+          "name": "State and scheduling consistency",
+          "scenario": "state",
+          "criterion": "Scores, undo/redo, persistence, standings/tiebreakers and no simultaneous participant conflict where scheduling promised."
+        },
+        {
+          "id": "TRN-INVALID",
+          "name": "Invalid competition input",
+          "scenario": "invalid",
+          "criterion": "Malformed participants, invalid score, impossible format or schedule; safe rejection and recovery."
+        }
       ]
     }
   }

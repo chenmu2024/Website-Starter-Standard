@@ -79,3 +79,6 @@ Major-UI downstream workflow template now invokes [validate_art_direction.py](..
 ### First deployed V3 production case
 
 [Fusion production case 001](cases/FUSION-PRODUCTION-001.md) records actual owner rejection, three structural alternatives, task geometry corrections, approval, public-build regression and live HTTP parity. Owner approved and deployed; independent review not run, not gold. [Task-first layout contract](qa/TASK-LAYOUT-CONTRACT.md) and portable geometry checker convert lessons into downstream project-specific acceptance. No forced theme reuse; no new runtime service.
+
+## V4.1 lean evidence retention
+See [artifact retention policy](qa/ARTIFACT-RETENTION.md). Rejected prototype binaries and duplicate interim reports are not mandatory repository uploads. Preserve actual selection observations and all selected/current quality evidence. No extra PDF or ZIP required. This changes retention only; no waiver of design exploration or final gates.

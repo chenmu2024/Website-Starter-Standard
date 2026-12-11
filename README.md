@@ -1,5 +1,7 @@
 # Website Starter Standard
 
+**Delivery priority (V4.1):** Follow [risk-based release gates](RELEASE-GATE-POLICY.md). No duplicate evidence, arbitrary score or external-platform outcome may block development/preview or a safe technically complete launch. Actual required quality and truthful release-state evidence remain mandatory. Use proportionate affected-scope checks; do not add another approval or checklist.
+
 A reusable **implementation and release standard** for AI-assisted websites: architecture, UI, mobile performance, page quality, technical SEO, accessibility, deployment and verification. For free ad-supported Google SEO tools, [Traffic-Site-Playbook](https://github.com/chenmu2024/Traffic-Site-Playbook) owns opportunity research and GO decisions. [gefei-seo](https://github.com/chenmu2024/gefei-seo) covers other opportunities and existing-site SEO expansion within the owner-approved scope.
 
 ## Windows Codex global setup
@@ -9,6 +11,10 @@ To apply this repository automatically across **local Windows Codex** website pr
 ## Website Factory V4.0
 
 [Factory entrypoint](factory/README.md) generates a locked engineering scaffold from an approved research intake. Use [release scope](factory/RELEASE-SCOPE.md) to distinguish verified tools, candidate UI assets, and downstream-only acceptance. The V4 engineering standard does not replace existing project-specific release gates, approve a website, enable ads, or trigger deployment. Existing sites opt in through reviewed adoption; no automatic migration.
+
+## Functional Quality Engineering (V4.1 candidate)
+
+[Functional Quality Engineering](functional-quality/README.md) adds approved feature-to-task traceability and exact actual browser execution matrix verification, independent of UI gates. Competitor review, full quality scoring and live production tasks remain separate evidence requirements; this candidate does not certify any existing website.
 
 ## Purpose
 

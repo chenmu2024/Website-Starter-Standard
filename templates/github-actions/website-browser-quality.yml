@@ -14,6 +14,7 @@ jobs:
     env:
       GEO_CONTRACT: tests/geo-contract.json
       TASK_CONTRACT: ''
+      FUNCTIONAL_QUALITY_PLAN: ''
       SITE_DIR: dist
       SEO_BASE_URL: https://replace-me.invalid
       BUILD_COMMAND: npm run build
@@ -46,7 +47,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Validate P1 project contract (never silently skip)
+      - name: Remove stale generated release reports
+        run: |
+          mkdir -p release-evidence
+          rm -f release-evidence/{seo,geo,playwright-report,task-report,functional-quality,visual-report,ui-contract,calculation,exports,release-summary,ci-provenance}.json
+      - name: Install locked project and QA dependencies
+        run: |
+          npm ci
+          python -m pip install -r requirements-qa.txt
+      - name: Build the actual production artifact
+        id: build
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -lc "$BUILD_COMMAND"
+          test -d "$SITE_DIR"
+          test -f "$SITE_DIR/index.html"
+      - name: Run core application regression tests
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        shell: bash
+        run: bash -lc "$CORE_TEST_COMMAND"
+      - name: Validate executable project configuration
+        id: configuration
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -63,13 +86,6 @@ jobs:
           test -f playwright.config.ts
           test -f tests/e2e/site-quality.spec.ts
           if test "$UI_ENGINEERING_SCOPE" = "major-ui"; then
-            test -f tools/validate_ui_evidence.py
-            test -f tools/validate_design_lock.py
-            test -f tests/design-lock.json
-            python tools/validate_design_lock.py --manifest tests/design-lock.json --root .
-            test -f tools/validate_art_direction.py
-            python tools/validate_art_direction.py --lock tests/design-lock.json --root .
-            test -f "$UI_EVIDENCE_MANIFEST"
             test "$QA_VISUAL_ROUTES_JSON" != "[]"
           else
             test "$UI_ENGINEERING_SCOPE" = "narrow-fix"
@@ -78,7 +94,10 @@ jobs:
             test -f tools/validate_task_contract.py
             test -f playwright.task.config.ts
             test -f tests/e2e/task-contract.spec.ts
-            python tools/validate_task_contract.py --contract "$TASK_CONTRACT" --registry tests/task-pack-registry.json --ui-evidence "$UI_EVIDENCE_MANIFEST"
+            python tools/validate_task_contract.py --contract "$TASK_CONTRACT" --registry tests/task-pack-registry.json
+          fi
+          if test -n "$FUNCTIONAL_QUALITY_PLAN"; then
+            test -n "$TASK_CONTRACT"
           fi
           if test "$PRODUCT_KIND" = "calculator"; then
             test "$CALC_RUNTIME_COMMAND" != "REPLACE_ME"
@@ -103,49 +122,31 @@ jobs:
               for key, kind, name in (("visual", "playwright", "visual-report.json"), ("ui-contract", "ui-contract", "ui-contract.json")):
                   if by_id[key]["type"] != kind or by_id[key]["file"] != name:
                       raise SystemExit("Incorrect major UI evidence mapping: " + key)
-              ui = json.load(open(os.environ["UI_EVIDENCE_MANIFEST"], encoding="utf8"))
-              visual = json.loads(os.environ["QA_VISUAL_ROUTES_JSON"])
-              browser = json.loads(os.environ["QA_ROUTES_JSON"])
-              critical = ui.get("critical_routes", [])
-              if not critical or not set(critical).issubset(visual) or not set(critical).issubset(browser):
-                  raise SystemExit("Critical UI routes must be covered by browser and visual checks")
           if os.environ["TASK_CONTRACT"]:
               tasks = [x for x in manifest["checks"] if x["id"] == "domain-tasks" and x["required"] is True and x["type"] == "playwright" and x["file"] == "task-report.json"]
               if len(tasks) != 1:
                   raise SystemExit("Domain tasks require actual Playwright task-report.json")
+          if os.environ["FUNCTIONAL_QUALITY_PLAN"]:
+              matches = [x for x in manifest["checks"] if x["id"] == "functional-quality" and x["required"] is True and x["type"] == "functional-quality" and x["file"] == "functional-quality.json"]
+              if len(matches) != 1:
+                  raise SystemExit("Functional quality report is mandatory")
           if os.environ["PRODUCT_KIND"] == "calculator" and not required.get("calculation"):
               raise SystemExit("Calculator projects must require calculation evidence")
           if os.environ["EXPORT_MANIFEST"] != "REPLACE_ME" and not required.get("exports"):
               raise SystemExit("Projects with configured exports must require export evidence")
           PY
-      - name: Remove stale generated release reports
-        run: |
-          mkdir -p release-evidence
-          rm -f release-evidence/{seo,geo,playwright-report,task-report,visual-report,ui-contract,calculation,exports,release-summary,ci-provenance}.json
-      - name: Install locked project and QA dependencies
-        run: |
-          npm ci
-          python -m pip install -r requirements-qa.txt
-      - name: Build the actual production artifact
-        shell: bash
-        run: |
-          set -euo pipefail
-          bash -lc "$BUILD_COMMAND"
-          test -d "$SITE_DIR"
-          test -f "$SITE_DIR/index.html"
-      - name: Run core application regression tests
-        shell: bash
-        run: bash -lc "$CORE_TEST_COMMAND"
       - name: Run static SEO and preview indexation policy
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.configuration.outcome == 'success' }}
         run: |
           mkdir -p release-evidence
           python tools/seo_audit.py --site-dir "$SITE_DIR" --base-url "$SEO_BASE_URL" \
             --policy-json tests/indexation-policy.preview.json \
             --output release-evidence/seo.json --fail-on error
       - name: Audit configured GEO evidence in actual build
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.configuration.outcome == 'success' }}
         run: python tools/geo_audit.py --site-dir "$SITE_DIR" --base-url "$SEO_BASE_URL" --contract "$GEO_CONTRACT" --output release-evidence/geo.json
       - name: Run independent calculator golden cases (calculator only)
-        if: env.PRODUCT_KIND == 'calculator'
+        if: ${{ !cancelled() && steps.configuration.outcome == 'success' && env.PRODUCT_KIND == 'calculator' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -156,7 +157,7 @@ jobs:
             --observed release-evidence/calculation-observed.json \
             --output release-evidence/calculation.json
       - name: Generate and validate real CSV/PDF/SVG exports (opt-in)
-        if: env.EXPORT_MANIFEST != 'REPLACE_ME'
+        if: ${{ !cancelled() && steps.configuration.outcome == 'success' && env.EXPORT_MANIFEST != 'REPLACE_ME' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -166,14 +167,20 @@ jobs:
             --output-dir "$EXPORT_OUTPUT_DIR" \
             --output release-evidence/exports.json
       - name: Install Chromium, Firefox and WebKit
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.configuration.outcome == 'success' }}
+        id: browsers
         run: npx playwright install --with-deps chromium firefox webkit
       - name: Start the project's built preview server
+        id: server
+        if: ${{ !cancelled() && steps.browsers.outcome == 'success' }}
         shell: bash
         run: |
           set -euo pipefail
           bash -lc "$PREVIEW_SERVER_COMMAND" > /tmp/website-preview.log 2>&1 &
           echo $! > /tmp/website-preview.pid
       - name: Wait for preview server
+        id: preview_ready
+        if: ${{ !cancelled() && steps.server.outcome == 'success' }}
         run: |
           python - <<'PY'
           import os, time, urllib.request
@@ -197,12 +204,17 @@ jobs:
               open("/tmp/website-preview.log", encoding="utf8").read(), encoding="utf8")
           PY
       - name: Run Chromium, Firefox and WebKit at five viewports
+        if: ${{ !cancelled() && steps.preview_ready.outcome == 'success' }}
         run: npx playwright test --config=playwright.config.ts
       - name: Run domain-specific browser tasks
-        if: env.TASK_CONTRACT != ''
+        id: domain_tasks
+        if: ${{ !cancelled() && steps.preview_ready.outcome == 'success' && env.TASK_CONTRACT != '' }}
         run: npx playwright test --config=playwright.task.config.ts
+      - name: Verify executed functional requirement matrix
+        if: ${{ !cancelled() && steps.domain_tasks.outcome == 'success' && env.FUNCTIONAL_QUALITY_PLAN != '' }}
+        run: python tools/validate_functional_quality.py --require-professional --plan "$FUNCTIONAL_QUALITY_PLAN" --tasks "$TASK_CONTRACT" --registry tests/task-pack-registry.json --report release-evidence/task-report.json --output release-evidence/functional-quality.json
       - name: Record pinned visual baseline environment
-        if: env.QA_VISUAL_ROUTES_JSON != '[]'
+        if: ${{ !cancelled() && steps.preview_ready.outcome == 'success' && env.QA_VISUAL_ROUTES_JSON != '[]' }}
         shell: bash
         run: |
           set -euo pipefail
@@ -225,13 +237,29 @@ jobs:
           JS
           } > release-evidence/visual-environment.txt
       - name: Generate visual baselines in pinned CI environment (explicit opt-in)
-        if: env.QA_VISUAL_ROUTES_JSON != '[]' && env.QA_VISUAL_UPDATE == '1'
+        if: ${{ !cancelled() && steps.preview_ready.outcome == 'success' && env.QA_VISUAL_ROUTES_JSON != '[]' && env.QA_VISUAL_UPDATE == '1' }}
         run: npx playwright test --config=playwright.visual.config.ts --update-snapshots
       - name: Compare reviewed visual baselines
-        if: env.QA_VISUAL_ROUTES_JSON != '[]' && env.QA_VISUAL_UPDATE != '1'
+        if: ${{ !cancelled() && steps.preview_ready.outcome == 'success' && env.QA_VISUAL_ROUTES_JSON != '[]' && env.QA_VISUAL_UPDATE != '1' }}
         run: npx playwright test --config=playwright.visual.config.ts
+      - name: Review selected design and critical route coverage (after actual browser tests)
+        if: ${{ !cancelled() && steps.preview_ready.outcome == 'success' && env.UI_ENGINEERING_SCOPE == 'major-ui' }}
+        run: |
+          set -euo pipefail
+          python tools/validate_design_lock.py --manifest tests/design-lock.json --root .
+          python tools/validate_art_direction.py --lock tests/design-lock.json --root .
+          python - <<'PY'
+          import json, os
+          ui=json.load(open(os.environ["UI_EVIDENCE_MANIFEST"],encoding="utf8"))
+          critical=set(ui.get("critical_routes", []))
+          if not critical or not critical.issubset(json.loads(os.environ["QA_VISUAL_ROUTES_JSON"])) or not critical.issubset(json.loads(os.environ["QA_ROUTES_JSON"])):
+              raise SystemExit("Critical UI routes not covered by actual browser and visual checks")
+          PY
+          if test -n "$TASK_CONTRACT"; then
+            python tools/validate_task_contract.py --contract "$TASK_CONTRACT" --registry tests/task-pack-registry.json --ui-evidence "$UI_EVIDENCE_MANIFEST"
+          fi
       - name: Enforce major UI evidence completeness (normal release only)
-        if: env.UI_ENGINEERING_SCOPE == 'major-ui' && env.QA_VISUAL_UPDATE != '1'
+        if: ${{ !cancelled() && steps.preview_ready.outcome == 'success' && env.UI_ENGINEERING_SCOPE == 'major-ui' && env.QA_VISUAL_UPDATE != '1' }}
         run: |
           set -euo pipefail
           args=()

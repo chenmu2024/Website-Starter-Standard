@@ -103,3 +103,6 @@ Use `PASS`, `FAIL`, `NOT RUN`, or `NOT APPLICABLE`. For PASS/FAIL, include a rep
 **Decision:** PENDING (default) / ACCEPTED / BLOCKED
 
 **Basis:** List actual results and any accepted limitations. Do not mark ACCEPTED while the main task/production verification or applicable blockers remain unverified.
+
+## V4.1 lean evidence retention
+See [artifact retention policy](ui-engineering/qa/ARTIFACT-RETENTION.md). Rejected prototype binaries and duplicate interim reports are not mandatory repository uploads. Preserve actual selection observations and all selected/current quality evidence. No extra PDF or ZIP required. This changes retention only; no waiver of design exploration or final gates.

@@ -13,3 +13,6 @@ Mandatory for new sites and major UI changes. Keep the existing V2 research and 
 
 ## Evidence and enforcement
 Copy template to tests/design-lock.json and validator to tools/. Hash exact bytes with `python tools/validate_design_lock.py --hash path`. Commit the approved artifacts and manifest, then run `python tools/validate_design_lock.py --manifest tests/design-lock.json --root .`. Required artifact roles: design, prototype, desktop, mobile, approval; optional tokens and asset files must be included when used. Distinct real image files and unique paths are required. Reviewer, designer, date, selected direction, and approval status are required. Reviewer must differ from designer. A hash match demonstrates integrity only, not review authenticity, beauty or implementation fidelity. Rehashing without actual reapproval is prohibited. Retain review evidence and required CI; ensure branch protection/deployment policy separately.
+
+## V4.1 lean evidence retention
+See [artifact retention policy](qa/ARTIFACT-RETENTION.md). Rejected prototype binaries and duplicate interim reports are not mandatory repository uploads. Preserve actual selection observations and all selected/current quality evidence. No extra PDF or ZIP required. This changes retention only; no waiver of design exploration or final gates.

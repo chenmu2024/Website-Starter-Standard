@@ -79,6 +79,10 @@ def classify(kind, evidence):
         if skipped:
             return "PARTIAL", f"Browser tests passed={expected}, skipped={skipped}"
         return "PASS", f"{expected} browser test results passed"
+    if kind == "functional-quality":
+        if evidence.get("kind")!="functional-quality" or evidence.get("schema_version")!=1 or evidence.get("status")!="PASS" or evidence.get("errors")!=[] or type(evidence.get("required_features")) is not int or evidence["required_features"]<=0 or type(evidence.get("executed_tasks")) is not int or evidence["executed_tasks"]<=0 or evidence["executed_tasks"]!=evidence.get("expected_tasks"):
+            return "FAIL", "Functional requirement matrix missing or incomplete"
+        return "PASS", "Reviewed requirement mapping and exact executed task matrix; not product quality certification"
     if kind == "ui-contract":
         errors = evidence.get("errors")
         if not isinstance(errors, list) or evidence.get("status") != "PASS" or errors:
