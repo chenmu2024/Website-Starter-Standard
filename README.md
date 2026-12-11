@@ -6,6 +6,10 @@ A reusable **implementation and release standard** for AI-assisted websites: arc
 
 To apply this repository automatically across **local Windows Codex** website projects, use the one-time [global installer](tools/install-codex-global.ps1) and [installation/verification guide](docs/CODEX-GLOBAL-SETUP.md). It preserves existing Codex user instructions; the private gefei-seo clone requires GitHub authorization. No change occurs on your computer until you run the installer locally.
 
+## Website Factory V4.0
+
+[Factory entrypoint](factory/README.md) generates a locked engineering scaffold from an approved research intake. Use [release scope](factory/RELEASE-SCOPE.md) to distinguish verified tools, candidate UI assets, and downstream-only acceptance. The V4 engineering standard does not replace existing project-specific release gates, approve a website, enable ads, or trigger deployment. Existing sites opt in through reviewed adoption; no automatic migration.
+
 ## Purpose
 
 This starter prevents a common failure mode in AI-built websites: development begins before the product, keyword architecture, visual system, SEO/GEO architecture, and QA rules are fixed, so later iterations become inconsistent and expensive.
@@ -145,3 +149,7 @@ A website is not complete because it builds successfully. It is complete only af
 ## V3 design production
 
 See [Design Lock](ui-engineering/DESIGN-LOCK.md), [asset registry](ui-engineering/assets/registry.json), [design families](ui-engineering/assets/FAMILIES.md), and [runnable design lab](ui-engineering/prototypes/production-lab.html). Seed resources are discovery leads, not reviewed assets. V3 adds a hash-bound design approval check to the existing P1 workflow. No automatic adoption or deployment in downstream repositories.
+
+## Website Factory V4 candidate
+
+See [factory/README.md](factory/README.md) for executable project scaffolding, pinned standard adoption, current CI report binding, optional production HTTP acceptance and monthly checks. Candidate only; no downstream adoption or production quality claim.

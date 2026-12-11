@@ -1,0 +1,87 @@
+name: Factory Pitch Detector read-only integration pilot
+on:
+  pull_request:
+    paths:
+      - 'pilots/pitch-detector/**'
+      - 'templates/playwright/task*'
+      - 'tools/validate_task_contract.py'
+      - '.github/workflows/factory-pitch-pilot.yml'
+  push:
+    branches: [factory-v4-engineering, main]
+    paths:
+      - 'pilots/pitch-detector/**'
+      - 'templates/playwright/task*'
+      - 'tools/validate_task_contract.py'
+      - '.github/workflows/factory-pitch-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: factory-pitch-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: garrison2025/Pitch-Detector
+          ref: 8fdc4c4c53a1c82868a7d5d82c6008ef7cf0681f
+          path: pitch-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate real task contract and prepare isolated runner
+        run: |
+          python tools/validate_task_contract.py --contract pilots/pitch-detector/task-contract.json --registry quality-packs/registry.json
+          mkdir -p "$RUNNER_TEMP/pitch-qa/tests/e2e" "$RUNNER_TEMP/pitch-qa/tests/fixtures" "$RUNNER_TEMP/pitch-qa/release-evidence"
+          cp templates/playwright/playwright.config.ts "$RUNNER_TEMP/pitch-qa/"
+          cp templates/playwright/task.config.ts "$RUNNER_TEMP/pitch-qa/playwright.task.config.ts"
+          cp templates/playwright/task-contract.spec.ts "$RUNNER_TEMP/pitch-qa/tests/e2e/"
+          cp pilots/pitch-detector/task-contract.json "$RUNNER_TEMP/pitch-qa/tests/task-contract.json"
+          python - <<'PY'
+          import math, os, struct, wave
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])/"pitch-qa/tests/fixtures"
+          with wave.open(str(root/"factory-a4.wav"),"wb") as f:
+              f.setnchannels(1);f.setsampwidth(2);f.setframerate(48000)
+              f.writeframes(b"".join(struct.pack("<h",round(9000*math.sin(2*math.pi*440*i/48000))) for i in range(48000*3)))
+          (root/"factory-broken.wav").write_bytes(b"not a WAV")
+          PY
+      - name: Build unchanged pinned real source
+        working-directory: pitch-source
+        env:
+          ASTRO_TELEMETRY_DISABLED: '1'
+        run: |
+          test "$(git rev-parse HEAD)" = "8fdc4c4c53a1c82868a7d5d82c6008ef7cf0681f"
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run check
+          npm run build
+          npm run audit
+      - name: Install isolated pinned test harness and run real tasks
+        working-directory: ${{ runner.temp }}/pitch-qa
+        env:
+          QA_BASE_URL: http://127.0.0.1:4173
+          TASK_CONTRACT: tests/task-contract.json
+        run: |
+          npm init -y
+          npm install --save-exact @playwright/test@1.58.2
+          npx playwright install --with-deps chromium firefox webkit
+          python -m http.server 4173 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/pitch-source/dist" >server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS "$QA_BASE_URL" >/dev/null && break; sleep 1; done
+          npx playwright test --config=playwright.task.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pitch-read-only-pilot
+          path: |
+            ${{ runner.temp }}/pitch-qa/release-evidence/
+            ${{ runner.temp }}/pitch-qa/task-test-results/
+          if-no-files-found: warn
+          retention-days: 7

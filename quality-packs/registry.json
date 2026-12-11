@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "packs": {
+    "calculator": {
+      "required_scenarios": [
+        "normal",
+        "boundary",
+        "invalid",
+        "units"
+      ]
+    },
+    "audio": {
+      "required_scenarios": [
+        "import",
+        "processing",
+        "invalid",
+        "recovery"
+      ]
+    },
+    "image": {
+      "required_scenarios": [
+        "import",
+        "transform",
+        "invalid",
+        "output"
+      ]
+    },
+    "game": {
+      "required_scenarios": [
+        "rules",
+        "state",
+        "reset",
+        "boundary"
+      ]
+    },
+    "engineering": {
+      "required_scenarios": [
+        "normal",
+        "boundary",
+        "units",
+        "invalid"
+      ]
+    },
+    "education": {
+      "required_scenarios": [
+        "generate",
+        "answer",
+        "invalid",
+        "output"
+      ]
+    },
+    "map": {
+      "required_scenarios": [
+        "selection",
+        "state",
+        "reset",
+        "boundary"
+      ]
+    },
+    "editor": {
+      "required_scenarios": [
+        "edit",
+        "undo",
+        "recovery",
+        "output"
+      ]
+    },
+    "random": {
+      "required_scenarios": [
+        "generate",
+        "constraint",
+        "reset",
+        "boundary"
+      ]
+    },
+    "tournament": {
+      "required_scenarios": [
+        "advance",
+        "bye",
+        "state",
+        "invalid"
+      ]
+    }
+  }
+}

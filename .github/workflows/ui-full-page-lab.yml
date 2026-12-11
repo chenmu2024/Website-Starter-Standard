@@ -1,12 +1,19 @@
 name: Full-page UI prototype browser tests
 on:
-  push:
-    branches: [main]
+  pull_request:
     paths:
       - 'ui-engineering/prototypes/full-page/**'
-      - 'tests/ui-full-page-smoke.cjs'
-      - 'tests/ui-full-page-batch002-smoke.cjs'
-      - 'tests/ui-full-page-batch003-smoke.cjs'
+      - 'tests/ui-full-page*'
+      - 'tools/compile_ui_asset_inventory.py'
+      - 'tools/validate_ui_evidence.py'
+      - '.github/workflows/ui-full-page-lab.yml'
+  push:
+    branches: [main, factory-v4-engineering]
+    paths:
+      - 'ui-engineering/prototypes/full-page/**'
+      - 'tests/ui-full-page*'
+      - 'tools/compile_ui_asset_inventory.py'
+      - 'tools/validate_ui_evidence.py'
       - '.github/workflows/ui-full-page-lab.yml'
   workflow_dispatch:
 permissions:
@@ -14,23 +21,34 @@ permissions:
 jobs:
   lab:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      UI_LAB_ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - run: npm install --no-save --package-lock=false playwright@1.51.1
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps "$UI_LAB_ENGINE"
       - run: node tests/ui-full-page-smoke.cjs
       - run: node tests/ui-full-page-batch002-smoke.cjs
       - run: node tests/ui-full-page-batch003-smoke.cjs
+      - run: python tools/compile_ui_asset_inventory.py --engine "$UI_LAB_ENGINE" --commit "$(git rev-parse HEAD)" --output release-evidence/ui-asset-inventory.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: full-page-prototype-captures
+          name: full-page-prototype-captures-${{ matrix.engine }}
           path: |
             release-evidence/full-page/
             release-evidence/full-page-batch002/
             release-evidence/full-page-batch003/
+            release-evidence/ui-asset-inventory.json
           retention-days: 14

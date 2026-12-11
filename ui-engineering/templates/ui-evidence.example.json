@@ -65,5 +65,6 @@
       "artifact": "",
       "reason": ""
     }
-  }
+  },
+  "artifact_sha256": {}
 }

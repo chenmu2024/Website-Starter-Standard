@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "production": false,
+  "hostname": "example.invalid",
+  "publicPaths": [
+    "/"
+  ],
+  "scriptURL": "",
+  "allowedScriptOrigins": [],
+  "provider": "none",
+  "approval": "NOT_RUN"
+}

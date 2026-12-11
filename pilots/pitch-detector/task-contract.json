@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "pack": "audio",
+  "critical_routes": [
+    "/",
+    "/vocal-range-test/",
+    "/note-frequency-chart/",
+    "/voice-hz-test/",
+    "/voice-pitch-analyzer/",
+    "/pitch-matching-test/"
+  ],
+  "tasks": [
+    {
+      "id": "detector-demo",
+      "route": "/",
+      "scenario": "processing",
+      "expected_basis": "Synthetic A4 at 440 Hz; equal temperament A4",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#demo"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#current-note",
+          "value": "A4"
+        },
+        {
+          "action": "click",
+          "selector": "#stop"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#status",
+          "value": "Stopped"
+        }
+      ]
+    },
+    {
+      "id": "range-interval",
+      "route": "/vocal-range-test/",
+      "scenario": "processing",
+      "expected_basis": "MIDI 72 minus 48 equals 24 semitones",
+      "steps": [
+        {
+          "action": "select",
+          "selector": "#low-note",
+          "value": "48"
+        },
+        {
+          "action": "select",
+          "selector": "#high-note",
+          "value": "72"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#range-span",
+          "value": "24"
+        }
+      ]
+    },
+    {
+      "id": "chart-a4",
+      "route": "/note-frequency-chart/",
+      "scenario": "processing",
+      "expected_basis": "MIDI 69 equals 440 Hz at A4=440",
+      "steps": [
+        {
+          "action": "select",
+          "selector": "#chart-note",
+          "value": "69"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#note-hz",
+          "value": "440.000"
+        }
+      ]
+    },
+    {
+      "id": "voice-demo",
+      "route": "/voice-hz-test/",
+      "scenario": "processing",
+      "expected_basis": "Synthetic A4 at 440 Hz",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#demo"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#current-note",
+          "value": "A4"
+        },
+        {
+          "action": "click",
+          "selector": "#stop"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#status",
+          "value": "Stopped"
+        }
+      ]
+    },
+    {
+      "id": "analyzer-file",
+      "route": "/voice-pitch-analyzer/",
+      "scenario": "import",
+      "expected_basis": "Original QA sine wave fixture, 440 Hz PCM",
+      "steps": [
+        {
+          "action": "upload",
+          "selector": "#audio-file",
+          "value": "tests/fixtures/factory-a4.wav"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#status",
+          "value": "File analysis finished"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#current-note",
+          "value": "A4"
+        }
+      ]
+    },
+    {
+      "id": "analyzer-invalid",
+      "route": "/voice-pitch-analyzer/",
+      "scenario": "invalid",
+      "expected_basis": "Non-audio bytes cannot be decoded as WAV",
+      "steps": [
+        {
+          "action": "upload",
+          "selector": "#audio-file",
+          "value": "tests/fixtures/factory-broken.wav"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#status",
+          "value": "File unavailable"
+        }
+      ]
+    },
+    {
+      "id": "analyzer-recover",
+      "route": "/voice-pitch-analyzer/",
+      "scenario": "recovery",
+      "expected_basis": "Failed file must not prevent local synthetic detector",
+      "steps": [
+        {
+          "action": "upload",
+          "selector": "#audio-file",
+          "value": "tests/fixtures/factory-broken.wav"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#status",
+          "value": "File unavailable"
+        },
+        {
+          "action": "click",
+          "selector": "#demo"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#current-note",
+          "value": "A4"
+        },
+        {
+          "action": "click",
+          "selector": "#stop"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#status",
+          "value": "Stopped"
+        }
+      ]
+    },
+    {
+      "id": "practice-reset",
+      "route": "/pitch-matching-test/",
+      "scenario": "recovery",
+      "expected_basis": "Existing practice instrument can run synthetic A4 and reset to Ready without microphone.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#demo"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#current-note",
+          "value": "A4"
+        },
+        {
+          "action": "click",
+          "selector": "#stop"
+        },
+        {
+          "action": "click",
+          "selector": "#reset"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#status",
+          "value": "Ready"
+        }
+      ]
+    }
+  ]
+}

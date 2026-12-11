@@ -1,0 +1,47 @@
+name: Factory domain task browser fixture
+on:
+  pull_request:
+  push:
+    branches: [main, factory-v4-engineering]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare isolated fixture
+        run: |
+          mkdir -p "$RUNNER_TEMP/domain-fixture/tests/e2e" "$RUNNER_TEMP/domain-fixture/release-evidence"
+          cp templates/playwright/playwright.config.ts "$RUNNER_TEMP/domain-fixture/"
+          cp templates/playwright/task.config.ts "$RUNNER_TEMP/domain-fixture/playwright.task.config.ts"
+          cp templates/playwright/task-contract.spec.ts "$RUNNER_TEMP/domain-fixture/tests/e2e/"
+          cp tests/fixtures/domain-task-contract.json "$RUNNER_TEMP/domain-fixture/tests/task-contract.json"
+          cp -r tests/fixtures/domain-task-site "$RUNNER_TEMP/domain-fixture/site"
+          python tools/validate_task_contract.py --contract tests/fixtures/domain-task-contract.json --registry quality-packs/registry.json
+      - name: Execute actual tasks across browser engines and widths
+        working-directory: ${{ runner.temp }}/domain-fixture
+        env:
+          QA_BASE_URL: http://127.0.0.1:4173
+          TASK_CONTRACT: tests/task-contract.json
+        run: |
+          npm init -y
+          npm install --save-exact @playwright/test@1.51.1
+          npx playwright install --with-deps chromium firefox webkit
+          python -m http.server 4173 --bind 127.0.0.1 --directory site >server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS "$QA_BASE_URL" >/dev/null && break; sleep 1; done
+          npx playwright test --config=playwright.task.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: domain-task-fixture
+          path: ${{ runner.temp }}/domain-fixture/release-evidence/
+          if-no-files-found: warn
+          retention-days: 7

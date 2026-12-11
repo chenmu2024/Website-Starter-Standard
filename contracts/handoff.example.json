@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "site_id": "w000",
+  "repository": "owner/repo",
+  "production_origin": "https://example.invalid",
+  "research_commit": "REPLACE_ME",
+  "standard_commit": "REPLACE_ME",
+  "release": {
+    "status": "NOT_RUN",
+    "commit": null,
+    "evidence": null
+  },
+  "backlink_intake": {
+    "status": "awaiting_reports",
+    "competitor_urls": [],
+    "canonical_targets": []
+  }
+}

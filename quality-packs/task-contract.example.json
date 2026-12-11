@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "pack": "calculator",
+  "critical_routes": [
+    "/"
+  ],
+  "tasks": [
+    {
+      "id": "example-normal",
+      "route": "/",
+      "scenario": "normal",
+      "expected_basis": "REPLACE_ME: independently computed expected result",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#input",
+          "value": "3"
+        },
+        {
+          "action": "click",
+          "selector": "#calculate"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#result",
+          "value": "6"
+        }
+      ]
+    }
+  ]
+}

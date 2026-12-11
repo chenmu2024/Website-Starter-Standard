@@ -1,7 +1,13 @@
 """Evidence completeness only. Never certifies aesthetics or actual execution."""
 import argparse
+import hashlib
 import json
 import re
+import struct
+import subprocess
+import zlib
+from datetime import date
+from urllib.parse import urlsplit
 from pathlib import Path
 
 REQUIRED = {"browser", "visual_baseline", "accessibility", "interaction", "mobile",
@@ -64,17 +70,99 @@ def validate(data, root):
             artifact(c.get("artifact"), key)
     return errors
 
+def png_size(raw):
+    """Check PNG signature, chunk structure, CRC and declared dimensions; not pixel authenticity."""
+    if len(raw)<45 or raw[:8]!=b"\x89PNG\r\n\x1a\n": raise ValueError("not a PNG")
+    pos=8; dims=None; image_data=False
+    while pos+12<=len(raw):
+        length=struct.unpack_from(">I",raw,pos)[0]
+        end=pos+12+length
+        if end>len(raw): raise ValueError("truncated PNG chunk")
+        kind=raw[pos+4:pos+8]; payload=raw[pos+8:pos+8+length]
+        if zlib.crc32(kind+payload)&0xffffffff!=struct.unpack_from(">I",raw,pos+8+length)[0]: raise ValueError("PNG CRC mismatch")
+        if dims is None:
+            if kind!=b"IHDR" or length!=13: raise ValueError("missing PNG header")
+            dims=struct.unpack_from(">II",payload)
+            if not (1<=dims[0]<=10000 and 1<=dims[1]<=50000): raise ValueError("invalid PNG dimensions")
+        elif kind==b"IHDR": raise ValueError("duplicate PNG header")
+        if kind==b"IDAT" and length: image_data=True
+        if kind==b"IEND":
+            if length or end!=len(raw) or not image_data: raise ValueError("invalid PNG end or missing image data")
+            return dims
+        pos=end
+    raise ValueError("missing PNG end")
+
+def strict_images(data,root):
+    errors=[]; seen=set(); paths=set()
+    hashes=data.get("artifact_sha256",{})
+    if not isinstance(hashes,dict): return ["artifact_sha256 mapping required"]
+    def inspect(value,viewport,label):
+        try:
+            if not isinstance(value,str) or not value: raise ValueError("missing capture")
+            p=(root/value).resolve()
+            if Path(value).is_absolute() or not p.is_relative_to(root.resolve()) or not p.is_file() or p.suffix.lower()!=".png": raise ValueError("strict mode requires a PNG file inside evidence directory")
+            if p.stat().st_size>50*1024*1024: raise ValueError("PNG exceeds 50 MiB evidence bound")
+            raw=p.read_bytes(); h=hashlib.sha256(raw).hexdigest(); w,height=png_size(raw)
+            if viewport=="desktop" and not 1024<=w<=2560: raise ValueError("desktop capture width outside 1024–2560 CSS pixels")
+            if viewport=="mobile" and not 320<=w<=600: raise ValueError("mobile capture width outside 320–600 CSS pixels")
+            if height<400: raise ValueError("capture height below 400 pixels")
+            if hashes.get(value)!=h: raise ValueError("missing or mismatched reviewed SHA-256")
+            if h in seen or p in paths: raise ValueError("reused screenshot content/path")
+            seen.add(h);paths.add(p)
+        except (OSError,ValueError,TypeError) as e: errors.append(label+": "+str(e))
+    for group in ("research","prototypes"):
+        for i,item in enumerate(data.get(group,[])):
+            if group=="research":
+                try:
+                    host=urlsplit(item["url"]).hostname
+                    if not host or item.get("domain","").lower().removeprefix("www.")!=host.lower().removeprefix("www."): raise ValueError("reference domain does not match URL host")
+                    if date.fromisoformat(item["checked_date"])>date.today(): raise ValueError("reference date is in future")
+                except (ValueError,TypeError,KeyError,AttributeError) as e: errors.append(f"{group} {i}: {e}")
+            for viewport in ("desktop","mobile"): inspect(item.get(viewport),viewport,f"{group} {i} {viewport}")
+    for i,item in enumerate(data.get("captures",[])):
+        viewport=item.get("viewport")
+        if viewport not in {"desktop","mobile"}: errors.append(f"capture {i}: invalid viewport class")
+        else: inspect(item.get("artifact"),viewport,f"capture {i}")
+    for key in ("design_artifact","review_artifact"):
+        try:
+            name=data[key]; p=(root/name).resolve()
+            if Path(name).is_absolute() or not p.is_relative_to(root.resolve()) or not p.is_file(): raise ValueError("unsafe review artifact")
+            if hashes.get(name)!=hashlib.sha256(p.read_bytes()).hexdigest(): raise ValueError("missing or mismatched reviewed SHA-256")
+        except (OSError,ValueError,TypeError,KeyError) as e: errors.append(key+": "+str(e))
+    return errors
+
+def reviewed_source_errors(reviewed,current,repo):
+    """Allow approval metadata and stored evidence after reviewed source commit, not app changes."""
+    if not all(isinstance(s,str) and re.fullmatch(r"[0-9a-f]{40}",s) for s in (reviewed,current)): return ["reviewed and current commit SHA required"]
+    def git(*args):
+        return subprocess.check_output(["git","-C",str(repo),*args],stderr=subprocess.PIPE)
+    try:
+        if git("rev-parse","HEAD").decode().strip()!=current: return ["current SHA does not match checkout"]
+        git("merge-base","--is-ancestor",reviewed,current)
+        changed=git("diff","--name-only","-z",reviewed,current).decode().split("\x00")
+        forbidden=[p for p in changed if p and p!="tests/ui-evidence.json" and not p.startswith("release-evidence/")]
+        if forbidden: return ["reviewed source changed; re-review required: "+", ".join(forbidden[:20])]
+    except (OSError,subprocess.CalledProcessError,UnicodeError) as e: return ["reviewed source cannot be verified: "+str(e)]
+    return []
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--manifest", type=Path, required=True)
     p.add_argument("--evidence-dir", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--strict", action="store_true")
+    p.add_argument("--current-sha")
+    p.add_argument("--repo", type=Path, default=Path("."))
     a = p.parse_args()
     try:
-        errors = validate(json.loads(a.manifest.read_text(encoding="utf-8")), a.evidence_dir)
+        data=json.loads(a.manifest.read_text(encoding="utf-8"))
+        errors = validate(data, a.evidence_dir)
+        if a.strict:
+            errors.extend(strict_images(data,a.evidence_dir))
+            errors.extend(reviewed_source_errors(data.get("commit"),a.current_sha,a.repo))
     except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
         errors = ["Invalid evidence contract: " + str(exc)]
-    report = {"status": "FAIL" if errors else "PASS", "meaning": "Evidence completeness only; not visual quality certification", "errors": errors}
+    report = {"status": "FAIL" if errors else "PASS", "meaning": "Evidence completeness only; not visual quality certification", "errors": errors, "strict": a.strict, "reviewed_commit": data.get("commit") if isinstance(locals().get("data"),dict) else None, "current_commit": a.current_sha}
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report))

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "pack": "calculator",
+  "critical_routes": [
+    "/"
+  ],
+  "tasks": [
+    {
+      "id": "length-normal",
+      "route": "/",
+      "scenario": "normal",
+      "expected_basis": "Independent metric conversion: 1 cm = 10 mm; 1 m = 1000 mm; negative length rejected",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#value",
+          "value": "2.5"
+        },
+        {
+          "action": "select",
+          "selector": "#unit",
+          "value": "cm"
+        },
+        {
+          "action": "click",
+          "selector": "#convert"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#result",
+          "value": "25 mm"
+        }
+      ]
+    },
+    {
+      "id": "length-boundary",
+      "route": "/",
+      "scenario": "boundary",
+      "expected_basis": "Independent metric conversion: 1 cm = 10 mm; 1 m = 1000 mm; negative length rejected",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#value",
+          "value": "0"
+        },
+        {
+          "action": "select",
+          "selector": "#unit",
+          "value": "cm"
+        },
+        {
+          "action": "click",
+          "selector": "#convert"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#result",
+          "value": "0 mm"
+        }
+      ]
+    },
+    {
+      "id": "length-invalid",
+      "route": "/",
+      "scenario": "invalid",
+      "expected_basis": "Independent metric conversion: 1 cm = 10 mm; 1 m = 1000 mm; negative length rejected",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#value",
+          "value": "-1"
+        },
+        {
+          "action": "select",
+          "selector": "#unit",
+          "value": "cm"
+        },
+        {
+          "action": "click",
+          "selector": "#convert"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#result",
+          "value": "Invalid"
+        }
+      ]
+    },
+    {
+      "id": "length-units",
+      "route": "/",
+      "scenario": "units",
+      "expected_basis": "Independent metric conversion: 1 cm = 10 mm; 1 m = 1000 mm; negative length rejected",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#value",
+          "value": "3"
+        },
+        {
+          "action": "select",
+          "selector": "#unit",
+          "value": "m"
+        },
+        {
+          "action": "click",
+          "selector": "#convert"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#result",
+          "value": "3000 mm"
+        }
+      ]
+    }
+  ]
+}

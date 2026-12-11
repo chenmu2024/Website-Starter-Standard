@@ -15,3 +15,6 @@ Published images can teach layout and visual hierarchy, but cannot establish cur
 - LIMITED_GAME_ENTRY_REFERENCE: a widget or partial surface, not a full product experience.
 - AESTHETIC_REFERENCE_CANDIDATE: contemporary high-quality art direction with explicit observed rationale and source date/version where available; still requires applicable live review.
 A historically important application can be a poor modern aesthetic target. Never promote one from age, popularity, screenshots or stars alone. These tags do not weaken any design gate.
+
+## Factory lab inventory
+The full-page lab now runs the twelve original candidate studies on Chromium, Firefox and WebKit, desktop/mobile and normal/reduced motion. Per-engine CI inventory checks all 96 expected PNG containers and records source/capture SHA-256, commit, motion and state. A successful full matrix establishes lab task evidence only. It does not establish same-product alternative design approval, independent visual review, gold status or production suitability. Same pixels in different reduced-motion captures may be legitimate; strict project release evidence has separate non-reuse rules. Review actual artifacts before promoting any candidate.

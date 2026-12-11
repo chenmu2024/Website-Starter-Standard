@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 40
     env:
       GEO_CONTRACT: tests/geo-contract.json
+      TASK_CONTRACT: ''
       SITE_DIR: dist
       SEO_BASE_URL: https://replace-me.invalid
       BUILD_COMMAND: npm run build
@@ -25,6 +26,7 @@ jobs:
       QA_VISUAL_UPDATE: '0'
       QA_CAPTURE_SCREENSHOTS: '1'
       UI_ENGINEERING_SCOPE: major-ui
+      UI_EVIDENCE_STRICT: '0'
       UI_EVIDENCE_MANIFEST: tests/ui-evidence.json
       QA_PRIMARY_TASK_SELECTOR: ''
       PRODUCT_KIND: static
@@ -35,6 +37,8 @@ jobs:
       RELEASE_EVIDENCE_MANIFEST: tests/release-evidence-manifest.json
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -54,6 +58,7 @@ jobs:
           test -f tools/geo_audit.py
           test -f "$GEO_CONTRACT"
           test -f tools/compile_release_report.py
+          test -f tools/seal_release_evidence.py
           test -f tools/validate_export_artifacts.py
           test -f playwright.config.ts
           test -f tests/e2e/site-quality.spec.ts
@@ -68,6 +73,12 @@ jobs:
             test "$QA_VISUAL_ROUTES_JSON" != "[]"
           else
             test "$UI_ENGINEERING_SCOPE" = "narrow-fix"
+          fi
+          if test -n "$TASK_CONTRACT"; then
+            test -f tools/validate_task_contract.py
+            test -f playwright.task.config.ts
+            test -f tests/e2e/task-contract.spec.ts
+            python tools/validate_task_contract.py --contract "$TASK_CONTRACT" --registry tests/task-pack-registry.json --ui-evidence "$UI_EVIDENCE_MANIFEST"
           fi
           if test "$PRODUCT_KIND" = "calculator"; then
             test "$CALC_RUNTIME_COMMAND" != "REPLACE_ME"
@@ -98,11 +109,19 @@ jobs:
               critical = ui.get("critical_routes", [])
               if not critical or not set(critical).issubset(visual) or not set(critical).issubset(browser):
                   raise SystemExit("Critical UI routes must be covered by browser and visual checks")
+          if os.environ["TASK_CONTRACT"]:
+              tasks = [x for x in manifest["checks"] if x["id"] == "domain-tasks" and x["required"] is True and x["type"] == "playwright" and x["file"] == "task-report.json"]
+              if len(tasks) != 1:
+                  raise SystemExit("Domain tasks require actual Playwright task-report.json")
           if os.environ["PRODUCT_KIND"] == "calculator" and not required.get("calculation"):
               raise SystemExit("Calculator projects must require calculation evidence")
           if os.environ["EXPORT_MANIFEST"] != "REPLACE_ME" and not required.get("exports"):
               raise SystemExit("Projects with configured exports must require export evidence")
           PY
+      - name: Remove stale generated release reports
+        run: |
+          mkdir -p release-evidence
+          rm -f release-evidence/{seo,geo,playwright-report,task-report,visual-report,ui-contract,calculation,exports,release-summary,ci-provenance}.json
       - name: Install locked project and QA dependencies
         run: |
           npm ci
@@ -179,6 +198,9 @@ jobs:
           PY
       - name: Run Chromium, Firefox and WebKit at five viewports
         run: npx playwright test --config=playwright.config.ts
+      - name: Run domain-specific browser tasks
+        if: env.TASK_CONTRACT != ''
+        run: npx playwright test --config=playwright.task.config.ts
       - name: Record pinned visual baseline environment
         if: env.QA_VISUAL_ROUTES_JSON != '[]'
         shell: bash
@@ -210,7 +232,13 @@ jobs:
         run: npx playwright test --config=playwright.visual.config.ts
       - name: Enforce major UI evidence completeness (normal release only)
         if: env.UI_ENGINEERING_SCOPE == 'major-ui' && env.QA_VISUAL_UPDATE != '1'
-        run: python tools/validate_ui_evidence.py --manifest "$UI_EVIDENCE_MANIFEST" --evidence-dir release-evidence --output release-evidence/ui-contract.json
+        run: |
+          set -euo pipefail
+          args=()
+          if test "$UI_EVIDENCE_STRICT" = "1"; then
+            args+=(--strict --current-sha "$GITHUB_SHA")
+          fi
+          python tools/validate_ui_evidence.py --manifest "$UI_EVIDENCE_MANIFEST" --evidence-dir release-evidence --output release-evidence/ui-contract.json "${args[@]}"
       - name: Compile unified release evidence report (not baseline generation)
         if: always() && env.QA_VISUAL_UPDATE != '1'
         run: |
@@ -223,6 +251,9 @@ jobs:
             echo "Required SEO or Playwright evidence missing; release report cannot be marked PASS."
             exit 1
           fi
+      - name: Bind current CI evidence to actual checkout
+        if: success() && env.QA_VISUAL_UPDATE != '1'
+        run: python tools/seal_release_evidence.py --manifest "$RELEASE_EVIDENCE_MANIFEST" --expected-sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
       - name: Upload browser, export and release evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -234,6 +265,7 @@ jobs:
             visual-report/
             test-results/
             visual-test-results/
+            task-test-results/
             tests/e2e/__screenshots__/
           if-no-files-found: warn
           retention-days: 14
