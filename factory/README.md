@@ -26,3 +26,6 @@ Select explicit quality_pack in intake. Factory now copies the domain task contr
 
 ## Matched task benchmark
 [Benchmark tool](../benchmarks/README.md) summarizes real observed matched task trials and withholds speed claims when either product fails. No fabricated measurements or independent visual approvals. Existing UI families remain candidate assets until actual review.
+
+## Strict UI evidence (candidate 4)
+Factory major UI enables strict validation by default: distinct PNG structure/dimensions, recorded artifact hashes, reviewed commit ancestry and no app changes after review. The legacy completeness API remains available for earlier integrations. Actual independent review remains mandatory. See UI Engineering release gate. No gold asset promotion based on this check alone.

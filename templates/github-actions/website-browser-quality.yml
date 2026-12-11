@@ -26,6 +26,7 @@ jobs:
       QA_VISUAL_UPDATE: '0'
       QA_CAPTURE_SCREENSHOTS: '1'
       UI_ENGINEERING_SCOPE: major-ui
+      UI_EVIDENCE_STRICT: '0'
       UI_EVIDENCE_MANIFEST: tests/ui-evidence.json
       QA_PRIMARY_TASK_SELECTOR: ''
       PRODUCT_KIND: static
@@ -36,6 +37,8 @@ jobs:
       RELEASE_EVIDENCE_MANIFEST: tests/release-evidence-manifest.json
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -229,7 +232,13 @@ jobs:
         run: npx playwright test --config=playwright.visual.config.ts
       - name: Enforce major UI evidence completeness (normal release only)
         if: env.UI_ENGINEERING_SCOPE == 'major-ui' && env.QA_VISUAL_UPDATE != '1'
-        run: python tools/validate_ui_evidence.py --manifest "$UI_EVIDENCE_MANIFEST" --evidence-dir release-evidence --output release-evidence/ui-contract.json
+        run: |
+          set -euo pipefail
+          args=()
+          if test "$UI_EVIDENCE_STRICT" = "1"; then
+            args+=(--strict --current-sha "$GITHUB_SHA")
+          fi
+          python tools/validate_ui_evidence.py --manifest "$UI_EVIDENCE_MANIFEST" --evidence-dir release-evidence --output release-evidence/ui-contract.json "${args[@]}"
       - name: Compile unified release evidence report (not baseline generation)
         if: always() && env.QA_VISUAL_UPDATE != '1'
         run: |

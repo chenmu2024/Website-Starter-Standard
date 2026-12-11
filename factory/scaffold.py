@@ -95,7 +95,7 @@ def generate(d,output,source_sha,root=ROOT):
         if d["product_kind"]=="calculator": copy(root,"templates/calculations/cases.example.json",out,"tests/golden-cases.json")
         if d["exports"]: copy(root,"templates/exports/export-manifest.example.json",out,"tests/export-manifest.json")
         wf=(root/"templates/github-actions/website-browser-quality.yml").read_text()
-        changes={"SEO_BASE_URL":d["production_origin"].rstrip("/"),"QA_ROUTES_JSON":json.dumps(routes),"QA_VISUAL_ROUTES_JSON":json.dumps(critical),"PRODUCT_KIND":d["product_kind"],"TASK_CONTRACT":"tests/task-contract.json"}
+        changes={"SEO_BASE_URL":d["production_origin"].rstrip("/"),"QA_ROUTES_JSON":json.dumps(routes),"QA_VISUAL_ROUTES_JSON":json.dumps(critical),"PRODUCT_KIND":d["product_kind"],"TASK_CONTRACT":"tests/task-contract.json","UI_EVIDENCE_STRICT":"1"}
         if d["exports"]: changes["EXPORT_MANIFEST"]="tests/export-manifest.json"
         for k,v in changes.items():
             wf,n=re.subn(r"(?m)^      "+k+r": .*$",lambda _: "      "+k+": "+json.dumps(v),wf)
