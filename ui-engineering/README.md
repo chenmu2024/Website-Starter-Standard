@@ -43,3 +43,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Same-task audio pilot
 
 [Three comparable audio design directions](prototypes/audio-pilot/index.html) with shared local audio effect processing and WAV export. [Scope and reference research](prototypes/audio-pilot/README.md). Candidate only, no approved design or production modification.
+
+### Instrument kit — candidate reusable primitives
+
+[Portable CSS and DOM helpers](components/instrument-kit/README.md) with Studio/Paper demonstration, actual local import and timer. Six patterns are grounded in audio pilot review; reusable variants may overlap batch 001 and are not independent approval. New cross-browser workflow generates original demo screenshots. [Audio pilot review 004](qa/AUDIO-PILOT-REVIEW-004.md).

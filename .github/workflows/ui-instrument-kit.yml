@@ -1,0 +1,29 @@
+name: Instrument kit browser tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ui-engineering/components/instrument-kit/**'
+      - 'tests/ui-instrument-kit-smoke.cjs'
+      - '.github/workflows/ui-instrument-kit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium firefox
+      - run: node tests/ui-instrument-kit-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: instrument-kit-captures
+          path: release-evidence/instrument-kit/
+          retention-days: 14

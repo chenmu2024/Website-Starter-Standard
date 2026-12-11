@@ -1,0 +1,32 @@
+/* Original portable interaction primitives. No shell, global reset, external assets or theme imposed.
+   Host sets --ik-* tokens on .ik. Native inputs/buttons retain semantics. */
+.ik{--ik-surface:#fff;--ik-ink:#243a36;--ik-muted:#53645f;--ik-line:#96aaa1;--ik-accent:#28694f;--ik-on-accent:#fff;--ik-track:#dae4df;--ik-focus:#a94e16;--ik-radius:5px;--ik-mono:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ik-ink)}
+.ik :is(button,input):focus-visible,.ik-file:focus-within{outline:3px solid var(--ik-focus);outline-offset:3px}
+.ik-btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1px solid var(--ik-line);border-radius:var(--ik-radius);background:var(--ik-surface);color:var(--ik-ink);font:inherit;font-weight:650;cursor:pointer}
+.ik-btn:disabled{opacity:.52;cursor:not-allowed}
+.ik-btn[aria-pressed=true],.ik-btn.ik-primary{background:var(--ik-accent);color:var(--ik-on-accent);border-color:var(--ik-accent)}
+.ik-btn svg{width:18px;height:18px;flex:none}
+.ik-segments{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ik-segments .ik-btn{flex:1}
+.ik-readout{display:block;min-width:0;overflow-wrap:anywhere;font:650 clamp(18px,4vw,28px)/1.25 var(--ik-mono);font-variant-numeric:tabular-nums;color:var(--ik-ink)}
+.ik-control{min-width:0;display:grid;gap:5px}
+.ik-control label{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px;color:var(--ik-muted)}
+.ik-control label output{font:650 14px var(--ik-mono);color:var(--ik-ink)}
+.ik-range{appearance:none;-webkit-appearance:none;display:block;box-sizing:border-box;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;--ik-fill:0%}
+.ik-range::-webkit-slider-runnable-track{height:6px;border-radius:4px;background:linear-gradient(to right,var(--ik-accent) 0%,var(--ik-accent) var(--ik-fill),var(--ik-track) var(--ik-fill),var(--ik-track) 100%)}
+.ik-range::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;background:var(--ik-surface);border:2px solid var(--ik-accent);border-radius:50%;margin-top:-7px}
+.ik-range::-moz-range-track{height:6px;border-radius:4px;background:var(--ik-track)}
+.ik-range::-moz-range-progress{height:6px;border-radius:4px;background:var(--ik-accent)}
+.ik-range::-moz-range-thumb{width:16px;height:16px;background:var(--ik-surface);border:2px solid var(--ik-accent);border-radius:50%}
+.ik-range:disabled{opacity:.52;cursor:not-allowed}
+.ik-scale{display:flex;justify-content:space-between;gap:4px;font:11px/1.5 var(--ik-mono);color:var(--ik-muted);font-variant-numeric:tabular-nums}
+.ik-meter{appearance:none;-webkit-appearance:none;display:block;width:100%;height:12px;background:var(--ik-track);border:0;border-radius:2px;overflow:hidden}
+.ik-meter::-webkit-meter-bar{background:var(--ik-track);border:0;border-radius:2px;height:12px}
+.ik-meter::-webkit-meter-optimum-value,.ik-meter::-webkit-meter-suboptimum-value,.ik-meter::-webkit-meter-even-less-good-value{background:repeating-linear-gradient(90deg,var(--ik-accent) 0,var(--ik-accent) 8px,var(--ik-track) 8px,var(--ik-track) 9px)}
+.ik-meter::-moz-meter-bar{background:var(--ik-accent)}
+.ik-file{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--ik-line);border-radius:var(--ik-radius);background:var(--ik-surface);font:inherit;font-weight:650;cursor:pointer;overflow:hidden}
+.ik-file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.ik-status{min-height:1.5em;color:var(--ik-muted);font-size:13px;overflow-wrap:anywhere}
+.ik-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+@media(prefers-reduced-motion:reduce){.ik :is(.ik-btn,.ik-range,.ik-meter){transition:none!important;animation:none!important}}
+@media(forced-colors:active){.ik-range{appearance:auto;-webkit-appearance:auto}.ik-meter{appearance:auto;-webkit-appearance:auto}.ik-btn[aria-pressed=true]{outline:2px solid Highlight}.ik-file{border:1px solid ButtonText}}
