@@ -18,3 +18,4 @@ jobs:
 
       - run: python -m unittest discover -s tests -p test_validate_art_direction.py -v
       - run: python -m unittest discover -s tests -p test_plan_ui_assets.py -v
+      - run: python -m unittest discover -s tests -p test_validate_task_layout.py -v

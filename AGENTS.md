@@ -161,6 +161,9 @@ Unless meaningful traffic or revenue is already validated, prefer zero/freemium 
 
 ## 8. Visual QA is mandatory
 
+For new builds and major UI, apply [task-first layout contract](ui-engineering/qa/TASK-LAYOUT-CONTRACT.md) before selecting prototypes. Declare primary controls/results by task and state, measure real viewport geometry, preserve full functional regression including in-place navigation, and verify normal production URLs separately from preview. Freeze an approved design after applicable gates pass; do not continue cosmetic churn. Read [Fusion production case](ui-engineering/cases/FUSION-PRODUCTION-001.md) for lessons, not reusable branding or automatic approval. Existing research, independent review, design-lock and release gates remain mandatory.
+
+
 A website is not complete until Visual QA checks hero/first-screen hierarchy, tool clarity, desktop/tablet/mobile layouts, typography/spacing/components, CTA hierarchy, contrast, imagery, generic-template smell, unnecessary effects, real user-task efficiency, and SEO content readability.
 
 Use the redesign and evidence matrix in `TASTE-UI-PROTOCOL.md` plus the UX/a11y/i18n/performance quality dimensions in `IMPECCABLE-UI-QUALITY-GATE.md`: include observed screenshots/comparisons where tools permit, interaction states, mobile and small-laptop behavior, and explicit `not run` notes instead of assumed passes.

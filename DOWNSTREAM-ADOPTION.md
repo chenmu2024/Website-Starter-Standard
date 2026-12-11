@@ -101,3 +101,7 @@ The new release probe makes real HTTP requests only when actually invoked in an 
 ## V3 design-lock adoption
 
 Copy `tools/validate_design_lock.py` and `ui-engineering/templates/design-lock.example.json` into `tools/` and `tests/design-lock.json`. Keep real prototype source, DESIGN.md, token files and reviewed desktop/mobile captures and approval record in repository-relative paths. Populate each SHA-256 using `python tools/validate_design_lock.py --hash path/to/file`. Run `python tools/validate_design_lock.py --manifest tests/design-lock.json --root .`. The P1 template requires this for major UI, including baseline generation. Do not turn `narrow-fix` into a bypass. Enable required checks per repository and keep preview noindex until acceptance; this standard cannot configure deployment protections automatically.
+
+## Task-first production transfer
+
+Read `ui-engineering/qa/TASK-LAYOUT-CONTRACT.md` and case 001 before new major UI. Define task/state measurements before design selection. Optionally copy `tools/validate_task_layout.py` and `ui-engineering/templates/task-layout.example.json` as `tests/task-layout.json`, replace synthetic examples and wire actual browser measurements into the release manifest/checks where applicable. Preserve original browser assertions; add stateful navigation and normal public URL checks. This helper does not run a browser, certify evidence or replace existing mandatory gates. Avoid site-wide theme reuse. Record approved commit, release/rollback baseline and actual host parity separately.

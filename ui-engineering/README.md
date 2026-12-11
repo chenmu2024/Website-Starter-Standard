@@ -75,3 +75,7 @@ Major-UI downstream workflow template now invokes [validate_art_direction.py](..
 ### Task-led production asset selection
 
 [Asset selection](assets/ASSET-SELECTION.md), [12-family capability registry](assets/SELECTION-REGISTRY.json), [intake template](templates/ui-asset-intake.example.json) and [planner](../tools/plan_ui_assets.py) generate a project-specific candidate asset plan before prototypes. No forced module use, no automatic deployment or approval. Unit tests cover all twelve families and explicit scope constraints.
+
+### First deployed V3 production case
+
+[Fusion production case 001](cases/FUSION-PRODUCTION-001.md) records actual owner rejection, three structural alternatives, task geometry corrections, approval, public-build regression and live HTTP parity. Owner approved and deployed; independent review not run, not gold. [Task-first layout contract](qa/TASK-LAYOUT-CONTRACT.md) and portable geometry checker convert lessons into downstream project-specific acceptance. No forced theme reuse; no new runtime service.
