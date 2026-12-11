@@ -35,3 +35,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Full-page prototype batch 003
 
 [Catalog](prototypes/full-page/index.html) now contains 12 full-page candidate studies, one for each design family. Precision, Arcade, Canvas, Ledger and Codex add conversion, a playable puzzle, SVG editing/export, mathematical projection and fictional item search. Candidate assets remain unapproved pending real visual review. No downstream deployment.
+
+### First real prototype visual review
+
+[Review 001](qa/PROTOTYPE-REVIEW-001.md) documents observed defects from actual downloaded browser captures and six corrective changes. All twelve candidates remain unapproved; neither reviewer independence nor elite aesthetics is claimed.
