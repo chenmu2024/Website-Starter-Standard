@@ -16,3 +16,6 @@ Source: [run 48706076608](https://github.com/chenmu2024/Website-Starter-Standard
 | Codex | Detail below long list on mobile | Retain candidate; explore mobile detail drawer or selected detail anchor |
 
 This review is not a market comparison or independent aesthetic certification. Six corrective edits have associated regression tests where practical. New captures must be inspected before acceptance. No production release, no fabricated aesthetic score.
+
+## Regression follow-up
+Run 48713823139 failed: Ledger dynamic tick insertion contained malformed JavaScript introduced by a replacement-string interpolation. Corrected the script and added per-page initialization error assertions; do not mark the new revision passed before CI completes.
