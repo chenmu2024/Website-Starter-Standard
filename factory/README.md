@@ -20,3 +20,6 @@ Select explicit quality_pack in intake. Factory now copies the domain task contr
 
 ## Managed-file refresh
 [Adoption tool](../adoption/README.md) now supports a clean-history, conflict-safe local review branch/worktree, including newly managed files when paths do not collide. No remote writes. Customized workflow/manifest migrations and full adoption remain explicit.
+
+## Monetization and operating handoff (candidate 3)
+[Monetization](../monetization/README.md) provides an optional disabled-by-default consent-gated script primitive and synthetic tests. [Contracts](../contracts/README.md) provides a read-only identity-checked handoff proposal matched to existing private Portfolio fields and Backlink Engine responsibilities. Neither modifies downstream sites or ledgers. Vendor approval, actual privacy/browser acceptance, and remote integration remain separate.

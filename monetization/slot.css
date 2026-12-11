@@ -1,0 +1,4 @@
+/* Only reserve space where an approved non-overlay placement is actually planned. */
+.ad-slot { box-sizing: border-box; inline-size: 100%; min-inline-size: 0; max-inline-size: 100%; min-block-size: var(--ad-reserved-height, 0px); overflow: hidden; }
+.ad-slot[hidden] { display: none; }
+.ad-slot__label { font-size: .75rem; color: inherit; }
