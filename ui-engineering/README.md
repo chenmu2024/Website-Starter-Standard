@@ -55,3 +55,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Domain reference batch 003
 
 [Six domain references / ten published images](assets/REFERENCE-BATCH-003.md) expand Atlas, Blueprint, Ledger, Classroom, Arcade and Melody coverage. [Domain-specific transfer patterns](assets/TRANSFER-PATTERNS-002.md) define practical test experiments. Several screenshots are explicitly historical or partial; do not use as contemporary art direction or count them as live reviewed references.
+
+### Art direction protocol and original specimen lab
+
+[Production art-direction protocol](art-direction/ART-DIRECTION.md), [draft brief](art-direction/ART-DIRECTION.example.json), and [three original functional specimens](art-direction/index.html) translate official design-case research into product-specific identity choices. Design Lock now requires the brief; no gold asset claim or new live-reference credit. Specimen browser tests verify functional state, selected contrast pairs, reduced motion and no external requests.

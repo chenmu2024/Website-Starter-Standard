@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_NOT_APPROVED",
+  "project": "",
+  "task": "",
+  "audience": "",
+  "identity_thesis": "",
+  "signature_graphic": {
+    "description": "",
+    "purpose": "",
+    "source_path": "",
+    "author": "",
+    "rights": ""
+  },
+  "typography": {
+    "display": "",
+    "body": "",
+    "data": "",
+    "labels": "",
+    "long_content_fixture": ""
+  },
+  "semantic_colors": {
+    "page": "",
+    "surface": "",
+    "text": "",
+    "muted": "",
+    "action": "",
+    "on_action": "",
+    "border": "",
+    "focus": "",
+    "error": ""
+  },
+  "composition": {
+    "first_action": "",
+    "primary_result": "",
+    "secondary_controls": "",
+    "mobile_order": []
+  },
+  "motion": {
+    "trigger": "",
+    "purpose": "",
+    "duration_ms": null,
+    "reduced_motion": "",
+    "cancellation": ""
+  },
+  "portfolio_comparisons": [],
+  "source_evidence": [],
+  "review": {
+    "status": "NOT RUN",
+    "reviewer": "",
+    "date": "",
+    "evidence": []
+  }
+}
