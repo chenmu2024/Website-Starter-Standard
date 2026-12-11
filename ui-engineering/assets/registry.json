@@ -313,6 +313,102 @@
       "desktop": null,
       "mobile": null,
       "license": "No reuse permission assumed; borrow abstract patterns only."
+    },
+    {
+      "id": "qgis",
+      "name": "QGIS",
+      "url": "https://github.com/qgis/QGIS-Documentation",
+      "family": "Atlas",
+      "domain": "cartography",
+      "learning": "Map geometry is the main artifact. The layer list uses swatches, geometry semantics and visibility controls; scale and coordinate context sit outside the drawing. Keep selected region, legend and layer visibility consistent.",
+      "source": "https://github.com/qgis/QGIS-Documentation",
+      "checked_date": "2026-12-11",
+      "status": "OFFICIAL_PUBLISHED_IMAGE_CHECKED",
+      "visual_review": "PARTIAL: published imagery inspected; not a live desktop/mobile capture",
+      "desktop": null,
+      "mobile": null,
+      "reference_use": "FUNCTIONAL_REFERENCE_ONLY",
+      "license": "No reuse permission assumed; borrow abstract patterns only."
+    },
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "url": "https://github.com/FreeCAD/FreeCAD-documentation",
+      "family": "Blueprint",
+      "domain": "engineering CAD",
+      "learning": "Connect object selection to physical parameter values and units; distinguish model view and editable properties. Give geometry sufficient screen area and provide an orientation cue for 3D models.",
+      "source": "https://github.com/FreeCAD/FreeCAD-documentation",
+      "checked_date": "2026-12-11",
+      "status": "OFFICIAL_PUBLISHED_IMAGE_CHECKED",
+      "visual_review": "PARTIAL: published imagery inspected; not a live desktop/mobile capture",
+      "desktop": null,
+      "mobile": null,
+      "reference_use": "FUNCTIONAL_REFERENCE_ONLY",
+      "license": "No reuse permission assumed; borrow abstract patterns only."
+    },
+    {
+      "id": "actual-budget",
+      "name": "Actual Budget",
+      "url": "https://github.com/actualbudget/docs",
+      "family": "Ledger",
+      "domain": "budgeting and reporting",
+      "learning": "Keep comparable months aligned in a grid and expose totals, subtotals and signs. Cash-flow bars share a zero baseline with explicit time range and reconciled summary figures.",
+      "source": "https://github.com/actualbudget/docs",
+      "checked_date": "2026-12-11",
+      "status": "OFFICIAL_PUBLISHED_IMAGE_CHECKED",
+      "visual_review": "PARTIAL: published imagery inspected; not a live desktop/mobile capture",
+      "desktop": null,
+      "mobile": null,
+      "reference_use": "LAYOUT_AND_DATA_REFERENCE",
+      "license": "No reuse permission assumed; borrow abstract patterns only."
+    },
+    {
+      "id": "anki",
+      "name": "Anki",
+      "url": "https://github.com/ankitects/anki-manual",
+      "family": "Classroom",
+      "domain": "learning and review",
+      "learning": "Separate practice from progress analytics; show meaningful new/learning/due counts and honest empty states; use explicit time windows and upcoming workload.",
+      "source": "https://github.com/ankitects/anki-manual",
+      "checked_date": "2026-12-11",
+      "status": "OFFICIAL_PUBLISHED_IMAGE_CHECKED",
+      "visual_review": "PARTIAL: published imagery inspected; not a live desktop/mobile capture",
+      "desktop": null,
+      "mobile": null,
+      "reference_use": "FUNCTIONAL_REFERENCE_ONLY",
+      "license": "No reuse permission assumed; borrow abstract patterns only."
+    },
+    {
+      "id": "lichess-widget",
+      "name": "Lichess daily puzzle widget",
+      "url": "https://github.com/lichess-org/mobile",
+      "family": "Arcade",
+      "domain": "chess puzzle entry",
+      "learning": "A compact game entry can give the board most of the screen, retain consistent piece contrast and highlight a position with a clear state cue.",
+      "source": "https://github.com/lichess-org/mobile",
+      "checked_date": "2026-12-11",
+      "status": "OFFICIAL_PUBLISHED_IMAGE_CHECKED",
+      "visual_review": "PARTIAL: published imagery inspected; not a live desktop/mobile capture",
+      "desktop": null,
+      "mobile": null,
+      "reference_use": "LIMITED_GAME_ENTRY_REFERENCE",
+      "license": "No reuse permission assumed; borrow abstract patterns only."
+    },
+    {
+      "id": "pianobooster",
+      "name": "PianoBooster",
+      "url": "https://github.com/pianobooster/PianoBooster",
+      "family": "Melody",
+      "domain": "instrument practice",
+      "learning": "Synchronize notation, playhead and actual input feedback; distinguish correct/incorrect events and provide practice speed and part selection when the task requires it.",
+      "source": "https://github.com/pianobooster/PianoBooster",
+      "checked_date": "2026-12-11",
+      "status": "OFFICIAL_PUBLISHED_IMAGE_CHECKED",
+      "visual_review": "PARTIAL: published imagery inspected; not a live desktop/mobile capture",
+      "desktop": null,
+      "mobile": null,
+      "reference_use": "FUNCTIONAL_REFERENCE_ONLY",
+      "license": "No reuse permission assumed; borrow abstract patterns only."
     }
   ],
   "published_image_reviews": [
@@ -464,8 +560,188 @@
       "live_capture": false,
       "independent_review": false,
       "status": "PUBLISHED_IMAGE_REVIEWED_PARTIAL"
+    },
+    {
+      "id": "qgis",
+      "product": "QGIS",
+      "family": "Atlas",
+      "source_type": "OFFICIAL_PUBLISHED_IMAGE",
+      "reviewed_at": "2026-12-11",
+      "reviewer": "assistant / same-agent visual inspection",
+      "source_repository": "qgis/QGIS-Documentation",
+      "source_branch": "master",
+      "source_images": [
+        {
+          "path": "docs/training_manual/basic_map/img/basic_map.png",
+          "blob_sha": "d279b6c83a65c7efb1c77ff52076d13207b061bd",
+          "state": "Desktop training image: polygon, river and point layers",
+          "url": "https://github.com/qgis/QGIS-Documentation/blob/master/docs/training_manual/basic_map/img/basic_map.png"
+        }
+      ],
+      "observed_pattern": "Map geometry is the main artifact. The layer list uses swatches, geometry semantics and visibility controls; scale and coordinate context sit outside the drawing. Keep selected region, legend and layer visibility consistent.",
+      "transfer_limit": "Historical desktop GIS interface is dense; do not use toolbar density or obsolete chrome as an aesthetic reference. Geographic accuracy and map-data permissions are separate.",
+      "reference_use": "FUNCTIONAL_REFERENCE_ONLY",
+      "license": "Reference inspection only; screenshot/brand/media reuse rights not established. Do not redistribute or copy.",
+      "capture_date": null,
+      "live_capture": false,
+      "independent_review": false,
+      "status": "PUBLISHED_IMAGE_REVIEWED_PARTIAL"
+    },
+    {
+      "id": "freecad",
+      "product": "FreeCAD",
+      "family": "Blueprint",
+      "source_type": "OFFICIAL_PUBLISHED_IMAGE",
+      "reviewed_at": "2026-12-11",
+      "reviewer": "assistant / same-agent visual inspection",
+      "source_repository": "FreeCAD/FreeCAD-documentation",
+      "source_branch": "main",
+      "source_images": [
+        {
+          "path": "wiki/images/FreeCAD_interface.png",
+          "blob_sha": "486b978a76e396fcf8609344f61eaaf95383bf21",
+          "state": "Annotated FreeCAD 0.19 object/property/selection state",
+          "url": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/images/FreeCAD_interface.png"
+        },
+        {
+          "path": "wiki/images/Cam-groover-screenshot.png",
+          "blob_sha": "56a7225b3008abbe9336419cc0699e493fffdfcc",
+          "state": "FreeCAD 0.18 cam groover model",
+          "url": "https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/images/Cam-groover-screenshot.png"
+        }
+      ],
+      "observed_pattern": "Connect object selection to physical parameter values and units; distinguish model view and editable properties. Give geometry sufficient screen area and provide an orientation cue for 3D models.",
+      "transfer_limit": "Explicitly old 0.18/0.19 releases. Reject legacy toolbars and property-grid chrome as modern visual targets; machining calculators do not require a 3D editor.",
+      "reference_use": "FUNCTIONAL_REFERENCE_ONLY",
+      "license": "Reference inspection only; screenshot/brand/media reuse rights not established. Do not redistribute or copy.",
+      "capture_date": null,
+      "live_capture": false,
+      "independent_review": false,
+      "status": "PUBLISHED_IMAGE_REVIEWED_PARTIAL"
+    },
+    {
+      "id": "actual-budget",
+      "product": "Actual Budget",
+      "family": "Ledger",
+      "source_type": "OFFICIAL_PUBLISHED_IMAGE",
+      "reviewed_at": "2026-12-11",
+      "reviewer": "assistant / same-agent visual inspection",
+      "source_repository": "actualbudget/docs",
+      "source_branch": "master",
+      "source_images": [
+        {
+          "path": "static/img/a-tour-of-actual/tour-budget-overview.png",
+          "blob_sha": "0d8f2103ea2e225f6b0f8ff6a4fbe5743c64d0d8",
+          "state": "Budget overview, three months and categorized values",
+          "url": "https://github.com/actualbudget/docs/blob/master/static/img/a-tour-of-actual/tour-budget-overview.png"
+        },
+        {
+          "path": "static/img/a-tour-of-actual/tour-reports-cashflow.png",
+          "blob_sha": "f1c33ae2ec327768f2bc8d52a5314ae1c3a34192",
+          "state": "Cash-flow report with 2024 demo period",
+          "url": "https://github.com/actualbudget/docs/blob/master/static/img/a-tour-of-actual/tour-reports-cashflow.png"
+        }
+      ],
+      "observed_pattern": "Keep comparable months aligned in a grid and expose totals, subtotals and signs. Cash-flow bars share a zero baseline with explicit time range and reconciled summary figures.",
+      "transfer_limit": "Historical demo dates do not establish current product version. Desktop multi-month grid is not a mobile template; do not copy its account chrome or rely on color alone.",
+      "reference_use": "LAYOUT_AND_DATA_REFERENCE",
+      "license": "Reference inspection only; screenshot/brand/media reuse rights not established. Do not redistribute or copy.",
+      "capture_date": null,
+      "live_capture": false,
+      "independent_review": false,
+      "status": "PUBLISHED_IMAGE_REVIEWED_PARTIAL"
+    },
+    {
+      "id": "anki",
+      "product": "Anki",
+      "family": "Classroom",
+      "source_type": "OFFICIAL_PUBLISHED_IMAGE",
+      "reviewed_at": "2026-12-11",
+      "reviewer": "assistant / same-agent visual inspection",
+      "source_repository": "ankitects/anki-manual",
+      "source_branch": "main",
+      "source_images": [
+        {
+          "path": "src/media/Statistics.png",
+          "blob_sha": "a5eeefe41ebb97fac31941fbaf702ab589077511",
+          "state": "Desktop learning statistics, including empty Today state",
+          "url": "https://github.com/ankitects/anki-manual/blob/main/src/media/Statistics.png"
+        },
+        {
+          "path": "src/media/decks_screen.png",
+          "blob_sha": "e62c7a517b056b2613fc05c7c6fc4d5f5f73297c",
+          "state": "Deck hierarchy and new/learn/due counts",
+          "url": "https://github.com/ankitects/anki-manual/blob/main/src/media/decks_screen.png"
+        }
+      ],
+      "observed_pattern": "Separate practice from progress analytics; show meaningful new/learning/due counts and honest empty states; use explicit time windows and upcoming workload.",
+      "transfer_limit": "Do not turn a quick worksheet generator into a statistics dashboard. Older desktop screenshots and small chart labels are not mobile or contemporary aesthetic evidence.",
+      "reference_use": "FUNCTIONAL_REFERENCE_ONLY",
+      "license": "Reference inspection only; screenshot/brand/media reuse rights not established. Do not redistribute or copy.",
+      "capture_date": null,
+      "live_capture": false,
+      "independent_review": false,
+      "status": "PUBLISHED_IMAGE_REVIEWED_PARTIAL"
+    },
+    {
+      "id": "lichess-widget",
+      "product": "Lichess daily puzzle widget",
+      "family": "Arcade",
+      "source_type": "OFFICIAL_PUBLISHED_IMAGE",
+      "reviewed_at": "2026-12-11",
+      "reviewer": "assistant / same-agent visual inspection",
+      "source_repository": "lichess-org/mobile",
+      "source_branch": "main",
+      "source_images": [
+        {
+          "path": "android/app/src/main/res/drawable-nodpi/widget_daily_puzzle_preview_image.png",
+          "blob_sha": "4a1302b8dfbad55c54a048dfcb2b7e8dd5335b92",
+          "state": "Android widget preview asset, not full gameplay",
+          "url": "https://github.com/lichess-org/mobile/blob/main/android/app/src/main/res/drawable-nodpi/widget_daily_puzzle_preview_image.png"
+        }
+      ],
+      "observed_pattern": "A compact game entry can give the board most of the screen, retain consistent piece contrast and highlight a position with a clear state cue.",
+      "transfer_limit": "Static widget preview only; no proof of legal move handling, gesture behavior, full game or date freshness. Do not reuse chess artwork or imply this is the full Lichess mobile UI.",
+      "reference_use": "LIMITED_GAME_ENTRY_REFERENCE",
+      "license": "Reference inspection only; screenshot/brand/media reuse rights not established. Do not redistribute or copy.",
+      "capture_date": null,
+      "live_capture": false,
+      "independent_review": false,
+      "status": "PUBLISHED_IMAGE_REVIEWED_PARTIAL"
+    },
+    {
+      "id": "pianobooster",
+      "product": "PianoBooster",
+      "family": "Melody",
+      "source_type": "OFFICIAL_PUBLISHED_IMAGE",
+      "reviewed_at": "2026-12-11",
+      "reviewer": "assistant / same-agent visual inspection",
+      "source_repository": "pianobooster/PianoBooster",
+      "source_branch": "develop",
+      "source_images": [
+        {
+          "path": "doc/images/LinuxScreenShotAnnotated.png",
+          "blob_sha": "74101713c126a909f2f3d063df36973f185d9455",
+          "state": "Annotated desktop practice view: score, playhead and accuracy feedback",
+          "url": "https://github.com/pianobooster/PianoBooster/blob/develop/doc/images/LinuxScreenShotAnnotated.png"
+        },
+        {
+          "path": "doc/images/WindowsScreenShot.jpeg",
+          "blob_sha": "db6b8db411e568ee9b82bccf4d824cd5e257b276",
+          "state": "Historical Windows practice screenshot",
+          "url": "https://github.com/pianobooster/PianoBooster/blob/develop/doc/images/WindowsScreenShot.jpeg"
+        }
+      ],
+      "observed_pattern": "Synchronize notation, playhead and actual input feedback; distinguish correct/incorrect events and provide practice speed and part selection when the task requires it.",
+      "transfer_limit": "Clearly historical desktop visual language; reject it as contemporary art direction. Do not claim microphone/MIDI behavior from screenshots or copy score/media assets. Use redundant non-color correctness feedback.",
+      "reference_use": "FUNCTIONAL_REFERENCE_ONLY",
+      "license": "Reference inspection only; screenshot/brand/media reuse rights not established. Do not redistribute or copy.",
+      "capture_date": null,
+      "live_capture": false,
+      "independent_review": false,
+      "status": "PUBLISHED_IMAGE_REVIEWED_PARTIAL"
     }
   ],
-  "published_image_review_product_count": 5,
-  "published_image_review_image_count": 9
+  "published_image_review_product_count": 11,
+  "published_image_review_image_count": 19
 }

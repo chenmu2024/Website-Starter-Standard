@@ -8,3 +8,10 @@ A candidate is a source worth studying. The registry distinguishes:
 - GOLD_APPROVED: existing design-lock and independent visual/user approval gates satisfied. Preserve original evidence and restrictions.
 
 Published images can teach layout and visual hierarchy, but cannot establish current functionality, accessibility, mobile behavior, commercial quality, licensing or interaction feel. Keep separate counts of unique candidates, partial published-image reviews, image records, full reviews and approved original assets. Public repository stores URLs and text notes only; no unlicensed third-party screenshots. Do not weaken existing release gates.
+
+## Reference suitability is separate from evidence level
+- FUNCTIONAL_REFERENCE_ONLY: learn domain semantics or workflow; explicitly reject outdated art direction.
+- LAYOUT_AND_DATA_REFERENCE: learn visible hierarchy/representation; no assertion of current visual excellence.
+- LIMITED_GAME_ENTRY_REFERENCE: a widget or partial surface, not a full product experience.
+- AESTHETIC_REFERENCE_CANDIDATE: contemporary high-quality art direction with explicit observed rationale and source date/version where available; still requires applicable live review.
+A historically important application can be a poor modern aesthetic target. Never promote one from age, popularity, screenshots or stars alone. These tags do not weaken any design gate.

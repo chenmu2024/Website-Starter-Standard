@@ -1,0 +1,10 @@
+# Domain transfer patterns — batch 003
+These are testable functional hypotheses grounded in actual published image inspection. They are not new approved components or design templates.
+| ID | Source | Transfer decision | Acceptance experiment | Reject |
+|---|---|---|---|---|
+| MAP-01 | QGIS training map | Use semantic region/line/point legend and synchronized selection; keep geographic context readable | Select region; map, legend and region list agree; toggle layer; map and status update; verify actual data/attribution separately | Desktop toolbar wall, misleading geography |
+| GEOMETRY-01 | FreeCAD 0.19/0.18 | Pair editable dimension and unit with geometry illustration; highlight related part when relevant | Change input and verify correct numeric geometry label/result, including invalid state; disclose schematic scale | Fake 3D or CAD chrome in simple calculator |
+| LEDGER-01 | Actual Budget budget/cash flow | Align comparable periods, use meaningful zero baseline and explicit signs, reconcile totals | Compare two periods with known fixture; totals agree with rows, negative values distinguishable without color, narrow layout preserves period labels | Oversized multi-month table on phone, decorative charts |
+| PRACTICE-01 | Anki statistics/decks | Distinguish current task, completed work and upcoming work; honest empty-state counts | Complete one exercise, correct/wrong/remaining counters match fixture, reset works | Unnecessary analytics dashboard on a single-task tool |
+| GAME-01 | Lichess puzzle widget preview | Board-first composition, obvious state indication | Keyboard/touch can complete real game move, legal rules tested, state recoverable | Treat widget preview as evidence of actual game UX |
+| MUSIC-01 | PianoBooster annotated practice | Link time/notation/key selection and actual measured or generated feedback; expose tempo if relevant | Use known pitch/timing fixture, verify playhead/labels and error feedback; keyboard and reduced motion; no invented measurements | Historical UI style, unsupported audio claims |

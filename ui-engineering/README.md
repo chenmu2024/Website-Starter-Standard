@@ -51,3 +51,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Published-image visual research
 
 [Batch 002](assets/REFERENCE-BATCH-002.md) records five products and nine actual official published images inspected, with source blob identities and limits. [Transfer patterns](assets/TRANSFER-PATTERNS-001.md) turn findings into task-specific acceptance experiments. [Evidence levels](assets/EVIDENCE-STATUS.md) distinguish partial image inspection from full live-reference review and gold approval.
+
+### Domain reference batch 003
+
+[Six domain references / ten published images](assets/REFERENCE-BATCH-003.md) expand Atlas, Blueprint, Ledger, Classroom, Arcade and Melody coverage. [Domain-specific transfer patterns](assets/TRANSFER-PATTERNS-002.md) define practical test experiments. Several screenshots are explicitly historical or partial; do not use as contemporary art direction or count them as live reviewed references.
