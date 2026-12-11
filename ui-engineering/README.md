@@ -67,3 +67,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Art-direction contract gate
 
 Major-UI downstream workflow template now invokes [validate_art_direction.py](../tools/validate_art_direction.py) after the design-lock check. Approved art-direction brief, original graphic and review evidence are bound by hashes, and completeness and selected contrast pairs are checked. New unit tests use synthetic fixtures only. No existing website workflows were updated; adopt deliberately.
+
+### Task motion kit / batch 002
+
+[Runnable task-motion studies](motion/task-motion-kit/README.md), [motion pattern contract](motion/PATTERNS-002.md) and portable WAAPI helper. Six task studies with explicit immediate state, cancellation, reduced motion and actual local processing. One is intentionally direct without animation. Candidate only; overlap with prior patterns not double counted. New browser tests and captures require review.
