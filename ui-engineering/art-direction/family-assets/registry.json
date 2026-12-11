@@ -1,0 +1,295 @@
+{
+  "schema_version": 1,
+  "status": "CANDIDATE_ONLY",
+  "created": "2026-12-11",
+  "assets": [
+    {
+      "id": "precision",
+      "family": "Precision",
+      "label": "Ratio",
+      "concept": "A pair of graduated scales and the reciprocal relationship between units.",
+      "colors": {
+        "page": "#f5f6f1",
+        "surface": "#ffffff",
+        "text": "#213b36",
+        "muted": "#4d625b",
+        "action": "#28634e",
+        "on_action": "#ffffff"
+      },
+      "typography": {
+        "display": "Georgia, serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Result-led, two aligned measurement columns; no marketing hero.",
+      "mark": "marks/precision.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "studio",
+      "family": "Studio",
+      "label": "Signal",
+      "concept": "A signal envelope with a playhead drawn from audio time and amplitude.",
+      "colors": {
+        "page": "#151d24",
+        "surface": "#202b34",
+        "text": "#edf5f1",
+        "muted": "#aebfc6",
+        "action": "#b9edcf",
+        "on_action": "#17352a"
+      },
+      "typography": {
+        "display": "system-ui, sans-serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Artifact-led, adjacent controls and compact transport.",
+      "mark": "marks/studio.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "arena",
+      "family": "Arena",
+      "label": "Fixture",
+      "concept": "Connected tournament paths that converge into a final.",
+      "colors": {
+        "page": "#f7f2e8",
+        "surface": "#ffffff",
+        "text": "#252722",
+        "muted": "#565c52",
+        "action": "#a23b30",
+        "on_action": "#ffffff"
+      },
+      "typography": {
+        "display": "Georgia, serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Bracket canvas, round navigation and match context; retain logical connectors.",
+      "mark": "marks/arena.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "arcade",
+      "family": "Arcade",
+      "label": "Gridshift",
+      "concept": "A game grid with a deliberate state and move indicator.",
+      "colors": {
+        "page": "#161921",
+        "surface": "#242a38",
+        "text": "#f4f5ef",
+        "muted": "#b7c0ce",
+        "action": "#e6f58b",
+        "on_action": "#232b19"
+      },
+      "typography": {
+        "display": "system-ui, sans-serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Playfield first; distinct active state, controls outside board.",
+      "mark": "marks/arcade.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "blueprint",
+      "family": "Blueprint",
+      "label": "Datum",
+      "concept": "A drafting right angle and dimension arrow.",
+      "colors": {
+        "page": "#f7f5ec",
+        "surface": "#ffffff",
+        "text": "#192f36",
+        "muted": "#4c6268",
+        "action": "#145c70",
+        "on_action": "#ffffff"
+      },
+      "typography": {
+        "display": "Georgia, serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Engineering drawing and exact numeric result; schematic labels clearly identified.",
+      "mark": "marks/blueprint.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "atlas",
+      "family": "Atlas",
+      "label": "Fieldnotes",
+      "concept": "Compass axis and region boundary geometry.",
+      "colors": {
+        "page": "#203a35",
+        "surface": "#29483f",
+        "text": "#f7f4e7",
+        "muted": "#c2d4cb",
+        "action": "#c8e2a7",
+        "on_action": "#203a35"
+      },
+      "typography": {
+        "display": "Georgia, serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Map-first and clear legend; no implied geographic accuracy in abstract marks.",
+      "mark": "marks/atlas.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "canvas",
+      "family": "Canvas",
+      "label": "Form",
+      "concept": "A crop frame around a selected geometric artifact.",
+      "colors": {
+        "page": "#e9edf0",
+        "surface": "#ffffff",
+        "text": "#243143",
+        "muted": "#526273",
+        "action": "#3556a0",
+        "on_action": "#ffffff"
+      },
+      "typography": {
+        "display": "system-ui, sans-serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Canvas dominates, contextual inspector and explicit output mode.",
+      "mark": "marks/canvas.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "melody",
+      "family": "Melody",
+      "label": "Keyroom",
+      "concept": "An abstract octave keyboard with black and white key rhythm.",
+      "colors": {
+        "page": "#181b20",
+        "surface": "#262b32",
+        "text": "#f2eee6",
+        "muted": "#bbc1c9",
+        "action": "#eac687",
+        "on_action": "#30251a"
+      },
+      "typography": {
+        "display": "Georgia, serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Playable instrument and exact pitch readout; sound opt-in.",
+      "mark": "marks/melody.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "classroom",
+      "family": "Classroom",
+      "label": "Practice Press",
+      "concept": "Paper, writing lines and a checked practice item.",
+      "colors": {
+        "page": "#eaf0f5",
+        "surface": "#ffffff",
+        "text": "#28384c",
+        "muted": "#536473",
+        "action": "#2b5b91",
+        "on_action": "#ffffff"
+      },
+      "typography": {
+        "display": "Georgia, serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Paper preview, concise setup and print-first typography.",
+      "mark": "marks/classroom.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "ledger",
+      "family": "Ledger",
+      "label": "Balance",
+      "concept": "A baseline with positive and negative bars and period comparison.",
+      "colors": {
+        "page": "#f5f7f2",
+        "surface": "#ffffff",
+        "text": "#1d342e",
+        "muted": "#52635c",
+        "action": "#2b6953",
+        "on_action": "#ffffff"
+      },
+      "typography": {
+        "display": "Georgia, serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Assumptions alongside legible outcomes, explicit signs and data scales.",
+      "mark": "marks/ledger.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "playground",
+      "family": "Playground",
+      "label": "Pickpop",
+      "concept": "A burst and a selected number as the focal event.",
+      "colors": {
+        "page": "#ffe7a4",
+        "surface": "#fff8df",
+        "text": "#291d3a",
+        "muted": "#58425f",
+        "action": "#4f3480",
+        "on_action": "#ffffff"
+      },
+      "typography": {
+        "display": "system-ui, sans-serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Large outcome, one primary action and brief state-triggered feedback.",
+      "mark": "marks/playground.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    },
+    {
+      "id": "codex",
+      "family": "Codex",
+      "label": "Field Archive",
+      "concept": "Indexed cards with a selected entry and reference line.",
+      "colors": {
+        "page": "#1c2525",
+        "surface": "#25302f",
+        "text": "#f2f0e4",
+        "muted": "#b3c1b7",
+        "action": "#e0c38b",
+        "on_action": "#2d2a21"
+      },
+      "typography": {
+        "display": "Georgia, serif",
+        "body": "system-ui, sans-serif",
+        "data": "ui-monospace, monospace",
+        "labels": "system-ui, sans-serif"
+      },
+      "composition": "Search and selected entry dominate, filters and detail linked.",
+      "mark": "marks/codex.svg",
+      "status": "ORIGINAL_CANDIDATE_NOT_APPROVED",
+      "rights": "Original geometry authored for this repository; trademark availability not checked; not a cleared production logo."
+    }
+  ]
+}

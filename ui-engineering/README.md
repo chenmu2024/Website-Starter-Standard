@@ -59,3 +59,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Art direction protocol and original specimen lab
 
 [Production art-direction protocol](art-direction/ART-DIRECTION.md), [draft brief](art-direction/ART-DIRECTION.example.json), and [three original functional specimens](art-direction/index.html) translate official design-case research into product-specific identity choices. Design Lock now requires the brief; no gold asset claim or new live-reference credit. Specimen browser tests verify functional state, selected contrast pairs, reduced motion and no external requests.
+
+### Twelve-family visual starting assets
+
+[Catalog](art-direction/family-assets/index.html) and [registry](art-direction/family-assets/registry.json) contain twelve original candidate vector marks and product-specific visual roles. No approved identity, trademark clearance or downstream release. Corrected prior contrast-test parsing of three-digit CSS hexadecimal colors; rerun the complete art-direction browser suite before accepting.

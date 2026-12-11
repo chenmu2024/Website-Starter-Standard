@@ -5,6 +5,7 @@ on:
     paths:
       - 'ui-engineering/art-direction/**'
       - 'tests/ui-art-direction-smoke.cjs'
+      - 'tests/ui-family-assets-smoke.cjs'
       - '.github/workflows/ui-art-direction.yml'
   workflow_dispatch:
 permissions:
@@ -21,9 +22,12 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/ui-art-direction-smoke.cjs
+      - run: node tests/ui-family-assets-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: art-direction-captures
-          path: release-evidence/art-direction/
+          path: |
+            release-evidence/art-direction/
+            release-evidence/family-assets/
           retention-days: 14
