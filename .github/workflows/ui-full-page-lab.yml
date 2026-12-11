@@ -5,6 +5,7 @@ on:
     paths:
       - 'ui-engineering/prototypes/full-page/**'
       - 'tests/ui-full-page-smoke.cjs'
+      - 'tests/ui-full-page-batch002-smoke.cjs'
       - '.github/workflows/ui-full-page-lab.yml'
   workflow_dispatch:
 permissions:
@@ -21,9 +22,12 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.51.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/ui-full-page-smoke.cjs
+      - run: node tests/ui-full-page-batch002-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: full-page-prototype-captures
-          path: release-evidence/full-page/
+          path: |
+            release-evidence/full-page/
+            release-evidence/full-page-batch002/
           retention-days: 14

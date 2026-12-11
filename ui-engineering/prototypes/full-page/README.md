@@ -8,3 +8,14 @@ Original runnable, dependency-free examples. Not copied brands. Noindex; open in
 | arena.html | Arena | choose semifinal and final winners, reset and invalidate downstream winner | sports-editorial typographic hierarchy, bracket-first |
 
 These are three different products, NOT three alternative prototypes of a single product. They do not satisfy a downstream project's three-variant, research, approval or release gates. Actual browser tests generate candidate screenshots at 1440 and 390; visual inspection and owner/independent review remain separate. No real production site is modified. Audio is synthetic; no uploaded audio processing. Engineering formula is theoretical, not machine-specific advice. Bracket example is fixed four-team single elimination, not a production engine.
+
+## Batch 002
+
+| Study | Family | Actual task | Design hypothesis |
+|---|---|---|---|
+| melody.html | Melody | select chromatic note, change octave, opt-in short tone | tactile instrument surface, precise frequency readout |
+| atlas.html | Atlas | select regions, linked visual states and progress | map-first cartographic composition, contextual side panel |
+| classroom.html | Classroom | generate arithmetic questions, toggle answer key, print preview | paper-first worksheet and compact setup |
+| playground.html | Playground | generate random integer, no-repeat rounds, reset and validate | bold playful output with visible draw history |
+
+Atlas deliberately uses an abstract non-geographic map, not a real-world dataset. Melody does not detect microphone pitch. Classroom print CSS is illustrative; physical print is unverified. Random selection is local using rejection sampling over Web Crypto, not a certified lottery. All four are candidate design studies; not three alternatives of one product, and not approved design assets. No downstream deployment. 
