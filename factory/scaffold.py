@@ -19,6 +19,7 @@ MANAGED={
         "validate_export_artifacts","validate_calculation_cases","validate_design_lock",
         "validate_art_direction","validate_ui_evidence","validate_task_layout","seal_release_evidence","validate_task_contract")},
     "requirements-qa.txt":"requirements-qa.txt",
+    "monetization/providers.py":"tools/monetization_provider.py",
     "quality-packs/registry.json":"tests/task-pack-registry.json",
     "templates/playwright/task.config.ts":"playwright.task.config.ts",
     "templates/playwright/task-contract.spec.ts":"tests/e2e/task-contract.spec.ts",
@@ -56,7 +57,7 @@ def validate(d):
     for x in routes:
         p=x["path"]
         require(re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]*",p) is not None and not any(z in (".","..") for z in p.split("/")),"invalid route")
-        require(p not in seen,"duplicate route")
+        require(p.rstrip("/") not in {v.rstrip("/") for v in seen},"duplicate canonical route (including trailing slash)")
         require(filled(x.get("intent")) and filled(x.get("keyword")),"intent and keyword required")
         i=x["intent"].strip().casefold()
         require(i not in intents,"duplicate primary intent")
@@ -79,6 +80,9 @@ def generate(d,output,source_sha,root=ROOT):
         for src,dst in MANAGED.items(): copy(root,src,out,dst)
         dump(out/"standard-lock.json",{"schema_version":1,"standard_version":json.loads((root/"factory/standard.json").read_text())["version"],"standard_commit":source_sha,"files":{dst:{"source":src,"sha256":hashlib.sha256((out/dst).read_bytes()).hexdigest()} for src,dst in MANAGED.items()}})
         dump(out/"build-intake.json",d)
+        # Disabled ownership template only: no network scripts copied into public assets.
+        copy(root,"monetization/provider.example.json",out,"config/monetization.example.json")
+        copy(root,"monetization/PROVIDERS.md",out,"docs/MONETIZATION.md")
         routes=[x["path"] for x in d["routes"]]; critical=[x["path"] for x in d["routes"] if x["critical"]]
         dump(out/"tests/indexation-policy.preview.json",{"mode":"preview","preview_noindex_via":"header","required_routes":routes})
         dump(out/"tests/indexation-policy.production.json",{"mode":"production","required_routes":routes,"indexable_routes":[x["path"] for x in d["routes"] if x["indexable"]]})

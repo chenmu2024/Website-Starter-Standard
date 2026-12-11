@@ -2,6 +2,9 @@ import copy
 import hashlib
 import json
 import tempfile
+import subprocess
+import sys
+import yaml
 import unittest
 from pathlib import Path
 from factory.scaffold import validate, generate, ROOT
@@ -65,3 +68,43 @@ class FactoryTests(unittest.TestCase):
             (p/"geo.json").write_text(json.dumps(reports["geo.json"]))
             summary.write_text(json.dumps({"status":"PASS","checks":[]}))
             with self.assertRaises(ValueError):seal(p,"c"*40,"123",manifest)
+
+    def test_generated_workflow_integration(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p=Path(temp)/"project"
+            d=intake();d.update(product_kind="calculator",exports=True)
+            generate(d,p,"b"*40)
+            workflows={f.name:yaml.safe_load(f.read_text()) for f in (p/".github/workflows").glob("*.yml")}
+            self.assertEqual(len(workflows),4)
+            job=workflows["website-browser-quality.yml"]["jobs"]["quality"]
+            self.assertEqual(job["env"]["UI_EVIDENCE_STRICT"],"1")
+            self.assertEqual(job["env"]["TASK_CONTRACT"],"tests/task-contract.json")
+            self.assertEqual(job["env"]["PRODUCT_KIND"],"calculator")
+            self.assertEqual(job["env"]["EXPORT_MANIFEST"],"tests/export-manifest.json")
+            steps=job["steps"]
+            domain=next(i for i,s in enumerate(steps) if s.get("name")=="Run domain-specific browser tasks")
+            seal_idx=next(i for i,s in enumerate(steps) if s.get("name")=="Bind current CI evidence to actual checkout")
+            self.assertLess(domain,seal_idx)
+            self.assertIn('--manifest "$RELEASE_EVIDENCE_MANIFEST"',steps[seal_idx]["run"])
+            manifest=json.loads((p/"tests/release-evidence-manifest.json").read_text())
+            required={x["id"]:x["file"] for x in manifest["checks"] if x["required"]}
+            self.assertEqual(required["domain-tasks"],"task-report.json")
+            self.assertIn("geo",required)
+            self.assertIn("ui-contract",required)
+            self.assertIn("calculation",required)
+            self.assertIn("exports",required)
+            self.assertEqual(workflows["website-auto-live.yml"]["jobs"]["live"]["if"],"vars.FACTORY_LIVE_ENABLED == 'true'")
+            self.assertFalse(json.loads((p/"config/monetization.example.json").read_text())["enabled"])
+            self.assertFalse((p/"public").exists())
+            self.assertEqual(check(p)["status"],"PASS")
+            # Execute copied validators from the generated project's cwd, not imports from the standard.
+            for name in ["seal_release_evidence.py","monetization_provider.py","validate_task_contract.py","check_standard_lock.py"]:
+                result=subprocess.run([sys.executable,"tools/"+name,"--help"],cwd=p,capture_output=True,text=True)
+                self.assertEqual(result.returncode,0,result.stderr)
+            # Incomplete generated task contract must not be accepted as release evidence.
+            result=subprocess.run([sys.executable,"tools/validate_task_contract.py","--contract","tests/task-contract.json","--registry","tests/task-pack-registry.json"],cwd=p,capture_output=True,text=True)
+            self.assertNotEqual(result.returncode,0)
+    def test_canonical_alias_rejected(self):
+        d=intake()
+        d["routes"].extend([dict(d["routes"][0],path="/convert",intent="convert",keyword="convert"),dict(d["routes"][0],path="/convert/",intent="conversion alternate",keyword="conversion alternate")])
+        with self.assertRaises(ValueError):validate(d)
