@@ -38,6 +38,17 @@ jobs:
           python -m http.server 4173 --bind 127.0.0.1 --directory site >server.log 2>&1 &
           for i in $(seq 1 20); do curl -fsS "$QA_BASE_URL" >/dev/null && break; sleep 1; done
           npx playwright test --config=playwright.task.config.ts
+      - name: Verify exact matrix from actual Playwright JSON
+        run: |
+          python - <<'PY'
+          import os,json
+          from pathlib import Path
+          from tools.validate_functional_quality import matrix
+          root=Path(os.environ["RUNNER_TEMP"])/"domain-fixture"
+          count=matrix(json.loads((root/"release-evidence/task-report.json").read_text()),json.loads((root/"tests/task-contract.json").read_text()))
+          print("Exact executed functional matrix:",count)
+          assert count==24
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

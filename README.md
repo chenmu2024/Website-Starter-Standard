@@ -10,6 +10,10 @@ To apply this repository automatically across **local Windows Codex** website pr
 
 [Factory entrypoint](factory/README.md) generates a locked engineering scaffold from an approved research intake. Use [release scope](factory/RELEASE-SCOPE.md) to distinguish verified tools, candidate UI assets, and downstream-only acceptance. The V4 engineering standard does not replace existing project-specific release gates, approve a website, enable ads, or trigger deployment. Existing sites opt in through reviewed adoption; no automatic migration.
 
+## Functional Quality Engineering (V4.1 candidate)
+
+[Functional Quality Engineering](functional-quality/README.md) adds approved feature-to-task traceability and exact actual browser execution matrix verification, independent of UI gates. Competitor review, full quality scoring and live production tasks remain separate evidence requirements; this candidate does not certify any existing website.
+
 ## Purpose
 
 This starter prevents a common failure mode in AI-built websites: development begins before the product, keyword architecture, visual system, SEO/GEO architecture, and QA rules are fixed, so later iterations become inconsistent and expensive.

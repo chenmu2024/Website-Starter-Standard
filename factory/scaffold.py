@@ -17,7 +17,7 @@ MANAGED={
     **{f"tools/{n}.py":f"tools/{n}.py" for n in (
         "seo_audit","geo_audit","verify_deployment","compile_release_report",
         "validate_export_artifacts","validate_calculation_cases","validate_design_lock",
-        "validate_art_direction","validate_ui_evidence","validate_task_layout","seal_release_evidence","validate_task_contract")},
+        "validate_art_direction","validate_ui_evidence","validate_task_layout","seal_release_evidence","validate_task_contract","validate_functional_quality")},
     "requirements-qa.txt":"requirements-qa.txt",
     "monetization/providers.py":"tools/monetization_provider.py",
     "quality-packs/registry.json":"tests/task-pack-registry.json",
@@ -91,7 +91,10 @@ def generate(d,output,source_sha,root=ROOT):
         for c in manifest["checks"]:
             if c["id"] in ("visual","ui-contract") or c["id"]=="calculation" and d["product_kind"]=="calculator" or c["id"]=="exports" and d["exports"]: c["required"]=True
         manifest["checks"].append({"id":"domain-tasks","type":"playwright","required":True,"file":"task-report.json"})
+        manifest["checks"].append({"id":"functional-quality","type":"functional-quality","required":True,"file":"functional-quality.json"})
         dump(out/"tests/release-evidence-manifest.json",manifest)
+        fqe=json.loads((root/"functional-quality/contract.example.json").read_text());fqe.update(project=d["site_id"],pack=d["quality_pack"],critical_routes=critical)
+        dump(out/"tests/functional-quality.json",fqe)
         dump(out/"tests/task-contract.json",{"schema_version":1,"pack":d["quality_pack"],"critical_routes":critical,"tasks":[]})
         ui=json.loads((root/"ui-engineering/templates/ui-evidence.example.json").read_text());ui["critical_routes"]=critical
         dump(out/"tests/ui-evidence.json",ui)
@@ -99,7 +102,7 @@ def generate(d,output,source_sha,root=ROOT):
         if d["product_kind"]=="calculator": copy(root,"templates/calculations/cases.example.json",out,"tests/golden-cases.json")
         if d["exports"]: copy(root,"templates/exports/export-manifest.example.json",out,"tests/export-manifest.json")
         wf=(root/"templates/github-actions/website-browser-quality.yml").read_text()
-        changes={"SEO_BASE_URL":d["production_origin"].rstrip("/"),"QA_ROUTES_JSON":json.dumps(routes),"QA_VISUAL_ROUTES_JSON":json.dumps(critical),"PRODUCT_KIND":d["product_kind"],"TASK_CONTRACT":"tests/task-contract.json","UI_EVIDENCE_STRICT":"1"}
+        changes={"SEO_BASE_URL":d["production_origin"].rstrip("/"),"QA_ROUTES_JSON":json.dumps(routes),"QA_VISUAL_ROUTES_JSON":json.dumps(critical),"PRODUCT_KIND":d["product_kind"],"TASK_CONTRACT":"tests/task-contract.json","UI_EVIDENCE_STRICT":"1","FUNCTIONAL_QUALITY_PLAN":"tests/functional-quality.json"}
         if d["exports"]: changes["EXPORT_MANIFEST"]="tests/export-manifest.json"
         for k,v in changes.items():
             wf,n=re.subn(r"(?m)^      "+k+r": .*$",lambda _: "      "+k+": "+json.dumps(v),wf)

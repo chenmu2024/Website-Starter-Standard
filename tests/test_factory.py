@@ -79,6 +79,7 @@ class FactoryTests(unittest.TestCase):
             job=workflows["website-browser-quality.yml"]["jobs"]["quality"]
             self.assertEqual(job["env"]["UI_EVIDENCE_STRICT"],"1")
             self.assertEqual(job["env"]["TASK_CONTRACT"],"tests/task-contract.json")
+            self.assertEqual(job["env"]["FUNCTIONAL_QUALITY_PLAN"],"tests/functional-quality.json")
             self.assertEqual(job["env"]["PRODUCT_KIND"],"calculator")
             self.assertEqual(job["env"]["EXPORT_MANIFEST"],"tests/export-manifest.json")
             steps=job["steps"]
@@ -89,6 +90,7 @@ class FactoryTests(unittest.TestCase):
             manifest=json.loads((p/"tests/release-evidence-manifest.json").read_text())
             required={x["id"]:x["file"] for x in manifest["checks"] if x["required"]}
             self.assertEqual(required["domain-tasks"],"task-report.json")
+            self.assertEqual(required["functional-quality"],"functional-quality.json")
             self.assertIn("geo",required)
             self.assertIn("ui-contract",required)
             self.assertIn("calculation",required)

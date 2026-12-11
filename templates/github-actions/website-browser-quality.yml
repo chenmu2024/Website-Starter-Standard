@@ -14,6 +14,7 @@ jobs:
     env:
       GEO_CONTRACT: tests/geo-contract.json
       TASK_CONTRACT: ''
+      FUNCTIONAL_QUALITY_PLAN: ''
       SITE_DIR: dist
       SEO_BASE_URL: https://replace-me.invalid
       BUILD_COMMAND: npm run build
@@ -80,6 +81,10 @@ jobs:
             test -f tests/e2e/task-contract.spec.ts
             python tools/validate_task_contract.py --contract "$TASK_CONTRACT" --registry tests/task-pack-registry.json --ui-evidence "$UI_EVIDENCE_MANIFEST"
           fi
+          if test -n "$FUNCTIONAL_QUALITY_PLAN"; then
+            test -n "$TASK_CONTRACT"
+            python tools/validate_functional_quality.py --plan "$FUNCTIONAL_QUALITY_PLAN" --tasks "$TASK_CONTRACT" --registry tests/task-pack-registry.json
+          fi
           if test "$PRODUCT_KIND" = "calculator"; then
             test "$CALC_RUNTIME_COMMAND" != "REPLACE_ME"
             test -f tests/golden-cases.json
@@ -113,6 +118,10 @@ jobs:
               tasks = [x for x in manifest["checks"] if x["id"] == "domain-tasks" and x["required"] is True and x["type"] == "playwright" and x["file"] == "task-report.json"]
               if len(tasks) != 1:
                   raise SystemExit("Domain tasks require actual Playwright task-report.json")
+          if os.environ["FUNCTIONAL_QUALITY_PLAN"]:
+              matches = [x for x in manifest["checks"] if x["id"] == "functional-quality" and x["required"] is True and x["type"] == "functional-quality" and x["file"] == "functional-quality.json"]
+              if len(matches) != 1:
+                  raise SystemExit("Functional quality report is mandatory")
           if os.environ["PRODUCT_KIND"] == "calculator" and not required.get("calculation"):
               raise SystemExit("Calculator projects must require calculation evidence")
           if os.environ["EXPORT_MANIFEST"] != "REPLACE_ME" and not required.get("exports"):
@@ -121,7 +130,7 @@ jobs:
       - name: Remove stale generated release reports
         run: |
           mkdir -p release-evidence
-          rm -f release-evidence/{seo,geo,playwright-report,task-report,visual-report,ui-contract,calculation,exports,release-summary,ci-provenance}.json
+          rm -f release-evidence/{seo,geo,playwright-report,task-report,functional-quality,visual-report,ui-contract,calculation,exports,release-summary,ci-provenance}.json
       - name: Install locked project and QA dependencies
         run: |
           npm ci
@@ -201,6 +210,9 @@ jobs:
       - name: Run domain-specific browser tasks
         if: env.TASK_CONTRACT != ''
         run: npx playwright test --config=playwright.task.config.ts
+      - name: Verify executed functional requirement matrix
+        if: env.FUNCTIONAL_QUALITY_PLAN != ''
+        run: python tools/validate_functional_quality.py --plan "$FUNCTIONAL_QUALITY_PLAN" --tasks "$TASK_CONTRACT" --registry tests/task-pack-registry.json --report release-evidence/task-report.json --output release-evidence/functional-quality.json
       - name: Record pinned visual baseline environment
         if: env.QA_VISUAL_ROUTES_JSON != '[]'
         shell: bash

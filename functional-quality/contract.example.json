@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "project": "REPLACE_ME",
+  "pack": "REPLACE_ME",
+  "critical_routes": [],
+  "requirements_source": {
+    "path": "PRD.md",
+    "sha256": "REPLACE_ME"
+  },
+  "review": {
+    "decision": "NOT_RUN",
+    "author": "",
+    "reviewer": "",
+    "date": "",
+    "approval_path": "docs/functional-review.md",
+    "approval_sha256": "REPLACE_ME"
+  },
+  "features": []
+}
