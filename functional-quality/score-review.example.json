@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "project": "REPLACE_ME",
+  "requirements_sha256": "REPLACE_ME",
+  "product_commit": "REPLACE_ME",
+  "reviewer": "",
+  "review_status": "NOT_RUN",
+  "review_artifact": "docs/functional-score-review.md",
+  "review_sha256": "REPLACE_ME",
+  "date": "",
+  "own_url": "https://example.invalid/",
+  "competitors": [],
+  "observations": [],
+  "comparisons": [],
+  "defects_reviewed": false,
+  "defects": []
+}
