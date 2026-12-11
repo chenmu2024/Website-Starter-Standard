@@ -19,3 +19,14 @@ These are three different products, NOT three alternative prototypes of a single
 | playground.html | Playground | generate random integer, no-repeat rounds, reset and validate | bold playful output with visible draw history |
 
 Atlas deliberately uses an abstract non-geographic map, not a real-world dataset. Melody does not detect microphone pitch. Classroom print CSS is illustrative; physical print is unverified. Random selection is local using rejection sampling over Web Crypto, not a certified lottery. All four are candidate design studies; not three alternatives of one product, and not approved design assets. No downstream deployment. 
+
+## Batch 003
+| Study | Family | Actual task | Design hypothesis |
+|---|---|---|---|
+| precision.html | Precision | convert length, swap units, validate | restrained split measurement surface |
+| arcade.html | Arcade | solve a small lights-out puzzle | high-contrast playfield and move feedback |
+| canvas.html | Canvas | edit headline, color, shape and export SVG | artifact-first workspace and inspector |
+| ledger.html | Ledger | compute annual compounded balance and chart | transparent assumptions and legible result |
+| codex.html | Codex | search/filter fictional items, inspect entry | searchable reference index and contextual details |
+
+All are original candidate examples, not owner-approved design directions. Ledger is a mathematical illustration, not financial advice. Codex uses fictional data. Arcade is a single small solvable puzzle; Canvas is a limited SVG editor. No real site changed. Twelve families now have one full-page candidate each, not three approved alternatives per project.

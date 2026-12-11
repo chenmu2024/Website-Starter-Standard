@@ -6,6 +6,7 @@ on:
       - 'ui-engineering/prototypes/full-page/**'
       - 'tests/ui-full-page-smoke.cjs'
       - 'tests/ui-full-page-batch002-smoke.cjs'
+      - 'tests/ui-full-page-batch003-smoke.cjs'
       - '.github/workflows/ui-full-page-lab.yml'
   workflow_dispatch:
 permissions:
@@ -23,6 +24,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/ui-full-page-smoke.cjs
       - run: node tests/ui-full-page-batch002-smoke.cjs
+      - run: node tests/ui-full-page-batch003-smoke.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -30,4 +32,5 @@ jobs:
           path: |
             release-evidence/full-page/
             release-evidence/full-page-batch002/
+            release-evidence/full-page-batch003/
           retention-days: 14

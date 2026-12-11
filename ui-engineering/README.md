@@ -31,3 +31,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Full-page prototype batch 002
 
 [Catalog](prototypes/full-page/index.html) now contains seven full-page candidate studies. Melody, Atlas, Classroom and Playground add real note-frequency selection, schematic region selection, worksheet generation and local random draws. Separate browser smoke exercises both viewports and reduced motion. No visual approval or production deployment is inferred.
+
+### Full-page prototype batch 003
+
+[Catalog](prototypes/full-page/index.html) now contains 12 full-page candidate studies, one for each design family. Precision, Arcade, Canvas, Ledger and Codex add conversion, a playable puzzle, SVG editing/export, mathematical projection and fictional item search. Candidate assets remain unapproved pending real visual review. No downstream deployment.
