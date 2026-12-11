@@ -17,7 +17,7 @@ MANAGED={
     **{f"tools/{n}.py":f"tools/{n}.py" for n in (
         "seo_audit","geo_audit","verify_deployment","compile_release_report",
         "validate_export_artifacts","validate_calculation_cases","validate_design_lock",
-        "validate_art_direction","validate_ui_evidence","validate_task_layout","seal_release_evidence","validate_task_contract","validate_functional_quality","score_functional_quality")},
+        "validate_art_direction","validate_ui_evidence","validate_task_layout","seal_release_evidence","validate_task_contract","validate_functional_quality","score_functional_quality","verify_live_functional")},
     "requirements-qa.txt":"requirements-qa.txt",
     "monetization/providers.py":"tools/monetization_provider.py",
     "quality-packs/registry.json":"tests/task-pack-registry.json",
@@ -98,6 +98,7 @@ def generate(d,output,source_sha,root=ROOT):
         fqe["professional_checks"]=[{"id":x["id"],"disposition":"NOT_RUN","criterion":x["criterion"],"independent_basis":"","task_ids":[],"reviewer":"","basis_artifact":"","basis_sha256":""} for x in pack["professional_checks"]]
         dump(out/"tests/functional-quality.json",fqe)
         copy(root,"functional-quality/score-review.example.json",out,"tests/functional-score-review.example.json")
+        copy(root,"functional-quality/live-approval.example.json",out,"tests/live-functional-approval.example.json")
         dump(out/"tests/task-contract.json",{"schema_version":1,"pack":d["quality_pack"],"critical_routes":critical,"tasks":[]})
         ui=json.loads((root/"ui-engineering/templates/ui-evidence.example.json").read_text());ui["critical_routes"]=critical
         dump(out/"tests/ui-evidence.json",ui)
@@ -111,7 +112,7 @@ def generate(d,output,source_sha,root=ROOT):
             wf,n=re.subn(r"(?m)^      "+k+r": .*$",lambda _: "      "+k+": "+json.dumps(v),wf)
             require(n==1,"workflow key mismatch: "+k)
         p=out/".github/workflows/website-browser-quality.yml";p.parent.mkdir(parents=True);p.write_text(wf,encoding="utf-8")
-        for name in ("website-auto-live","website-post-deploy","website-monthly-maintenance"):
+        for name in ("website-auto-live","website-post-deploy","website-monthly-maintenance","website-live-functional"):
             copy(root,f"templates/github-actions/{name}.yml",out,f".github/workflows/{name}.yml")
         schedule=out/".github/workflows/website-monthly-maintenance.yml"
         n=int(hashlib.sha256(d["site_id"].encode()).hexdigest()[:8],16)

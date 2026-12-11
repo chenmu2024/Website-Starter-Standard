@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "decision": "NOT_RUN",
+  "project": "REPLACE_ME",
+  "origin": "https://example.invalid",
+  "task_sha256": "",
+  "plan_sha256": "",
+  "reviewer": "",
+  "date": "",
+  "artifact": "docs/live-functional-review.md",
+  "artifact_sha256": "",
+  "local_only": false,
+  "synthetic_data_only": false,
+  "no_account_no_payment_no_submission": false,
+  "third_party_network_blocked": false,
+  "tasks": []
+}

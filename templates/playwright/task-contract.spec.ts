@@ -10,9 +10,29 @@ for (const task of data.tasks) {
     test(task.id+' '+viewport.width, async ({page}, testInfo) => {
       const errors: string[] = [];
       page.on('pageerror', e => errors.push(e.message));
+      const live = process.env.TASK_LIVE_SAFE === '1';
+      const origin = live ? new URL(process.env.QA_BASE_URL || '').origin : '';
+      const denied: string[] = [];
+      if (live) {
+        await page.context().route('**/*', async route => {
+          const req = route.request();
+          const url = new URL(req.url());
+          if (url.origin !== origin) { await route.abort(); return; }
+          if (!['GET','HEAD'].includes(req.method())) {
+            denied.push(req.method()+' '+url.pathname); await route.abort(); return;
+          }
+          await route.continue();
+        });
+        if (typeof page.context().routeWebSocket !== 'function') throw new Error('Live-safe mode needs routeWebSocket');
+        await page.context().routeWebSocket('**/*', socket => socket.close());
+        const version = await page.request.get(origin+'/build-info.json',{maxRedirects:0,headers:{'Cache-Control':'no-cache'}});
+        expect(version.status()).toBe(200);
+        expect((await version.json()).commit).toBe(process.env.TASK_EXPECTED_SHA);
+      }
       await page.setViewportSize(viewport);
       const response = await page.goto(task.route);
       expect(response?.status()).toBe(200);
+      if (live) expect(new URL(page.url()).origin).toBe(origin);
       for (const s of task.steps) {
         if (s.action === 'reload') { await page.reload(); continue; }
         const locator = page.locator(s.selector);
@@ -39,6 +59,7 @@ for (const task of data.tasks) {
         }
       }
       expect(errors).toEqual([]);
+      if (live) { expect(denied).toEqual([]); expect(new URL(page.url()).origin).toBe(origin); }
       if (process.env.TASK_CAPTURE_SCREENSHOTS === '1') {
         await page.screenshot({path:testInfo.outputPath('task-result.png'),animations:'disabled'});
       }

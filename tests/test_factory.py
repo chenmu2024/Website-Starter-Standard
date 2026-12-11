@@ -75,7 +75,7 @@ class FactoryTests(unittest.TestCase):
             d=intake();d.update(product_kind="calculator",exports=True)
             generate(d,p,"b"*40)
             workflows={f.name:yaml.safe_load(f.read_text()) for f in (p/".github/workflows").glob("*.yml")}
-            self.assertEqual(len(workflows),4)
+            self.assertEqual(len(workflows),5)
             job=workflows["website-browser-quality.yml"]["jobs"]["quality"]
             self.assertEqual(job["env"]["UI_EVIDENCE_STRICT"],"1")
             self.assertEqual(job["env"]["TASK_CONTRACT"],"tests/task-contract.json")
@@ -96,6 +96,7 @@ class FactoryTests(unittest.TestCase):
             self.assertIn("calculation",required)
             self.assertIn("exports",required)
             self.assertEqual(workflows["website-auto-live.yml"]["jobs"]["live"]["if"],"vars.FACTORY_LIVE_ENABLED == 'true'")
+            self.assertIn("FACTORY_LIVE_FUNCTIONAL_ENABLED",workflows["website-live-functional.yml"]["jobs"]["functional"]["if"])
             self.assertFalse(json.loads((p/"config/monetization.example.json").read_text())["enabled"])
             self.assertFalse((p/"public").exists())
             self.assertEqual(check(p)["status"],"PASS")

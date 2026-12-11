@@ -1,0 +1,34 @@
+name: Factory production functional acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: factory-live-functional-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  functional:
+    if: vars.FACTORY_LIVE_FUNCTIONAL_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node node_modules/@playwright/test/cli.js install --with-deps chromium firefox webkit
+      - run: |
+          python tools/verify_live_functional.py --intake build-intake.json --plan tests/functional-quality.json --tasks tests/task-contract.json --registry tests/task-pack-registry.json --approval tests/live-functional-approval.json --sha "$GITHUB_SHA" --run-id "$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-functional
+          path: live-functional-evidence/
+          if-no-files-found: warn
+          retention-days: 14

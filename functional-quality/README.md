@@ -19,3 +19,6 @@ Competitor evidence, scoring, production task execution and independent review n
 
 ## Professional acceptance packs
 [40 mandatory professional review categories](PROFESSIONAL-PACKS.md) are now attached to the existing 10 domain packs. Factory generates explicit NOT_RUN rows. FQE CI checks every category, independent basis artifact hash, reviewer and mapped scenario. A generic PASS assertion or omitted category is not acceptance; actual specialist oracle execution remains product-specific.
+
+## Production task acceptance
+[Live acceptance](LIVE-ACCEPTANCE.md) adds disabled-by-default manual production acceptance with exact release identity and separate restricted task evidence. Actual production pilot remains required.
