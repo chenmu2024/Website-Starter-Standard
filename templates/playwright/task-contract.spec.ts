@@ -7,7 +7,7 @@ if (!path) throw new Error('TASK_CONTRACT required');
 const data = JSON.parse(readFileSync(path, 'utf8'));
 for (const task of data.tasks) {
   for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
-    test(task.id+' '+viewport.width, async ({page}) => {
+    test(task.id+' '+viewport.width, async ({page}, testInfo) => {
       const errors: string[] = [];
       page.on('pageerror', e => errors.push(e.message));
       await page.setViewportSize(viewport);
@@ -39,6 +39,9 @@ for (const task of data.tasks) {
         }
       }
       expect(errors).toEqual([]);
+      if (process.env.TASK_CAPTURE_SCREENSHOTS === '1') {
+        await page.screenshot({path:testInfo.outputPath('task-result.png'),animations:'disabled'});
+      }
     });
   }
 }

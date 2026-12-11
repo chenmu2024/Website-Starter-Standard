@@ -29,3 +29,6 @@ Select explicit quality_pack in intake. Factory now copies the domain task contr
 
 ## Strict UI evidence (candidate 4)
 Factory major UI enables strict validation by default: distinct PNG structure/dimensions, recorded artifact hashes, reviewed commit ancestry and no app changes after review. The legacy completeness API remains available for earlier integrations. Actual independent review remains mandatory. See UI Engineering release gate. No gold asset promotion based on this check alone.
+
+## Real product pilots
+Pitch Detector (audio) passed 48 actual browser tasks in [run 48749387486](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48749387486) at pinned source 8fdc4c4c53a1c82868a7d5d82c6008ef7cf0681f. Tournament Bracket Maker (tournament) has a second pinned read-only pilot; result pending. Neither is complete adoption, independent UI approval or production authorization.

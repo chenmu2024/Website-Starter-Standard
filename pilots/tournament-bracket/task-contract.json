@@ -1,0 +1,213 @@
+{
+  "schema_version": 1,
+  "pack": "tournament",
+  "critical_routes": [
+    "/",
+    "/single-elimination/8-team/",
+    "/single-elimination/6-team/",
+    "/round-robin/"
+  ],
+  "tasks": [
+    {
+      "id": "home-plan",
+      "route": "/",
+      "scenario": "state",
+      "expected_basis": "Eight participants are shown after updating the format explorer, independent round-robin game count is 8*7/2.",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": "#explorer-count",
+          "value": "8"
+        },
+        {
+          "action": "click",
+          "selector": "[data-format=\"round-robin\"]"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#plan-size",
+          "value": "8 entrants"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#plan-metrics strong >> nth=0",
+          "value": "28"
+        }
+      ]
+    },
+    {
+      "id": "eight-team-score",
+      "route": "/single-elimination/8-team/",
+      "scenario": "advance",
+      "expected_basis": "A recorded 3–1 knockout result completes exactly one match and advances the winner.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#open-example"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#metric-teams",
+          "value": "8"
+        },
+        {
+          "action": "click",
+          "selector": "#score-next"
+        },
+        {
+          "action": "fill",
+          "selector": "#score-content input >> nth=0",
+          "value": "3"
+        },
+        {
+          "action": "fill",
+          "selector": "#score-content input >> nth=1",
+          "value": "1"
+        },
+        {
+          "action": "click",
+          "selector": "#score-content button:has-text(\"Save result\")"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#metric-played",
+          "value": "1"
+        }
+      ]
+    },
+    {
+      "id": "six-team-bye",
+      "route": "/single-elimination/6-team/",
+      "scenario": "bye",
+      "expected_basis": "Six entrants in eight slots have two first-round byes and two playable first-round matches.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#open-example"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#metric-teams",
+          "value": "6"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#metric-ready",
+          "value": "2"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#metric-played",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "undo-score",
+      "route": "/single-elimination/8-team/",
+      "scenario": "state",
+      "expected_basis": "Undo must revert recorded match count from one to zero.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#open-example"
+        },
+        {
+          "action": "click",
+          "selector": "#score-next"
+        },
+        {
+          "action": "fill",
+          "selector": "#score-content input >> nth=0",
+          "value": "3"
+        },
+        {
+          "action": "fill",
+          "selector": "#score-content input >> nth=1",
+          "value": "1"
+        },
+        {
+          "action": "click",
+          "selector": "#score-content button:has-text(\"Save result\")"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#metric-played",
+          "value": "1"
+        },
+        {
+          "action": "click",
+          "selector": "#undo"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#metric-played",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "negative-score",
+      "route": "/single-elimination/8-team/",
+      "scenario": "invalid",
+      "expected_basis": "Negative score violates the nonnegative score input rule; no match should be recorded.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#open-example"
+        },
+        {
+          "action": "click",
+          "selector": "#score-next"
+        },
+        {
+          "action": "fill",
+          "selector": "#score-content input >> nth=0",
+          "value": "-1"
+        },
+        {
+          "action": "fill",
+          "selector": "#score-content input >> nth=1",
+          "value": "1"
+        },
+        {
+          "action": "click",
+          "selector": "#score-content button:has-text(\"Save result\")"
+        },
+        {
+          "action": "assert_visible",
+          "selector": "#score-dialog"
+        },
+        {
+          "action": "assert_text",
+          "selector": "#metric-played",
+          "value": "0"
+        }
+      ]
+    },
+    {
+      "id": "round-robin-schedule",
+      "route": "/round-robin/",
+      "scenario": "state",
+      "expected_basis": "A generated round robin schedule contains a real schedule table.",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "#open-example"
+        },
+        {
+          "action": "click",
+          "selector": "[data-view=\"schedule\"]"
+        },
+        {
+          "action": "click",
+          "selector": "#make-schedule"
+        },
+        {
+          "action": "assert_visible",
+          "selector": "#schedule-results table >> nth=0"
+        }
+      ]
+    }
+  ]
+}

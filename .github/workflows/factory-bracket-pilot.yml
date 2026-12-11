@@ -1,0 +1,81 @@
+name: Factory Tournament Bracket read-only integration pilot
+on:
+  pull_request:
+    paths:
+      - 'pilots/tournament-bracket/**'
+      - 'templates/playwright/task*'
+      - 'tools/validate_task_contract.py'
+      - '.github/workflows/factory-bracket-pilot.yml'
+  push:
+    branches: [factory-v4-engineering, main]
+    paths:
+      - 'pilots/tournament-bracket/**'
+      - 'templates/playwright/task*'
+      - 'tools/validate_task_contract.py'
+      - '.github/workflows/factory-bracket-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: factory-bracket-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: garrison2025/Tournament-Bracket-Maker
+          ref: f8b0901f8683ddfea75cf9394cec7dbf10076778
+          path: bracket-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate actual tournament task contract
+        run: |
+          python tools/validate_task_contract.py --contract pilots/tournament-bracket/task-contract.json --registry quality-packs/registry.json
+          mkdir -p "$RUNNER_TEMP/bracket-qa/tests/e2e" "$RUNNER_TEMP/bracket-qa/release-evidence"
+          cp templates/playwright/playwright.config.ts "$RUNNER_TEMP/bracket-qa/"
+          cp templates/playwright/task.config.ts "$RUNNER_TEMP/bracket-qa/playwright.task.config.ts"
+          cp templates/playwright/task-contract.spec.ts "$RUNNER_TEMP/bracket-qa/tests/e2e/"
+          cp pilots/tournament-bracket/task-contract.json "$RUNNER_TEMP/bracket-qa/tests/task-contract.json"
+      - name: Build unchanged real preview
+        working-directory: bracket-source
+        env:
+          BRACKET_TARGET: preview
+        run: |
+          test "$(git rev-parse HEAD)" = "f8b0901f8683ddfea75cf9394cec7dbf10076778"
+          npm install --no-audit --no-fund
+          npm test
+          npm run build
+          node scripts/audit.mjs
+          node scripts/seo-task-audit.mjs
+          cp package-lock.json "$RUNNER_TEMP/bracket-qa/release-evidence/generated-product-lock.json"
+      - name: Exercise actual tournament tasks across browsers
+        working-directory: ${{ runner.temp }}/bracket-qa
+        env:
+          QA_BASE_URL: http://127.0.0.1:4173
+          TASK_CONTRACT: tests/task-contract.json
+          TASK_CAPTURE_SCREENSHOTS: '1'
+        run: |
+          npm init -y
+          npm install --save-exact @playwright/test@1.51.1
+          npx playwright install --with-deps chromium firefox webkit
+          python -m http.server 4173 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/bracket-source/dist" >server.log 2>&1 &
+          for i in $(seq 1 20); do curl -fsS "$QA_BASE_URL" >/dev/null && break; sleep 1; done
+          npx playwright test --config=playwright.task.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tournament-read-only-pilot
+          path: |
+            ${{ runner.temp }}/bracket-qa/release-evidence/
+            ${{ runner.temp }}/bracket-qa/task-test-results/
+          if-no-files-found: warn
+          retention-days: 7
