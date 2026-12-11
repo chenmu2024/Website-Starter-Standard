@@ -5,13 +5,19 @@ import json
 import re
 from pathlib import Path
 def safe(root,name):
-    p=(root/name).resolve()
-    if Path(name).is_absolute() or not p.is_relative_to(root.resolve()): raise ValueError("unsafe path: "+name)
+    if not isinstance(name,str) or not name or "\\" in name or ":" in name or any(part in ("",".","..") for part in name.split("/")) or Path(name).is_absolute():
+        raise ValueError("unsafe managed path: "+str(name))
+    p=root.resolve()
+    # Reject links before resolving; links inside the repo can overwrite unrelated files.
+    for part in name.split("/"):
+        p=p/part
+        if p.is_symlink(): raise ValueError("symbolic link in managed path: "+name)
+    if not p.resolve().is_relative_to(root.resolve()): raise ValueError("unsafe path: "+name)
     return p
 def digest(p):
     return hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else None
 def check(project,upstream=None):
-    lock=json.loads((project/"standard-lock.json").read_text())
+    lock=json.loads(safe(project,"standard-lock.json").read_text(encoding="utf8"))
     if lock.get("schema_version")!=1 or not re.fullmatch(r"[0-9a-f]{40}",lock.get("standard_commit","")) or not lock.get("files"): raise ValueError("invalid standard lock")
     rows=[]
     for dst,entry in sorted(lock["files"].items()):

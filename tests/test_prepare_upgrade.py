@@ -39,3 +39,26 @@ class TestUpgrade(unittest.TestCase):
                 self.assertEqual(u.git(pr,"status","--porcelain"),"")
                 (pr/"engine.py").write_text("local\n")
                 with self.assertRaises(ValueError): u.plan(pr,up)
+
+    def test_managed_path_rejects_internal_symlink_and_traversal(self):
+        from adoption.check_lock import safe
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/"other").mkdir();(root/"other"/"file.py").write_text("untouched")
+            (root/"managed").symlink_to(root/"other",target_is_directory=True)
+            (root/"alias.py").symlink_to(root/"other"/"file.py")
+            for name in ("managed/file.py","alias.py","managed/new.py","../outside","other/../alias.py","other//file.py","C:\\outside"):
+                with self.subTest(name=name),self.assertRaises(ValueError):safe(root,name)
+            self.assertEqual(safe(root,"other/file.py"),root/"other"/"file.py")
+            self.assertEqual((root/"other"/"file.py").read_text(),"untouched")
+    def test_lock_must_match_historical_standard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);up=root/"up";pr=root/"project"
+            init(up);init(pr)
+            (up/"factory").mkdir();(up/"factory/standard.json").write_text('{"version":"1"}')
+            (up/"engine.py").write_text("old");old=commit(up,"initial")
+            (pr/"engine.py").write_text("local altered")
+            (pr/"standard-lock.json").write_text(json.dumps({"schema_version":1,"standard_commit":old,"standard_version":"1","files":{"engine.py":{"source":"engine.py","sha256":hashlib.sha256(b"local altered").hexdigest()}}}))
+            commit(pr,"altered lock")
+            (up/"engine.py").write_text("new");commit(up,"update")
+            with patch.object(u,"MANAGED",{"engine.py":"engine.py"}):
+                with self.assertRaisesRegex(ValueError,"old lock does not match upstream source"):u.plan(pr,up)

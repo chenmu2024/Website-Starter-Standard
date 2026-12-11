@@ -36,7 +36,7 @@ def validate(project,upstream,policy,repo,base,branch):
     parents=git(project,"rev-list","--parents","-n","1",head).split()
     if len(parents)!=2: raise ValueError("refresh must be one non-merge commit")
     parent=parents[1]
-    lock=json.loads((project/"standard-lock.json").read_text(encoding="utf-8"))
+    lock=json.loads(safe(project,"standard-lock.json").read_text(encoding="utf-8"))
     before=json.loads(git(project,"show",parent+":standard-lock.json"))
     if lock.get("standard_commit")!=upstream_sha or lock.get("standard_version")!=std["version"]: raise ValueError("lock must match approved stable upstream")
     if subprocess.run(["git","-C",str(upstream),"merge-base","--is-ancestor",before["standard_commit"],upstream_sha],capture_output=True).returncode:
@@ -51,9 +51,12 @@ def validate(project,upstream,policy,repo,base,branch):
         original=before["files"].get(path)
         if original and original["source"]!=src: raise ValueError("old source mapping changed")
         import hashlib
+        if not git(upstream,"ls-tree",upstream_sha,"--",src).startswith("100644 blob "): raise ValueError("nonregular upstream source")
         blob=subprocess.check_output(["git","-C",str(upstream),"show",upstream_sha+":"+src])
         if hashlib.sha256(blob).hexdigest()!=entry["sha256"]: raise ValueError("content differs from trusted upstream")
         if original:
+            original_blob=subprocess.check_output(["git","-C",str(upstream),"show",before["standard_commit"]+":"+src])
+            if hashlib.sha256(original_blob).hexdigest()!=original["sha256"]: raise ValueError("old lock differs from trusted source")
             previous=subprocess.check_output(["git","-C",str(project),"show",parent+":"+path])
             if hashlib.sha256(previous).hexdigest()!=original["sha256"]: raise ValueError("base managed file was locally modified")
         elif subprocess.run(["git","-C",str(project),"cat-file","-e",parent+":"+path],capture_output=True).returncode==0:

@@ -109,3 +109,6 @@ Read `ui-engineering/qa/TASK-LAYOUT-CONTRACT.md` and case 001 before new major U
 ## V4 candidate
 
 For new Node static/SSG projects see [factory/README.md](factory/README.md). When manually adopting the updated P1 workflow also copy `tools/seal_release_evidence.py`. Existing project-specific checks and reviewed design assets remain mandatory. Do not replace working workflows blindly.
+
+### V4 migration compatibility
+Refresh only locked, unmodified managed files; RC2 rejects symlinks at any managed path component and validates the old lock against the historical standard blob. Do not treat manually customized files as safe replacements. Projects without a standard-lock.json must adopt by reviewed manual mapping, not the refresh tool. Existing P1 copies must migrate seal_release_evidence.py and its workflow invocation together: pass `--manifest "$RELEASE_EVIDENCE_MANIFEST"`; preserve project-specific checks. The refreshed validators do not automatically migrate customized workflows. Keep the old workflow and validators together until the new paired migration passes real project CI. No remote write from candidate versions.

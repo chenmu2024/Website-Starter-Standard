@@ -22,3 +22,6 @@ Before marking the engineering standard STABLE: generated scaffold must preserve
 | SEO/GEO | Offline checks, not evidence of indexing, ranking, traffic or revenue |
 
 No private ledger data, ad credentials, fixed paid infrastructure, scheduled remote upgrades, or deployment is introduced. Existing tools and workflows remain until a reviewed site-specific migration is ready. Record a separate production pilot and independent visual approval before claiming full factory adoption.
+
+## RC2 compatibility correction
+RC1 compatibility review identified managed-path symlinks resolving before validation and a historical-lock trust gap. RC2 rejects symlinks before path resolution and checks old locked bytes against the immutable original standard. Tests cover internal symlinks, traversal and a locally rewritten lock. Existing P1 seal and workflow must be migrated as a pair; older non-Factory sites remain manual adoption. No new optional feature introduced. Recheck all current-head CI before merge.

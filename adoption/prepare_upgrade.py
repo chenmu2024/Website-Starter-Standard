@@ -21,7 +21,7 @@ def digest(data):
 def plan(project,upstream):
     clean(project);clean(upstream)
     if project.resolve()==upstream.resolve(): raise ValueError("separate project and upstream required")
-    old=json.loads((project/"standard-lock.json").read_text(encoding="utf-8"))
+    old=json.loads(safe(project,"standard-lock.json").read_text(encoding="utf-8"))
     status=check(project,upstream)
     if status["status"]!="PASS": raise ValueError("local changes or missing files: review before upgrading")
     sha=git(upstream,"rev-parse","HEAD")
@@ -33,9 +33,13 @@ def plan(project,upstream):
     if set(old["files"])-set(mapping): raise ValueError("managed file removed upstream; manual migration required")
     entries={};changes=[]
     for dst,src in sorted(mapping.items()):
-        if dst in old["files"] and old["files"][dst]["source"]!=src: raise ValueError("source mapping changed; manual migration required")
+        if dst in old["files"]:
+            if old["files"][dst]["source"]!=src: raise ValueError("source mapping changed; manual migration required")
+            original=subprocess.check_output(["git","-C",str(upstream),"show",old["standard_commit"]+":"+src])
+            if digest(original)!=old["files"][dst]["sha256"]: raise ValueError("old lock does not match upstream source: "+dst)
         source=safe(upstream,src)
         if source.is_symlink() or not source.is_file(): raise ValueError("missing or unsafe upstream file: "+src)
+        if not git(upstream,"ls-tree",sha,"--",src).startswith("100644 blob "): raise ValueError("upstream managed source is not a regular non-executable blob: "+src)
         raw=source.read_bytes()
         # Require content to agree with the immutable git blob, not a smudge filter.
         blob=subprocess.check_output(["git","-C",str(upstream),"show",sha+":"+src])
