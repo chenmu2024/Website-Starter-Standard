@@ -23,3 +23,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Reusable assets batch 001
 
 [12 reference candidates](assets/REFERENCE-BATCH-001.md), [8 original runnable interaction patterns](components/component-lab.html), [6 motion specifications](motion/PATTERNS-001.md). The component-lab workflow tests real interactions and generates desktop/mobile screenshots; screenshot inspection and approval remain separate. Candidates are not reviewed assets.
+
+### Full-page prototype batch 001
+
+[Open the prototype catalog](prototypes/full-page/index.html) (download and open locally). Three runnable product-specific studies: Studio, Blueprint and Arena. See [scope and evidence](prototypes/full-page/README.md). Chromium CI exercises actual task flows at 1440/390 and normal/reduced motion; visual approval remains separate.
