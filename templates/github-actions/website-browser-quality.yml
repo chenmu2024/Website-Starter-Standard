@@ -62,6 +62,8 @@ jobs:
             test -f tools/validate_design_lock.py
             test -f tests/design-lock.json
             python tools/validate_design_lock.py --manifest tests/design-lock.json --root .
+            test -f tools/validate_art_direction.py
+            python tools/validate_art_direction.py --lock tests/design-lock.json --root .
             test -f "$UI_EVIDENCE_MANIFEST"
             test "$QA_VISUAL_ROUTES_JSON" != "[]"
           else

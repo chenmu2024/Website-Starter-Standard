@@ -63,3 +63,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Twelve-family visual starting assets
 
 [Catalog](art-direction/family-assets/index.html) and [registry](art-direction/family-assets/registry.json) contain twelve original candidate vector marks and product-specific visual roles. No approved identity, trademark clearance or downstream release. Corrected prior contrast-test parsing of three-digit CSS hexadecimal colors; rerun the complete art-direction browser suite before accepting.
+
+### Art-direction contract gate
+
+Major-UI downstream workflow template now invokes [validate_art_direction.py](../tools/validate_art_direction.py) after the design-lock check. Approved art-direction brief, original graphic and review evidence are bound by hashes, and completeness and selected contrast pairs are checked. New unit tests use synthetic fixtures only. No existing website workflows were updated; adopt deliberately.
