@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "status": "NOT APPROVED",
+  "direction": "",
+  "designer": "",
+  "reviewer": "",
+  "approved_date": "",
+  "artifacts": [
+    {
+      "role": "design",
+      "path": "DESIGN.md",
+      "sha256": ""
+    },
+    {
+      "role": "prototype",
+      "path": "design/prototype.html",
+      "sha256": ""
+    },
+    {
+      "role": "desktop",
+      "path": "design/desktop.png",
+      "sha256": ""
+    },
+    {
+      "role": "mobile",
+      "path": "design/mobile.png",
+      "sha256": ""
+    },
+    {
+      "role": "approval",
+      "path": "design/approval.md",
+      "sha256": ""
+    }
+  ]
+}

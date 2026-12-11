@@ -59,6 +59,9 @@ jobs:
           test -f tests/e2e/site-quality.spec.ts
           if test "$UI_ENGINEERING_SCOPE" = "major-ui"; then
             test -f tools/validate_ui_evidence.py
+            test -f tools/validate_design_lock.py
+            test -f tests/design-lock.json
+            python tools/validate_design_lock.py --manifest tests/design-lock.json --root .
             test -f "$UI_EVIDENCE_MANIFEST"
             test "$QA_VISUAL_ROUTES_JSON" != "[]"
           else

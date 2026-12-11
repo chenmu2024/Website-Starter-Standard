@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "records": [],
+  "example_fields": [
+    "project",
+    "date",
+    "route",
+    "state",
+    "before_capture",
+    "owner_feedback",
+    "diagnosis",
+    "after_capture",
+    "decision",
+    "reusable_principle"
+  ],
+  "allowed_decisions": [
+    "APPROVED",
+    "REJECTED",
+    "UNVERIFIED"
+  ],
+  "policy": "Use actual owner feedback only; no inferred approvals. Store private feedback separately."
+}

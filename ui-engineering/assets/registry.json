@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "status": "DISCOVERY_SEEDS_ONLY",
+  "reviewed_count": 0,
+  "policy": "No reference counts as reviewed without real capture, source date, task, licensing notes and reviewer. Do not redistribute proprietary screenshots/assets without permission.",
+  "seeds": [
+    {
+      "name": "Awwwards",
+      "url": "https://www.awwwards.com/",
+      "focus": "art direction",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "Godly",
+      "url": "https://godly.website/",
+      "focus": "composition",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "Land-book",
+      "url": "https://land-book.com/",
+      "focus": "editorial layout",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "Lapa Ninja",
+      "url": "https://www.lapa.ninja/",
+      "focus": "landing pages",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "Mobbin",
+      "url": "https://mobbin.com/",
+      "focus": "interaction patterns",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "Refero",
+      "url": "https://refero.design/",
+      "focus": "product UI",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "SiteInspire",
+      "url": "https://www.siteinspire.com/",
+      "focus": "visual identity",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "CSS Design Awards",
+      "url": "https://www.cssdesignawards.com/",
+      "focus": "creative design",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "Framer Gallery",
+      "url": "https://www.framer.com/community/gallery/",
+      "focus": "layout",
+      "status": "UNVERIFIED"
+    },
+    {
+      "name": "Codrops",
+      "url": "https://tympanus.net/codrops/",
+      "focus": "motion",
+      "status": "UNVERIFIED"
+    }
+  ],
+  "reviewed_assets": [],
+  "targets": {
+    "reviewed_products": 200,
+    "reference_records": 500,
+    "runnable_prototypes": 30,
+    "components": 100,
+    "motion_patterns": 50
+  }
+}

@@ -11,12 +11,14 @@ Do not start page-level UI implementation until the following are complete:
 1. User task, site goal, permitted cost and implementation scope understood; for new opportunities and pivots, obtain the approved handoff from the research source assigned in `BUILD-INTAKE-CONTRACT.md`.
 2. Read `BUILD-INTAKE-CONTRACT.md`; lock explicitly approved keywords, site scope, existing traffic-critical routes and non-negotiable behaviors. Mark unknown metrics as UNVERIFIED; do not imply research approval.
 3. Implement the approved search intent→canonical-page map; resolve any implementation conflict through the owner rather than silently creating competing SEO pages.
-4. For new UI or substantial redesign, start design work with current global frontier UI research, then competitor functional/task research; compare three runnable high-fidelity prototypes. Follow [UI Engineering V2.0](ui-engineering/README.md).
+4. For new UI or substantial redesign, start design work with current global frontier UI research, then competitor functional/task research; compare three runnable high-fidelity prototypes. Follow [UI Engineering V3.0](ui-engineering/README.md).
 5. Full project PRD and information architecture completed.
 6. Project-specific `DESIGN.md` completed, including a page-type design read and the task-first controls from `TASTE-UI-PROTOCOL.md`.
 7. `SEO-GEO-PROJECT-BRIEF.md` completed with keyword/intent ownership, indexation, sources, entities, schema, and international rules.
 8. Applicable SEO/GEO, programmatic SEO, and international architecture from `SEO-GEO-QUALITY-GATE.md` defined.
 9. Design tokens and reusable base components defined.
+
+For major UI, freeze the selected runnable prototype, DESIGN.md and token assets using `ui-engineering/DESIGN-LOCK.md` before production route implementation. A rejected or unreviewed direction cannot be accepted. Reopen the lock on meaningful visual changes; require a real independent reviewer or owner review, never a second label for the same agent.
 
 Then implement the complete planned site, responsive behavior, SEO/GEO, QA, deployment, and production verification.
 

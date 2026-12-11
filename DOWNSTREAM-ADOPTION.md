@@ -2,7 +2,7 @@
 
 This repository is a shared standard, not a magic global GitHub Actions runner. For new sites and major GEO upgrades, apply `GEO-GROWTH-STANDARD.md`; copy the three `templates/geo/` CSV logs (or use equivalent project logs), fill the GEO project brief and release evidence, and run real downstream checks. Do not treat the example headers or a plan as measured visibility. Changes here do not automatically rewrite or enable CI in WoodLayout, Quilt Calculator, Math Works, CSV-QBO or other sites. Each site must adopt the templates and provide real project-specific commands.
 
-## UI Engineering V2.0 adoption
+## UI Engineering V3.0 adoption
 
 For new sites and substantial UI redesigns, copy `tools/validate_ui_evidence.py`, customize `ui-engineering/templates/ui-evidence.example.json` as `tests/ui-evidence.json`, collect actual reviewed artifacts under `release-evidence/`, and apply the P1 browser workflow with `UI_ENGINEERING_SCOPE=major-ui`. Set real critical routes and reviewed visual routes; set both visual and ui-contract required=true in the release-evidence manifest; keep normal baseline update disabled. A template is not evidence. Narrow maintenance may explicitly use `narrow-fix` with documented scope and existing QA, never for major redesign. See `ui-engineering/qa/RELEASE-GATE.md`.
 
@@ -97,3 +97,7 @@ To review the canonical offline scanner without a policy:
 For a site-specific preview/production policy, add --policy-json tests/indexation-policy.production.json (or the preview policy). The old scripts/seo_static_audit.py remains a compatibility adapter, not a separate implementation.
 
 The new release probe makes real HTTP requests only when actually invoked in an environment with network access. It does not log into Cloudflare, buy domains, deploy sites, change WAF policies or use paid APIs.
+
+## V3 design-lock adoption
+
+Copy `tools/validate_design_lock.py` and `ui-engineering/templates/design-lock.example.json` into `tools/` and `tests/design-lock.json`. Keep real prototype source, DESIGN.md, token files and reviewed desktop/mobile captures and approval record in repository-relative paths. Populate each SHA-256 using `python tools/validate_design_lock.py --hash path/to/file`. Run `python tools/validate_design_lock.py --manifest tests/design-lock.json --root .`. The P1 template requires this for major UI, including baseline generation. Do not turn `narrow-fix` into a bypass. Enable required checks per repository and keep preview noindex until acceptance; this standard cannot configure deployment protections automatically.

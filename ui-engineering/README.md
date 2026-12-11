@@ -1,4 +1,4 @@
-# UI Engineering V2.0 — mandatory design-to-release workflow
+# UI Engineering V3.0 — mandatory design-to-release workflow
 
 This module is the canonical UI **process** for new sites and substantial redesigns. Root DESIGN.md remains the project visual truth; TASTE, IMPECCABLE, MOTION and VISUAL-REGRESSION policies govern implementation and QA. Do not maintain duplicate engines or fork SEO standards. Small bug fixes use proportionate existing-site checks, not mandatory redesign.
 
@@ -11,3 +11,11 @@ This module is the canonical UI **process** for new sites and substantial redesi
 7. Release only after required evidence passes; persist accepted DESIGN.md, snapshots and feedback. No automatic redesign during monthly maintenance. Apply RELEASE-STATE-CONTRACT.md; CI PASS does not mean deployment or subjective beauty certification.
 
 For every substantial new build or redesign, copy templates/ui-evidence.example.json to tests/ui-evidence.json and customize, copy tools/validate_ui_evidence.py, store evidence in the target project's reviewed evidence directory, and wire the existing website-browser-quality workflow. See qa/RELEASE-GATE.md. Inability to use real browsers or independent review must be recorded honestly; no invented PASS. Reference source URLs are discovery seeds, not timeless quality endorsements. No paid services, runtime APIs, or new hosting required. 
+
+## V3.0 production layer (2026-12-11)
+
+- [Design lock](DESIGN-LOCK.md): freeze actual reviewed design assets before implementation; separate approval from final visual review.
+- [Asset registry](assets/registry.json) and [families](assets/FAMILIES.md): reusable product-specific visual patterns, not a universal theme.
+- [Production lab](prototypes/production-lab.html): three original interactive starter examples; illustrative, not approved project prototypes.
+- [Review rubric](qa/VISUAL-REVIEW.md) and [feedback log](preferences/feedback.example.json): observable defects and genuine owner feedback; no fabricated scores or approvals.
+- Adopt `tools/validate_design_lock.py` and `templates/design-lock.example.json` with the existing evidence gate. The lock is necessary but not sufficient; all previous gates remain.
