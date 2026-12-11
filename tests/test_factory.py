@@ -7,6 +7,7 @@ from pathlib import Path
 from factory.scaffold import validate, generate, ROOT
 from adoption.check_lock import check
 from tools.seal_release_evidence import seal
+from tools.compile_release_report import compile_report
 
 def intake():
     d=json.loads((ROOT/"contracts/build-intake.example.json").read_text())
@@ -47,10 +48,20 @@ class FactoryTests(unittest.TestCase):
             self.assertTrue((p/"tests/golden-cases.json").is_file())
     def test_evidence_hash_and_missing_report(self):
         with tempfile.TemporaryDirectory() as temp:
-            p=Path(temp);names=["seo.json","geo.json","playwright-report.json"]
-            for n in names: (p/n).write_text("{}")
-            (p/"release-summary.json").write_text(json.dumps({"status":"PASS","checks":[{"required":True,"status":"PASS","file":n} for n in names]}))
-            r=seal(p,"c"*40,"123")
-            self.assertEqual(r["reports"]["seo.json"],hashlib.sha256(b"{}").hexdigest())
+            p=Path(temp);manifest=p/"manifest.json"
+            spec={"version":1,"project":"fixture","checks":[{"id":i,"type":k,"required":True,"file":f} for i,k,f in [("seo","seo","seo.json"),("geo","geo","geo.json"),("browser","playwright","playwright-report.json")]]}
+            manifest.write_text(json.dumps(spec))
+            reports={"seo.json":{"summary":{"error":0,"warning":0}},"geo.json":{"version":1,"kind":"geo-offline","status":"PASS","checks":[{"id":"fixture","status":"PASS","detail":"fixture"}]},"playwright-report.json":{"stats":{"expected":1,"unexpected":0,"flaky":0,"skipped":0}}}
+            for n,d in reports.items():(p/n).write_text(json.dumps(d))
+            summary=p/"release-summary.json"
+            summary.write_text(json.dumps(compile_report(spec,p)))
+            r=seal(p,"c"*40,"123",manifest)
+            self.assertEqual(r["reports"]["seo.json"],hashlib.sha256((p/"seo.json").read_bytes()).hexdigest())
+            self.assertEqual(r["manifest_sha256"],hashlib.sha256(manifest.read_bytes()).hexdigest())
+            (p/"geo.json").write_text("{}")
+            with self.assertRaises(ValueError):seal(p,"c"*40,"123",manifest)
             (p/"geo.json").unlink()
-            with self.assertRaises(ValueError): seal(p,"c"*40,"123")
+            with self.assertRaises(ValueError):seal(p,"c"*40,"123",manifest)
+            (p/"geo.json").write_text(json.dumps(reports["geo.json"]))
+            summary.write_text(json.dumps({"status":"PASS","checks":[]}))
+            with self.assertRaises(ValueError):seal(p,"c"*40,"123",manifest)

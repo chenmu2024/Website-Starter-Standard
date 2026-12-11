@@ -35,3 +35,6 @@ Pitch Detector (audio) passed 48 actual browser tasks in [run 48749387486](https
 
 ## Remote refresh proposal
 The explicit stable-only publisher validates an isolated committed refresh and private allowlist, then optionally pushes a new branch and opens a draft PR. Never auto-merge, never run as a recurring service. Not exercised on a real target yet; no site has been changed.
+
+## Recompiled CI report provenance (candidate 5)
+The seal now requires the configured manifest, independently recompiles source reports, rejects mismatched summaries, incorrect core mappings, reused/unsafe paths, and hashes the manifest plus all available listed reports. A seal is consistency evidence only, not a signature or proof of honest test execution. Update copied workflow invocation and seal script together.
