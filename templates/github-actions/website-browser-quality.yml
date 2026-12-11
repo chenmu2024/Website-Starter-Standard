@@ -83,7 +83,7 @@ jobs:
           fi
           if test -n "$FUNCTIONAL_QUALITY_PLAN"; then
             test -n "$TASK_CONTRACT"
-            python tools/validate_functional_quality.py --plan "$FUNCTIONAL_QUALITY_PLAN" --tasks "$TASK_CONTRACT" --registry tests/task-pack-registry.json
+            python tools/validate_functional_quality.py --require-professional --plan "$FUNCTIONAL_QUALITY_PLAN" --tasks "$TASK_CONTRACT" --registry tests/task-pack-registry.json
           fi
           if test "$PRODUCT_KIND" = "calculator"; then
             test "$CALC_RUNTIME_COMMAND" != "REPLACE_ME"
@@ -212,7 +212,7 @@ jobs:
         run: npx playwright test --config=playwright.task.config.ts
       - name: Verify executed functional requirement matrix
         if: env.FUNCTIONAL_QUALITY_PLAN != ''
-        run: python tools/validate_functional_quality.py --plan "$FUNCTIONAL_QUALITY_PLAN" --tasks "$TASK_CONTRACT" --registry tests/task-pack-registry.json --report release-evidence/task-report.json --output release-evidence/functional-quality.json
+        run: python tools/validate_functional_quality.py --require-professional --plan "$FUNCTIONAL_QUALITY_PLAN" --tasks "$TASK_CONTRACT" --registry tests/task-pack-registry.json --report release-evidence/task-report.json --output release-evidence/functional-quality.json
       - name: Record pinned visual baseline environment
         if: env.QA_VISUAL_ROUTES_JSON != '[]'
         shell: bash

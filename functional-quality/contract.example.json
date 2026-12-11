@@ -15,5 +15,7 @@
     "approval_path": "docs/functional-review.md",
     "approval_sha256": "REPLACE_ME"
   },
-  "features": []
+  "features": [],
+  "professional_schema": 1,
+  "professional_checks": []
 }

@@ -16,3 +16,6 @@ Competitor evidence, scoring, production task execution and independent review n
 
 ## Reviewed scoring and matched competitor observations
 [SCORING.md](SCORING.md) documents the executable scoring candidate. Every feature has four reviewed observations and a matched 3–5 competitor task; exact matrix supplies compatibility. Missing observations withhold aggregate score; required failures and open P0/P1 block. This is not automated competitor browsing, independent approval, or production verification. Factory copies the CLI and disabled review example. Mandatory scored gate and live production task runner remain to be integrated after actual pilot validation.
+
+## Professional acceptance packs
+[40 mandatory professional review categories](PROFESSIONAL-PACKS.md) are now attached to the existing 10 domain packs. Factory generates explicit NOT_RUN rows. FQE CI checks every category, independent basis artifact hash, reviewer and mapped scenario. A generic PASS assertion or omitted category is not acceptance; actual specialist oracle execution remains product-specific.

@@ -33,6 +33,34 @@ def review(d,root):
     require(date.fromisoformat(a["date"])<=date.today(),"invalid review date")
     require(SHA.fullmatch(a.get("approval_sha256","")) and file_hash(root,a["approval_path"])==a["approval_sha256"],"approval artifact hash mismatch")
 
+def professional_review(plan,tasks,registry,root):
+    pack=registry["packs"][tasks["pack"]]
+    checks=pack.get("professional_checks")
+    require(isinstance(checks,list) and bool(checks),"professional check registry required")
+    expected={x["id"]:x for x in checks}
+    rows=plan.get("professional_checks",[])
+    require(isinstance(rows,list),"professional checks required")
+    seen=set();by_task={t["id"]:t for t in tasks["tasks"]}
+    for row in rows:
+        cid=row.get("id")
+        require(cid in expected and cid not in seen,"unknown/duplicate professional check")
+        seen.add(cid)
+        disposition=row.get("disposition")
+        require(disposition in {"REQUIRED","NOT_APPLICABLE"},"unreviewed professional check: "+cid)
+        require(filled(row.get("criterion")) and filled(row.get("independent_basis")),"professional criterion and independent basis required: "+cid)
+        ids=row.get("task_ids",[])
+        require(isinstance(ids,list) and len(ids)==len(set(ids)) and set(ids)<=set(by_task),"unknown professional task")
+        if disposition=="REQUIRED":
+            require(bool(ids) and expected[cid]["scenario"] in {by_task[i]["scenario"] for i in ids},"professional scenario not mapped: "+cid)
+            require(row.get("reviewer")==plan["review"]["reviewer"],"professional scope reviewer mismatch")
+        else:
+            require(not ids and filled(row.get("reason")) and row.get("reviewer")==plan["review"]["reviewer"],"explicit independent scope review required for N/A")
+            # Cannot waive a domain's existing required scenario or fundamental correctness via this field.
+            require(expected[cid]["scenario"] not in pack["required_scenarios"],"mandatory domain check cannot be waived: "+cid)
+        require(file_hash(root,row["basis_artifact"])==row.get("basis_sha256"),"professional basis artifact hash mismatch: "+cid)
+    require(seen==set(expected),"missing professional check: "+", ".join(sorted(set(expected)-seen)))
+    return sorted(seen)
+
 def contract(plan,tasks,registry,root):
     require(plan.get("schema_version")==1 and filled(plan.get("project")),"functional contract version/project required")
     review(plan,root)
@@ -61,6 +89,8 @@ def contract(plan,tasks,registry,root):
         mapped.update(task_ids)
         rows.append({"id":fid,"priority":f["priority"],"task_ids":task_ids,"coverage":"MAPPED" if task_ids else "NOT_RUN"})
     require(required>0 and mapped==set(by_task),"required features and mapping for every task required")
+    if plan.get("professional_schema")==1:
+        professional_review(plan,tasks,registry,root)
     return rows
 
 def matrix(report,tasks):
@@ -90,11 +120,13 @@ def evaluate(plan,tasks,registry,root,report=None):
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("plan","tasks","registry"):p.add_argument("--"+name,type=Path,required=True)
-    p.add_argument("--root",type=Path,default=Path("."));p.add_argument("--report",type=Path);p.add_argument("--output",type=Path)
+    p.add_argument("--require-professional",action="store_true");p.add_argument("--root",type=Path,default=Path("."));p.add_argument("--report",type=Path);p.add_argument("--output",type=Path)
     a=p.parse_args()
     try:
         load=lambda path:json.loads(path.read_text(encoding="utf8"))
-        r=evaluate(load(a.plan),load(a.tasks),load(a.registry),a.root,load(a.report) if a.report else None)
+        plan=load(a.plan)
+        if a.require_professional:require(plan.get("professional_schema")==1,"professional scope required")
+        r=evaluate(plan,load(a.tasks),load(a.registry),a.root,load(a.report) if a.report else None)
     except (ValueError,KeyError,TypeError,AttributeError,OSError,RecursionError) as e:r={"schema_version":1,"kind":"functional-quality","status":"FAIL","errors":[str(e)]}
     raw=json.dumps(r,ensure_ascii=False,indent=2)+"\n"
     if a.output:a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(raw,encoding="utf8")
