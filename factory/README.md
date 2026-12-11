@@ -17,3 +17,6 @@ This adds an executable scaffold for Node static/SSG sites, not a universal them
 
 ## Domain tasks (candidate 2)
 Select explicit quality_pack in intake. Factory now copies the domain task contract runner and registry, requires scenario definitions on critical routes, and requires the actual three-engine/two-width task report. See [quality packs](../quality-packs/README.md). The fixture workflow exercises the harness; not a downstream product certification.
+
+## Managed-file refresh
+[Adoption tool](../adoption/README.md) now supports a clean-history, conflict-safe local review branch/worktree, including newly managed files when paths do not collide. No remote writes. Customized workflow/manifest migrations and full adoption remain explicit.
