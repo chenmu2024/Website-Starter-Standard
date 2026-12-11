@@ -86,6 +86,12 @@ class FactoryTests(unittest.TestCase):
             domain=next(i for i,s in enumerate(steps) if s.get("name")=="Run domain-specific browser tasks")
             seal_idx=next(i for i,s in enumerate(steps) if s.get("name")=="Bind current CI evidence to actual checkout")
             self.assertLess(domain,seal_idx)
+            names=[s.get("name","") for s in steps]
+            self.assertLess(names.index("Build the actual production artifact"),names.index("Validate executable project configuration"))
+            self.assertLess(names.index("Run core application regression tests"),names.index("Validate executable project configuration"))
+            self.assertLess(domain,names.index("Review selected design and critical route coverage (after actual browser tests)"))
+            self.assertIn("!cancelled()",steps[domain]["if"])
+            self.assertIn("steps.preview_ready.outcome",steps[domain]["if"])
             self.assertIn('--manifest "$RELEASE_EVIDENCE_MANIFEST"',steps[seal_idx]["run"])
             manifest=json.loads((p/"tests/release-evidence-manifest.json").read_text())
             required={x["id"]:x["file"] for x in manifest["checks"] if x["required"]}

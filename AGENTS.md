@@ -1,5 +1,7 @@
 # Website Project Agent Rules
 
+**Delivery priority (V4.1):** Follow [risk-based release gates](RELEASE-GATE-POLICY.md). No duplicate evidence, arbitrary score or external-platform outcome may block development/preview or a safe technically complete launch. Actual required quality and truthful release-state evidence remain mandatory. Use proportionate affected-scope checks; do not add another approval or checklist.
+
 These rules are mandatory for every website created from this starter.
 
 **Role boundary:** this repository implements and validates websites. For new free ad-supported Google SEO tools and major pivots into that model, [Traffic-Site-Playbook](https://github.com/chenmu2024/Traffic-Site-Playbook) owns market research, keyword selection, SERP competitiveness, non-brand traffic evidence and GO decisions. Use [gefei-seo](https://github.com/chenmu2024/gefei-seo) for other opportunities and existing-site SEO expansion within the owner-approved scope. Always read `BUILD-INTAKE-CONTRACT.md` for new projects and major expansions. Do not treat a guessed keyword or unverified SEO metric as an approved build requirement. An existing site's urgent repair is not blocked by missing research paperwork.

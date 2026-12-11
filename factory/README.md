@@ -1,5 +1,7 @@
 # Website Factory V4.0 — engineering standard
 
+**Delivery priority (V4.1):** Follow [risk-based release gates](../RELEASE-GATE-POLICY.md). No duplicate evidence, arbitrary score or external-platform outcome may block development/preview or a safe technically complete launch. Actual required quality and truthful release-state evidence remain mandatory. Use proportionate affected-scope checks; do not add another approval or checklist.
+
 This adds an executable scaffold for Node static/SSG sites, not a universal theme, completed product, SEO outcome or release authorization. Existing BUILD-INTAKE, UI Engineering, SEO/GEO and QA gates remain mandatory. Source approval assertions must be reviewed against the actual immutable source. No network or paid runtime services required for generation.
 
 1. Copy contracts/build-intake.example.json OUTSIDE the clean standard checkout, replace every placeholder with real approved GO evidence, and retain one canonical primary intent per route.
