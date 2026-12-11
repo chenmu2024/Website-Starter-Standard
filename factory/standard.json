@@ -1,1 +1,5 @@
-{"version":"4.0.0-rc.2","schema_version":1,"status":"CANDIDATE"}
+{
+  "version": "4.0.0",
+  "schema_version": 1,
+  "status": "STABLE"
+}

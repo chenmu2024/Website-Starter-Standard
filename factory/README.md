@@ -1,4 +1,4 @@
-# Website Factory V4 candidate — engineering foundation
+# Website Factory V4.0 — engineering standard
 
 This adds an executable scaffold for Node static/SSG sites, not a universal theme, completed product, SEO outcome or release authorization. Existing BUILD-INTAKE, UI Engineering, SEO/GEO and QA gates remain mandatory. Source approval assertions must be reviewed against the actual immutable source. No network or paid runtime services required for generation.
 

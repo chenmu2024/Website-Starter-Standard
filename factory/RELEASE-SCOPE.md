@@ -25,3 +25,19 @@ No private ledger data, ad credentials, fixed paid infrastructure, scheduled rem
 
 ## RC2 compatibility correction
 RC1 compatibility review identified managed-path symlinks resolving before validation and a historical-lock trust gap. RC2 rejects symlinks before path resolution and checks old locked bytes against the immutable original standard. Tests cover internal symlinks, traversal and a locally rewritten lock. Existing P1 seal and workflow must be migrated as a pair; older non-Factory sites remain manual adoption. No new optional feature introduced. Recheck all current-head CI before merge.
+
+## V4.0 engineering release decision — 2026-12-11
+RC2 executable source e2748199d8dd120c8c2ab787d79a76e440b8bf7e passed all eight current-head workflows. The final release metadata changes only version and documentation; full final-head CI and merge are still required before use as the published stable standard. Exact source evidence:
+
+| Workflow | Run | Result |
+|---|---|---|
+| Factory engineering | [48753760023](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48753760023) | 167 Python tests; 4 Node tests passed |
+| Standard regression | [48753760027](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48753760027) | PASS |
+| UI contracts | [48753760082](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48753760082) | PASS |
+| General browser | [48753759976](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48753759976) | PASS |
+| Task fixture | [48753760005](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48753760005) | PASS |
+| UI family lab | [48753759956](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48753759956) | 288 PNG containers; three engines |
+| Pitch Detector | [48753759986](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48753759986) | 48 passed |
+| Tournament Bracket | [48753759988](https://github.com/chenmu2024/Website-Starter-Standard/actions/runs/48753759988) | 36 passed |
+
+Release qualification is for the engineering standard only. Independent visual approval, actual production acceptance, complete generated-project end-to-end deployment, authorized remote upgrade publication and real vendor-specific ad runtime verification remain unperformed. The stable label must not be used as website certification. Use only the merged and verified main release; never use an unmerged candidate branch as an authorized remote-upgrade source. No blanket upgrade or deployment. Freeze additional feature changes for this release.
