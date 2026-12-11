@@ -1,0 +1,51 @@
+# Replace existing duplicate monthly schedule on adoption; never deploy from this job.
+name: Factory monthly read-only maintenance
+on:
+  schedule:
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check managed standard files
+        run: |
+          mkdir -p maintenance-evidence
+          python tools/check_standard_lock.py > maintenance-evidence/standard.json
+      - name: Check locked application dependencies and tests
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --omit=dev --audit-level=high
+          npm test
+      - name: Inspect live site, independently of latest repository SHA
+        if: vars.FACTORY_LIVE_ENABLED == 'true'
+        run: |
+          python - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          c=json.loads(Path("build-intake.json").read_text())
+          cmd=[sys.executable,"tools/verify_deployment.py","--url",c["production_origin"].rstrip("/"),"--output","maintenance-evidence/http.json"]
+          # No expected SHA is asserted; the release identity is NOT_RUN.
+          for route in c["routes"]:
+              if route["critical"]: cmd.extend(["--route",route["path"]])
+          result=subprocess.run(cmd)
+          report=json.loads(Path("maintenance-evidence/http.json").read_text())
+          if report.get("status") not in ("PASS","PARTIAL"): raise SystemExit(result.returncode or 1)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-monthly-maintenance
+          path: maintenance-evidence/
+          if-no-files-found: warn
+          retention-days: 14

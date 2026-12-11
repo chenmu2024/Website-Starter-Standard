@@ -105,3 +105,7 @@ Copy `tools/validate_design_lock.py` and `ui-engineering/templates/design-lock.e
 ## Task-first production transfer
 
 Read `ui-engineering/qa/TASK-LAYOUT-CONTRACT.md` and case 001 before new major UI. Define task/state measurements before design selection. Optionally copy `tools/validate_task_layout.py` and `ui-engineering/templates/task-layout.example.json` as `tests/task-layout.json`, replace synthetic examples and wire actual browser measurements into the release manifest/checks where applicable. Preserve original browser assertions; add stateful navigation and normal public URL checks. This helper does not run a browser, certify evidence or replace existing mandatory gates. Avoid site-wide theme reuse. Record approved commit, release/rollback baseline and actual host parity separately.
+
+## V4 candidate
+
+For new Node static/SSG projects see [factory/README.md](factory/README.md). When manually adopting the updated P1 workflow also copy `tools/seal_release_evidence.py`. Existing project-specific checks and reviewed design assets remain mandatory. Do not replace working workflows blindly.

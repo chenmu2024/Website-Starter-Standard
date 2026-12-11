@@ -1,0 +1,16 @@
+# Website Factory V4 candidate — engineering foundation
+
+This adds an executable scaffold for Node static/SSG sites, not a universal theme, completed product, SEO outcome or release authorization. Existing BUILD-INTAKE, UI Engineering, SEO/GEO and QA gates remain mandatory. Source approval assertions must be reviewed against the actual immutable source. No network or paid runtime services required for generation.
+
+1. Copy contracts/build-intake.example.json OUTSIDE the clean standard checkout, replace every placeholder with real approved GO evidence, and retain one canonical primary intent per route.
+2. From a clean standard checkout run `python factory/scaffold.py ../approved-intake.json ../new-site`. Destination must not exist. No existing site is modified. Output has route policies, locked validators, browser harness, mandatory major UI configuration, separate calculator/export examples and CI templates. Actual app, package lock, design artifacts, approved evidence and project-specific tests still required. The output is not deployable.
+3. Configure preview and production build policies correctly; enable FACTORY_LIVE_ENABLED only after actual Cloudflare deployment and build-info setup. The HTTP acceptance job polls the exact main SHA, not just HTTP 200; it does not prove live browser interactions or gate Cloudflare's native deployment. Keep authorized deployment protection.
+4. Adopt the monthly job instead of duplicate monthly schedules. It checks managed file hashes, npm audit and core tests, and optionally live HTTP. It does not deploy or auto-fix. Live version without an expected SHA is unverified; monthly artifact is separate from release.
+5. Run `python tools/check_standard_lock.py --upstream ../Website-Starter-Standard` from generated project to identify upstream changes and local conflicts. Compare only a trusted clean upstream checkout. The lock protects copied validators and browser harness; customized workflows/manifests are deliberately outside auto-overwrite. No automatic PR or remote synchronization yet.
+6. Generated CI clears known generated reports before actual tests, then binds successful report hashes to the exact checkout and CI run. Review artifacts are still governed by design-lock and independent review; a report seal is not a signature or certification of screenshot truth.
+
+## Remaining V4 work (not claimed completed)
+- Verified design asset promotion and task-specific production pilot across families.
+- Domain-specific test packs, privacy/advertising adapters, actual live-browser acceptance and cross-repository upgrade PR automation.
+- Integrate Portfolio Manager / Backlink Engine machine handoff only after agreeing source contracts, without duplicating ownership.
+- Test on an authorized downstream project before releasing stable V4. No blanket migration, theme, domain purchase, deployment or paid service.

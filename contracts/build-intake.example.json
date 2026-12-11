@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "site_id": "example-tool",
+  "decision": "GO",
+  "approval": {
+    "by": "REPLACE_ME",
+    "date": "2026-12-11"
+  },
+  "research": {
+    "repository": "chenmu2024/Traffic-Site-Playbook",
+    "commit": "REPLACE_ME",
+    "path": "data/decisions.csv"
+  },
+  "market": "US",
+  "language": "en",
+  "production_origin": "https://example.invalid",
+  "product_kind": "static",
+  "family": "precision",
+  "recurring_usd": 0,
+  "routes": [
+    {
+      "path": "/",
+      "intent": "REPLACE_ME",
+      "keyword": "REPLACE_ME",
+      "indexable": true,
+      "critical": true
+    }
+  ],
+  "task": "REPLACE_ME",
+  "exports": false
+}

@@ -145,3 +145,7 @@ A website is not complete because it builds successfully. It is complete only af
 ## V3 design production
 
 See [Design Lock](ui-engineering/DESIGN-LOCK.md), [asset registry](ui-engineering/assets/registry.json), [design families](ui-engineering/assets/FAMILIES.md), and [runnable design lab](ui-engineering/prototypes/production-lab.html). Seed resources are discovery leads, not reviewed assets. V3 adds a hash-bound design approval check to the existing P1 workflow. No automatic adoption or deployment in downstream repositories.
+
+## Website Factory V4 candidate
+
+See [factory/README.md](factory/README.md) for executable project scaffolding, pinned standard adoption, current CI report binding, optional production HTTP acceptance and monthly checks. Candidate only; no downstream adoption or production quality claim.

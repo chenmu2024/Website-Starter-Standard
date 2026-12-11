@@ -1,0 +1,48 @@
+# Opt in by setting repository variable FACTORY_LIVE_ENABLED=true after deployment setup.
+name: Factory production HTTP acceptance
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: factory-live-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  live:
+    if: vars.FACTORY_LIVE_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Wait for exact deployed build and verify critical routes
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys, time, urllib.request
+          from pathlib import Path
+          c=json.loads(Path("build-intake.json").read_text())
+          origin=c["production_origin"].rstrip("/")
+          sha=os.environ["GITHUB_SHA"]
+          for attempt in range(24):
+              try:
+                  with urllib.request.urlopen(origin+"/build-info.json",timeout=8) as r:
+                      if json.load(r).get("commit")==sha: break
+              except (OSError,ValueError): pass
+              time.sleep(15)
+          else: raise SystemExit("Expected SHA did not deploy within bounded probe; NOT VERIFIED")
+          cmd=[sys.executable,"tools/verify_deployment.py","--url",origin,"--expected-sha",sha,"--output","release-evidence/http-release.json"]
+          for route in c["routes"]:
+              if route["critical"]: cmd.extend(["--route",route["path"]])
+          subprocess.run(cmd,check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: factory-production-http
+          path: release-evidence/http-release.json
+          if-no-files-found: warn
+          retention-days: 14
