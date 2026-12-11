@@ -19,3 +19,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 - [Production lab](prototypes/production-lab.html): three original interactive starter examples; illustrative, not approved project prototypes.
 - [Review rubric](qa/VISUAL-REVIEW.md) and [feedback log](preferences/feedback.example.json): observable defects and genuine owner feedback; no fabricated scores or approvals.
 - Adopt `tools/validate_design_lock.py` and `templates/design-lock.example.json` with the existing evidence gate. The lock is necessary but not sufficient; all previous gates remain.
+
+### Reusable assets batch 001
+
+[12 reference candidates](assets/REFERENCE-BATCH-001.md), [8 original runnable interaction patterns](components/component-lab.html), [6 motion specifications](motion/PATTERNS-001.md). The component-lab workflow tests real interactions and generates desktop/mobile screenshots; screenshot inspection and approval remain separate. Candidates are not reviewed assets.

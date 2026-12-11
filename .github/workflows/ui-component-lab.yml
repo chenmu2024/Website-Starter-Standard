@@ -1,0 +1,29 @@
+name: UI component lab browser tests
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ui-engineering/components/component-lab.html'
+      - 'tests/ui-component-lab-smoke.cjs'
+      - '.github/workflows/ui-component-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/ui-component-lab-smoke.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-component-lab-captures
+          path: release-evidence/ui-lab/
+          retention-days: 14
