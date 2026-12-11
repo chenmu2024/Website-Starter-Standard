@@ -1,0 +1,15 @@
+{
+  "provider": "adsense",
+  "hostname": "example.invalid",
+  "production": false,
+  "ownership_authorized": false,
+  "enabled": false,
+  "publisher_id": "REPLACE_ME",
+  "format": null,
+  "platform_approved": false,
+  "privacy_reviewed": false,
+  "placement_reviewed": false,
+  "cmp_reviewed": false,
+  "reviewed_script_urls": [],
+  "delivery": "consent-loader"
+}
