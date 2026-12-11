@@ -23,3 +23,6 @@ Select explicit quality_pack in intake. Factory now copies the domain task contr
 
 ## Monetization and operating handoff (candidate 3)
 [Monetization](../monetization/README.md) provides an optional disabled-by-default consent-gated script primitive and synthetic tests. [Contracts](../contracts/README.md) provides a read-only identity-checked handoff proposal matched to existing private Portfolio fields and Backlink Engine responsibilities. Neither modifies downstream sites or ledgers. Vendor approval, actual privacy/browser acceptance, and remote integration remain separate.
+
+## Matched task benchmark
+[Benchmark tool](../benchmarks/README.md) summarizes real observed matched task trials and withholds speed claims when either product fails. No fabricated measurements or independent visual approvals. Existing UI families remain candidate assets until actual review.

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "task": "REPLACE_ME",
+  "input_id": "REPLACE_ME",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "environment": "REPLACE_ME",
+  "success_criterion": "REPLACE_ME",
+  "operator_protocol": "REPLACE_ME",
+  "sites": []
+}
