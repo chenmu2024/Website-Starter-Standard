@@ -47,3 +47,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### Instrument kit — candidate reusable primitives
 
 [Portable CSS and DOM helpers](components/instrument-kit/README.md) with Studio/Paper demonstration, actual local import and timer. Six patterns are grounded in audio pilot review; reusable variants may overlap batch 001 and are not independent approval. New cross-browser workflow generates original demo screenshots. [Audio pilot review 004](qa/AUDIO-PILOT-REVIEW-004.md).
+
+### Published-image visual research
+
+[Batch 002](assets/REFERENCE-BATCH-002.md) records five products and nine actual official published images inspected, with source blob identities and limits. [Transfer patterns](assets/TRANSFER-PATTERNS-001.md) turn findings into task-specific acceptance experiments. [Evidence levels](assets/EVIDENCE-STATUS.md) distinguish partial image inspection from full live-reference review and gold approval.
