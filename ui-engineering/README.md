@@ -39,3 +39,7 @@ For every substantial new build or redesign, copy templates/ui-evidence.example.
 ### First real prototype visual review
 
 [Review 001](qa/PROTOTYPE-REVIEW-001.md) documents observed defects from actual downloaded browser captures and six corrective changes. All twelve candidates remain unapproved; neither reviewer independence nor elite aesthetics is claimed.
+
+### Same-task audio pilot
+
+[Three comparable audio design directions](prototypes/audio-pilot/index.html) with shared local audio effect processing and WAV export. [Scope and reference research](prototypes/audio-pilot/README.md). Candidate only, no approved design or production modification.
