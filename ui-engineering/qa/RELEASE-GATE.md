@@ -13,3 +13,6 @@ Task-first acceptance: apply [TASK-LAYOUT-CONTRACT.md](TASK-LAYOUT-CONTRACT.md) 
 
 ## Factory strict evidence mode
 New Factory projects set UI_EVIDENCE_STRICT=1. Preserve PNG captures at CSS-pixel scale, record SHA-256 of every distinct research/prototype/current screenshot and design/review artifact in artifact_sha256, and use actual reviewed source commit in commit. CI checks PNG container structure/CRC/dimensions, distinct image hashes and reviewed source ancestry. Only tests/ui-evidence.json and stored release-evidence/ may change after the reviewed commit without re-review; no runtime/build inputs belong in that directory. Actual current checkout is independently bound to generated CI reports. PNG checks do not verify depicted content, actual execution, reviewer authenticity or aesthetics. Legacy manual adoption may explicitly migrate to strict mode; Factory major UI uses it by default. Keep historical approvals and avoid automatic snapshot replacement.
+
+## V4.1 lean evidence retention
+See [artifact retention policy](ARTIFACT-RETENTION.md). Rejected prototype binaries and duplicate interim reports are not mandatory repository uploads. Preserve actual selection observations and all selected/current quality evidence. No extra PDF or ZIP required. This changes retention only; no waiver of design exploration or final gates.

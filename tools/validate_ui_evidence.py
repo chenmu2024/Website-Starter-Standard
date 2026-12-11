@@ -13,6 +13,14 @@ from pathlib import Path
 REQUIRED = {"browser", "visual_baseline", "accessibility", "interaction", "mobile",
             "normal_motion", "reduced_motion", "performance", "seo", "ads_privacy"}
 
+HISTORICAL_DISPOSITIONS={"OFFLINE_ARCHIVED","SUMMARY_ONLY"}
+
+def historical_prototype(data,prototype):
+    """Only rejected directions can use a compact reviewed selection record."""
+    return (data.get("prototype_retention")=="SELECTED_ONLY"
+            and prototype.get("id")!=data.get("selected_prototype")
+            and prototype.get("retention") in HISTORICAL_DISPOSITIONS)
+
 def validate(data, root):
     errors = []
     def need(ok, message):
@@ -41,12 +49,27 @@ def validate(data, root):
             artifact(r.get(k), f"research {i} {k}", True)
     prototypes = data.get("prototypes", [])
     ids = {p.get("id") for p in prototypes if p.get("id")}
-    need(len(ids) >= 3, "three distinct prototypes required")
+    need(len(ids) >= 3 and len(ids)==len(prototypes), "three or more unique prototype IDs required")
     need(data.get("selected_prototype") in ids, "selected prototype required")
+    retention=data.get("prototype_retention","FULL")
+    need(retention in {"FULL","SELECTED_ONLY"},"invalid prototype retention policy")
     for i, p in enumerate(prototypes):
-        for k in ("desktop", "mobile", "interaction"):
-            artifact(p.get(k), f"prototype {i} {k}", k != "interaction")
-        need(bool(p.get("difference")), f"prototype {i}: structural difference required")
+        historical=historical_prototype(data,p)
+        if historical:
+            need(p.get("reviewed") is True, f"prototype {i}: actual historical review required")
+            for k in ("difference","selection_observation","rejection_reason"):
+                need(isinstance(p.get(k),str) and bool(p[k].strip()),f"prototype {i}: {k} required")
+            try:
+                need(date.fromisoformat(p.get("review_date",""))<=date.today(),f"prototype {i}: future review date")
+            except (ValueError,TypeError):
+                errors.append(f"prototype {i}: actual review date required")
+            # Offline locations are optional; do not request personal paths or upload archives.
+            # SUMMARY_ONLY expressly means raw rejected artifacts are not retained/available.
+        else:
+            need(p.get("retention","FULL")=="FULL",f"prototype {i}: selected/current artifacts cannot be waived")
+            for k in ("desktop", "mobile", "interaction"):
+                artifact(p.get(k), f"prototype {i} {k}", k != "interaction")
+            need(bool(p.get("difference")), f"prototype {i}: structural difference required")
     artifact(data.get("design_artifact"), "design")
     artifact(data.get("review_artifact"), "review")
     need(data.get("review_mode") == "INDEPENDENT" and bool(data.get("designer")) and bool(data.get("reviewer")) and data.get("designer") != data.get("reviewer"), "independent review required")
@@ -118,6 +141,7 @@ def strict_images(data,root):
                     if not host or item.get("domain","").lower().removeprefix("www.")!=host.lower().removeprefix("www."): raise ValueError("reference domain does not match URL host")
                     if date.fromisoformat(item["checked_date"])>date.today(): raise ValueError("reference date is in future")
                 except (ValueError,TypeError,KeyError,AttributeError) as e: errors.append(f"{group} {i}: {e}")
+            if group=="prototypes" and historical_prototype(data,item): continue
             for viewport in ("desktop","mobile"): inspect(item.get(viewport),viewport,f"{group} {i} {viewport}")
     for i,item in enumerate(data.get("captures",[])):
         viewport=item.get("viewport")
@@ -162,7 +186,7 @@ def main():
             errors.extend(reviewed_source_errors(data.get("commit"),a.current_sha,a.repo))
     except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
         errors = ["Invalid evidence contract: " + str(exc)]
-    report = {"status": "FAIL" if errors else "PASS", "meaning": "Evidence completeness only; not visual quality certification", "errors": errors, "strict": a.strict, "reviewed_commit": data.get("commit") if isinstance(locals().get("data"),dict) else None, "current_commit": a.current_sha}
+    report = {"status": "FAIL" if errors else "PASS", "meaning": "Evidence completeness only; not visual quality certification", "errors": errors, "strict": a.strict, "prototype_retention": data.get("prototype_retention","FULL") if isinstance(locals().get("data"),dict) else None, "historical_prototypes": [{"id": p.get("id"),"retention":p.get("retention")} for p in data.get("prototypes",[]) if isinstance(p,dict) and historical_prototype(data,p)] if isinstance(locals().get("data"),dict) and isinstance(data.get("prototypes"),list) else [], "reviewed_commit": data.get("commit") if isinstance(locals().get("data"),dict) else None, "current_commit": a.current_sha}
     a.output.parent.mkdir(parents=True, exist_ok=True)
     a.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report))

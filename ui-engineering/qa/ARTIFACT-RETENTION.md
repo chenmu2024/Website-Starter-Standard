@@ -1,0 +1,12 @@
+# Lean UI evidence retention — V4.1
+Quality gates measure the final product, not the size of the repository. This policy supersedes only historical prototype storage requirements in V3.0. Actual comparable design exploration and selection, independent visual review and all applicable final quality checks remain required.
+
+## Required durable evidence
+- Selected runnable design source, assets/tokens and DESIGN.md, actual approval, selected desktop/mobile capture and interaction evidence.
+- Current real critical-route desktop/mobile states, independent final review, approved baseline and actual functional/browser, accessibility, motion, performance, SEO and applicable privacy/ads evidence. Keep original structured reports and exact version identity. An extra PDF duplicating a structured report is optional.
+- Actual frontier research evidence remains required; avoid duplicated copies between reports.
+
+## Historical alternatives
+Default new Factory manifest: prototype_retention SELECTED_ONLY. Keep at least three unique actually compared prototype IDs, chosen ID, and for each rejected direction record difference, selection_observation, rejection_reason, reviewed=true and review_date in the same UI manifest. The existing review artifact must corroborate the comparison. Set retention OFFLINE_ARCHIVED only if the raw historical files actually exist offline, or SUMMARY_ONLY when raw artifacts are not retained/available but an actual comparison was recorded. No extra ZIP, PDF, repository upload, offline archive download, path or hash of a discarded design is required. Do not create missing historical screenshots or invent review. Selected prototype must use FULL retention and keep its actual screenshots and interaction file. No research, selected design, current captures, review or final check can use this exception. Legacy FULL is supported.
+
+The new validator accepts the compact historical record and strict mode only skips rejected historical captures; report explicitly identifies retention mode and omitted raw alternatives. It checks record completeness, not historical observation authenticity. This does not claim the older V3.0 full-archive requirement was fulfilled. If actual comparative review never took place, record NOT_RUN and complete it; this policy does not manufacture past approval. Narrow fixes remain proportionate, no new design alternatives solely for ordinary repairs. No extra recurring work or runtime cost.
