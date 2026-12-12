@@ -3,6 +3,10 @@ name: Factory production HTTP acceptance
 on:
   push:
     branches: [main]
+    # Adjust to the project: do not ignore files used by the production build.
+    paths-ignore:
+      - 'README.md'
+      - 'research/**'
   workflow_dispatch:
 permissions:
   contents: read

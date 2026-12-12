@@ -5,8 +5,16 @@ on:
   pull_request:
   push:
     branches: [main]
+    # Adjust to the project: do not ignore files used by the production build.
+    paths-ignore:
+      - 'README.md'
+      - 'research/**'
+  workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: website-browser-quality-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   quality:
     runs-on: ubuntu-24.04
