@@ -159,3 +159,12 @@ See [Design Lock](ui-engineering/DESIGN-LOCK.md), [asset registry](ui-engineerin
 ## Website Factory V4 candidate
 
 See [factory/README.md](factory/README.md) for executable project scaffolding, pinned standard adoption, current CI report binding, optional production HTTP acceptance and monthly checks. Candidate only; no downstream adoption or production quality claim.
+
+## Actions cost control for downstream websites (2026-12-12)
+
+- Public standard-runner CI may retain necessary quality checks. Never publish private research, credentials or operating data merely to save minutes.
+- Private repositories: routine research, reports and documentation-only commits must not start full build or browser QA. Restrict automatic checks to relevant runtime code, configuration, dependencies and tests. Use concurrency cancellation for obsolete CI on the same ref, not for active production deployments.
+- Run focused tests during implementation and complete the existing release evidence at a meaningful release candidate; use manual dispatch for expensive browser matrices when appropriate. Preserve actual required release checks, calculation correctness, accessibility and SEO/GEO evidence. Do not silently skip a required check or mark missing evidence as PASS.
+- Prefer Cloudflare Pages as the sole production build/deployment path where configured; keep CI builds only where needed for independent quality evidence. Avoid repeated production builds and use dependency caching where justified.
+- Stable sites: monthly maintenance check or on-demand checks rather than frequent scheduled full suites. This is an execution-cost policy, not a new approval gate. Existing downstream workflows require repository-specific adoption.
+- Account planning target: 1,000 included standard Linux runner minutes per month; leave 1,000 minutes headroom on a 2,000-minute plan. Actual billing is authoritative; review usage before consuming more, especially when remaining allowance is below 10%.
