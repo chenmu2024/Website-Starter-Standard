@@ -53,3 +53,7 @@ For every approved GO website, initiate the [Backlink Intake Contract](https://g
 V1.7: keep the promotion quality checklist as an independent site-maintenance activity, not a prerequisite for already screened individual submissions. See [SUBMISSION-HANDOFF.md](https://github.com/chenmu2024/Website-Backlink-Engine/blob/main/standards/SUBMISSION-HANDOFF.md). Existing release gates remain unchanged. Actual channel rules and historical deduplication remain applicable.
 
 V1.7 supersedes any previous requirement to complete site acceptance before executing an already screened submission. Dot does not repeat the researcher's screening or site review.
+
+## 全球市场研究交接（Traffic-Site-Playbook v2.7，2026-12-12）
+
+新项目沿用 [Traffic-Site-Playbook](https://github.com/chenmu2024/Traffic-Site-Playbook) 的唯一研究批准来源。已有 GO 交接中明确目标国家、主要语言、真实当地工具任务及批准关键词；已有计算引擎可复用，但本地化必须覆盖当地专业术语、单位、货币、数字/日期格式、示例、适用规范及本地 SEO/GEO。根据批准范围评估现有同域语言路径与独立站，不盲目批量翻译。沿用现有国际 SEO、计算质量、风险型发布规则及合法广告要求。此处不新增审批、门禁、交接文件、收费 API 或定时任务，不重新验证已批准的商业证据，不自动迁移存量站。
